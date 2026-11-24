@@ -5,7 +5,16 @@ import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
 import Diagram from '../diagrams/Diagram';
 import ProjectModal from '../ui/ProjectModal';
-import Tag from '../ui/Tag';
+import { DotsBadge } from '../ui/Icons';
+
+// 프로젝트별 미디어 카드 배경 (흑백 톤 위 은은한 색)
+const GRADIENTS: Record<string, string> = {
+  itsm: 'linear-gradient(160deg, #273449 0%, #4a5b7c 45%, #8c86a8 100%)',
+  platform: 'linear-gradient(160deg, #142a27 0%, #2c5650 45%, #7da59c 100%)',
+  meeting: 'linear-gradient(160deg, #2d2621 0%, #5e4b3e 45%, #a48e78 100%)',
+};
+
+const hashtag = (s: string) => '#' + s.replace(/[^A-Za-z0-9가-힣]/g, '');
 
 export default function Featured() {
   const { t, lang } = usePrefs();
@@ -17,59 +26,67 @@ export default function Featured() {
   const close = useCallback(() => setActiveId(null), []);
 
   return (
-    <section ref={ref} id="featured" aria-labelledby="featured-title" className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
+    <section ref={ref} id="featured" aria-labelledby="featured-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
       <SectionHeader id="featured" index="04" label={f.label} title={f.title} intro={f.intro} />
 
-      <ol className="border-t border-line-strong">
+      <ol className="space-y-20 md:space-y-28">
         {f.items.map((p) => (
-          <li key={p.id} data-reveal className="border-b border-line-strong">
-            {/* 카드 전체가 클릭 영역: 제목 안 버튼의 ::after 를 카드 전체로 확장 */}
-            <article className="group relative grid w-full gap-8 py-10 md:py-14 md:grid-cols-[1fr_1.05fr] md:gap-12">
-              <div className="flex flex-col">
-                <p className="label">
-                  <span className="text-accent">/{p.no}</span> ::: {p.period}
-                </p>
-                <h3 className="mt-5 text-3xl md:text-[2.6rem] font-bold tracking-tight leading-[1.15] transition-colors group-hover:text-accent">
-                  <button
-                    type="button"
-                    onClick={() => setActiveId(p.id)}
-                    aria-haspopup="dialog"
-                    className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent focus-visible:after:rounded-[var(--radius-card)]"
-                  >
-                    {p.title}
-                  </button>
+          <li key={p.id}>
+            <article aria-labelledby={`fp-${p.id}`}>
+              <header data-reveal>
+                <h3 id={`fp-${p.id}`} className="text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">
+                  {p.title}. <span className="text-muted">{p.summary}</span>
                 </h3>
-                <p className="mt-4 text-muted leading-relaxed">{p.summary}</p>
-                <p className="mt-4 label">
-                  {p.org} ::: {p.role}
+                <p className="mt-3 flex flex-wrap gap-x-2 text-xs font-semibold text-faint">
+                  {p.stack.slice(0, 4).map((s) => (
+                    <span key={s}>{hashtag(s)}</span>
+                  ))}
                 </p>
+              </header>
 
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {p.results.map((r) => (
-                    <li key={r} className="rounded-[4px] bg-accent-soft px-2.5 py-1 text-[0.8rem] font-semibold text-accent-strong">
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {p.stack.slice(0, 7).map((s) => (
-                    <li key={s}>
-                      <Tag>{s}</Tag>
-                    </li>
-                  ))}
-                  {p.stack.length > 7 && (
-                    <li className="font-mono text-[0.7rem] text-faint self-center">+{p.stack.length - 7}</li>
-                  )}
-                </ul>
+              <div data-reveal className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+                {/* 미디어 카드 */}
+                <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] p-3 md:p-5" style={{ background: GRADIENTS[p.diagram] }}>
+                  <div className="rounded-[var(--radius-inner)] bg-card-inner/95 p-3 md:p-5">
+                    {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
+                  </div>
+                  <div className="mt-auto flex items-end justify-between gap-4 px-2 pt-6 text-white">
+                    <p>
+                      <span className="block font-mono text-xs text-white/75">/{p.no}</span>
+                      <span className="mt-1 block font-semibold">{p.org}</span>
+                    </p>
+                    <p className="text-sm font-semibold">
+                      {t.ui.year}: {p.period.slice(0, 4)}
+                    </p>
+                  </div>
+                </div>
 
-                <span aria-hidden="true" className="mt-8 md:mt-auto md:pt-8 inline-flex items-center gap-2 label text-ink">
-                  {t.ui.viewDetail}
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-                </span>
-              </div>
-
-              <div className="rounded-[var(--radius-card)] border border-line bg-surface p-3 md:p-5 transition-colors group-hover:border-accent">
-                {p.image ? <img src={p.image} alt="" className="w-full rounded" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
+                {/* 설명 카드 */}
+                <div className="flex flex-col rounded-[var(--radius-card)] bg-card p-3 md:p-5">
+                  <div className="rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+                    <p className="leading-relaxed">{p.problem}</p>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-end px-3 pb-2 pt-8">
+                    <p className="text-sm text-muted">
+                      {t.ui.detail.role}: {p.role} · {p.period}
+                    </p>
+                    <ul className="mt-3 space-y-1.5">
+                      {p.results.map((r) => (
+                        <li key={r} className="flex items-baseline gap-2 font-semibold">
+                          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-accent" />
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-7 flex justify-end">
+                      <button type="button" onClick={() => setActiveId(p.id)} aria-haspopup="dialog" className="btn-cta">
+                        <DotsBadge />
+                        {t.ui.viewDetail}
+                        <span className="sr-only"> — {p.title}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
           </li>

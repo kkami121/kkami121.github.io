@@ -1,46 +1,62 @@
 @import "tailwindcss";
 
-/* 다크 모드는 <html data-theme="dark"> 로 제어 */
+/* 다크 모드는 <html data-theme="dark"> 로 제어 (기본값: dark) */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ── 디자인 토큰 ───────────────────────────────────────────── */
+/* ── 디자인 토큰 ───────────────────────────────────────────────
+ * 흑백 기반 + teal 은 성과 수치·현재 위치·하이라이트에만 아주 약하게
+ */
 :root {
-  --bg: #f7f7f5;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --ink: #0e0f0f;
-  --muted: #5f6261;
-  --faint: #6f7271;
-  --line: #e2e3e0;
-  --line-strong: #c9cbc7;
-  --dot: #c4c6c2;
-  --accent: #0d7a6f; /* 본문 위 텍스트 대비 AA 이상 */
+  --card: #f3f3f2;
+  --card-inner: #e9e9e8;
+  --ink: #0a0a0a;
+  --muted: #525252;
+  --faint: #6b6b6b;
+  --line: #e4e4e3;
+  --line-strong: #cfcfcd;
+  --accent: #0d7a6f;
   --accent-strong: #0a5f57;
   --accent-soft: #d6f5ee;
   --accent-glow: #5eead4;
   --on-accent: #ffffff;
+  --pill: rgba(255, 255, 255, 0.78);
+  --pill-active: rgba(0, 0, 0, 0.07);
+  --glow: rgba(0, 0, 0, 0.06);
+  --cta-bg: #0a0a0a;
+  --cta-ink: #fafafa;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0c0c;
-  --surface: #121414;
-  --ink: #ecedeb;
-  --muted: #a3a6a4;
-  --faint: #8d918f;
-  --line: #222625;
-  --line-strong: #353a38;
-  --dot: #2a2e2d;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --card: #1a1a1a;
+  --card-inner: #0f0f0f;
+  --ink: #f2f2f2;
+  --muted: #a3a3a3;
+  --faint: #8c8c8c;
+  --line: #222222;
+  --line-strong: #363636;
   --accent: #2dd4bf;
   --accent-strong: #5eead4;
-  --accent-soft: #0f2e2a;
+  --accent-soft: rgba(45, 212, 191, 0.12);
   --accent-glow: #2dd4bf;
   --on-accent: #04201c;
+  --pill: rgba(28, 28, 28, 0.72);
+  --pill-active: rgba(255, 255, 255, 0.1);
+  --glow: rgba(255, 255, 255, 0.09);
+  --cta-bg: #f2f2f2;
+  --cta-ink: #0a0a0a;
   color-scheme: dark;
 }
 
 @theme {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-inner: var(--card-inner);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -50,18 +66,23 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-pill: var(--pill);
+  --color-pill-active: var(--pill-active);
+  --color-cta: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
 
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "Geist Mono", "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-serif: "Instrument Serif", "Times New Roman", serif;
 
-  --radius-card: 6px;
+  --radius-card: 24px;
+  --radius-inner: 16px;
 }
 
 /* ── 기본 ─────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -72,10 +93,10 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss06";
   word-break: keep-all;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -84,31 +105,66 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 @layer components {
-/* 배경 도트 그리드 */
-.dot-grid {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 28px 28px;
-  background-position: -14px -14px;
-}
+  /* 상단 빛 번짐 */
+  .top-glow {
+    background: radial-gradient(60% 55% at 50% 0%, var(--glow), transparent 70%);
+  }
 
-/* 모노 라벨 */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
+  /* 모노 라벨 */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
 
-/* 형광펜 하이라이트 */
-.mark {
-  background: linear-gradient(transparent 58%, var(--accent-soft) 58%, var(--accent-soft) 92%, transparent 92%);
-  padding: 0 0.08em;
-}
+  /* 형광펜 하이라이트 */
+  .mark {
+    background: linear-gradient(transparent 60%, var(--accent-soft) 60%, var(--accent-soft) 94%, transparent 94%);
+    padding: 0 0.06em;
+  }
+
+  /* 알약 버튼 */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line-strong);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .btn-pill:hover { border-color: var(--ink); }
+  .btn-pill-strong { border-width: 2px; border-color: var(--ink); }
+
+  /* 흰 알약 CTA (점 아이콘 동그라미 + 라벨) */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3.25rem;
+    padding: 0 1.4rem 0 0.35rem;
+    border-radius: 9999px;
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+  .btn-cta:hover { transform: translateY(-1px); }
+
+  /* 본문 프레임 세로 가이드선 */
+  .frame-lines {
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
 }
 
 /* 스크롤 진입 애니메이션 초기 상태 — JS 가 켜졌고 모션 허용일 때만 숨김 */

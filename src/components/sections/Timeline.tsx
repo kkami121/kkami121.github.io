@@ -10,34 +10,32 @@ export default function Timeline() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="timeline" aria-labelledby="timeline-title" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
-        <SectionHeader id="timeline" index="07" label={tl.label} title={tl.title} />
-        <ol className="relative ml-1.5 border-l border-line-strong">
-          {tl.items.map((item) => {
-            const major = item.kind === 'work' || item.kind === 'intern';
-            return (
-              <li key={item.title} data-reveal className="relative pl-7 md:pl-10 pb-10 last:pb-0">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border ${
-                    item.kind === 'work' ? 'border-accent bg-accent' : major ? 'border-accent bg-surface' : 'border-line-strong bg-surface'
-                  }`}
-                />
-                <div className="grid gap-1 md:grid-cols-[200px_1fr] md:gap-8">
-                  <p className="label pt-0.5">
-                    {item.period} <span className="text-accent/80">::: {KIND_LABEL[item.kind]}</span>
-                  </p>
-                  <div>
-                    <h3 className={`${major ? 'text-lg md:text-xl font-bold' : 'text-base font-semibold'} tracking-tight`}>{item.title}</h3>
-                    {item.body && <p className="mt-1.5 text-muted leading-relaxed">{item.body}</p>}
-                  </div>
+    <section ref={ref} id="timeline" aria-labelledby="timeline-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+      <SectionHeader id="timeline" index="08" label={tl.label} title={tl.title} />
+      <ol className="relative ml-1.5 border-l border-line-strong">
+        {tl.items.map((item) => {
+          const major = item.kind === 'work' || item.kind === 'intern';
+          return (
+            <li key={item.title} data-reveal className="relative pb-10 pl-7 last:pb-0 md:pl-10">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border ${
+                  item.kind === 'work' ? 'border-accent bg-accent' : major ? 'border-ink bg-bg' : 'border-line-strong bg-bg'
+                }`}
+              />
+              <div className="grid gap-1 md:grid-cols-[200px_1fr] md:gap-8">
+                <p className="label pt-0.5">
+                  {item.period} ::: {KIND_LABEL[item.kind]}
+                </p>
+                <div>
+                  <h3 className={`${major ? 'text-lg font-semibold md:text-xl' : 'text-base font-medium'} tracking-tight`}>{item.title}</h3>
+                  {item.body && <p className="mt-1.5 leading-relaxed text-muted">{item.body}</p>}
                 </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

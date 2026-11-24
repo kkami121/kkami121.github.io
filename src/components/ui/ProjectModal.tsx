@@ -51,18 +51,18 @@ export default function ProjectModal({ project, onClose }: Props) {
         // 배경(::backdrop) 클릭 시 닫기
         if (e.target === ref.current) ref.current?.close();
       }}
-      className="m-auto w-[min(960px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] rounded-[var(--radius-card)] border border-line bg-bg text-ink p-0 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-24px)] w-[min(960px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       {project && (
         <article className="relative">
           <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg/95 backdrop-blur px-5 md:px-8 py-3">
             <span className="label">
-              <span className="text-accent">/{project.no}</span> ::: {project.org}
+              /{project.no} ::: {project.org}
             </span>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="label rounded-[4px] border border-line px-3 py-1.5 hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex h-9 items-center rounded-full border border-line-strong px-4 text-sm font-medium transition-colors hover:border-ink"
             >
               {t.ui.close} ✕
             </button>
@@ -77,22 +77,24 @@ export default function ProjectModal({ project, onClose }: Props) {
               {project.period} ::: {project.role}
             </p>
 
-            <figure className="mt-8 rounded-[var(--radius-card)] border border-line bg-surface p-4 md:p-6">
+            <figure className="mt-8 rounded-[var(--radius-card)] bg-card p-3 md:p-5">
+              <div className="rounded-[var(--radius-inner)] bg-card-inner p-3 md:p-5">
               {project.image ? (
                 <img src={project.image} alt="" className="w-full rounded" loading="lazy" />
               ) : (
                 <Diagram kind={project.diagram} />
               )}
+              </div>
             </figure>
 
-            <div className="mt-10 grid gap-10 md:grid-cols-[180px_1fr]">
-              <h3 className="label pt-1">01 — {d.problem}</h3>
+            <div className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-[180px_1fr] md:gap-y-10">
+              <h3 className="label pt-1 max-md:mt-7">01 — {d.problem}</h3>
               <p className="leading-relaxed">{project.problem}</p>
 
-              <h3 className="label pt-1">02 — {d.role}</h3>
+              <h3 className="label pt-1 max-md:mt-7">02 — {d.role}</h3>
               <p className="leading-relaxed">{project.roleDetail}</p>
 
-              <h3 className="label pt-1">03 — {d.features}</h3>
+              <h3 className="label pt-1 max-md:mt-7">03 — {d.features}</h3>
               <ul className="space-y-2.5">
                 {project.features.map((f) => (
                   <li key={f} className="flex gap-3 leading-relaxed">
@@ -102,26 +104,26 @@ export default function ProjectModal({ project, onClose }: Props) {
                 ))}
               </ul>
 
-              <h3 className="label pt-1">04 — {d.techPoints}</h3>
+              <h3 className="label pt-1 max-md:mt-7">04 — {d.techPoints}</h3>
               <ul className="space-y-2.5">
                 {project.techPoints.map((f) => (
                   <li key={f} className="flex gap-3 leading-relaxed">
-                    <span aria-hidden="true" className="mt-[0.55em] font-mono text-xs text-accent">→</span>
+                    <span aria-hidden="true" className="mt-[0.55em] font-mono text-xs text-faint">→</span>
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
 
-              <h3 className="label pt-1">05 — {d.results}</h3>
+              <h3 className="label pt-1 max-md:mt-7">05 — {d.results}</h3>
               <ul className="flex flex-wrap gap-2">
                 {project.results.map((r) => (
-                  <li key={r} className="rounded-[4px] bg-accent-soft px-3 py-1.5 text-sm font-semibold text-accent-strong">
+                  <li key={r} className="rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
                     {r}
                   </li>
                 ))}
               </ul>
 
-              <h3 className="label pt-1">06 — {d.stack}</h3>
+              <h3 className="label pt-1 max-md:mt-7">06 — {d.stack}</h3>
               <ul className="flex flex-wrap gap-1.5">
                 {project.stack.map((s) => (
                   <li key={s}>

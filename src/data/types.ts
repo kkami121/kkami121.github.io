@@ -55,6 +55,8 @@ export interface ArchiveItem {
   result?: string;
   /** 데모·GitHub 등 외부 링크 (없으면 표시 안 함) */
   links?: { label: string; href: string }[];
+  /** Lab 카드 미디어 (public/ 기준 경로). .mp4/.webm 이면 영상, 그 외 이미지 */
+  media?: string;
 }
 
 export interface Strength {
@@ -97,16 +99,23 @@ export interface Content {
     imagePlaceholder: string;
     archiveCols: { no: string; project: string; org: string; stack: string; result: string };
     backToTop: string;
+    home: string;
+    contactCta: string;
+    menu: string;
+    sectionNav: string;
+    comingSoon: string;
+    year: string;
   };
   hero: {
     status: string;
+    greeting: string;
     name: string;
     role: string;
     headline: string[]; // 줄 단위
     highlight: string; // headline 안에서 강조할 단어
     intro: string;
     metrics: Metric[];
-    cta: { email: string; github: string; resume: string; blog: string };
+    cta: { about: string; work: string; email: string; github: string; resume: string; blog: string };
   };
   about: { label: string; title: string; paragraphs: string[]; facts: { k: string; v: string }[] };
   lessons: { label: string; title: string; intro: string; items: Lesson[] };
@@ -119,6 +128,7 @@ export interface Content {
     categories: Record<Category, string>;
     items: ArchiveItem[];
   };
+  lab: { label: string; title: string; intro: string };
   stack: {
     label: string;
     title: string;

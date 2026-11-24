@@ -7,12 +7,13 @@ const ko: Content = {
       '현업 옆에서 문제를 정의하고 기획부터 운영까지 끝까지 책임지는 풀스택 개발자 박귀열의 포트폴리오.',
   },
   nav: [
+    { id: 'top', label: '홈' },
     { id: 'about', label: '소개' },
-    { id: 'featured', label: '대표 프로젝트' },
+    { id: 'featured', label: '프로젝트' },
     { id: 'archive', label: '아카이브' },
+    { id: 'lab', label: '랩' },
     { id: 'stack', label: '기술' },
     { id: 'timeline', label: '경력' },
-    { id: 'contact', label: '연락' },
   ],
   ui: {
     skipToContent: '본문으로 건너뛰기',
@@ -34,10 +35,17 @@ const ko: Content = {
     imagePlaceholder: '화면 이미지 자리',
     archiveCols: { no: 'No.', project: '프로젝트', org: '구분', stack: '기술', result: '성과' },
     backToTop: '맨 위로',
+    home: '홈',
+    contactCta: '연락하기',
+    menu: '메뉴',
+    sectionNav: '섹션 이동',
+    comingSoon: '준비 중',
+    year: '연도',
   },
 
   hero: {
     status: '신원 System Innovation팀 재직 중',
+    greeting: '안녕하세요, 박귀열입니다',
     name: '박귀열',
     role: '풀스택 개발자 · Java/Spring 백엔드 중심',
     headline: ['엑셀과 메일로 하던 일을', '시스템으로 옮깁니다.'],
@@ -50,7 +58,7 @@ const ko: Content = {
       { value: 60, suffix: '%↑', label: '원단 검사 속도', note: '해외 법인 태블릿 검사' },
       { value: 50, suffix: '+', label: 'ITSM 월 평균 문의', note: '문의 창구 일원화' },
     ],
-    cta: { email: '이메일 보내기', github: 'GitHub', resume: '이력서 PDF', blog: '블로그' },
+    cta: { about: '소개 보기', work: '프로젝트 보기', email: '이메일', github: 'GitHub', resume: '이력서 PDF', blog: '블로그' },
   },
 
   about: {
@@ -221,7 +229,7 @@ const ko: Content = {
   archive: {
     label: 'Archive',
     title: '그 외 프로젝트',
-    intro: '실무부터 사업, 외주 샘플, 개인 작업, 오픈소스까지.',
+    intro: '회사 실무와 직접 운영 중인 사업 프로젝트입니다.',
     categories: {
       work: '실무 경력',
       business: '사업',
@@ -473,6 +481,12 @@ const ko: Content = {
         links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }],
       },
     ],
+  },
+
+  lab: {
+    label: 'Lab',
+    title: '샘플 · 개인 작업 · 오픈소스',
+    intro: '"이거랑 비슷하게 해 주세요"라고 말할 수 있는 외주 샘플과, 직접 만든 개인·오픈소스 작업입니다.',
   },
 
   stack: {

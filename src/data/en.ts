@@ -7,12 +7,13 @@ const en: Content = {
       'Portfolio of Gwiyeol Park, a full-stack developer who defines problems alongside business teams and owns delivery from planning to operations.',
   },
   nav: [
+    { id: 'top', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'featured', label: 'Work' },
     { id: 'archive', label: 'Archive' },
+    { id: 'lab', label: 'Lab' },
     { id: 'stack', label: 'Stack' },
     { id: 'timeline', label: 'Career' },
-    { id: 'contact', label: 'Contact' },
   ],
   ui: {
     skipToContent: 'Skip to content',
@@ -34,10 +35,17 @@ const en: Content = {
     imagePlaceholder: 'Screenshot placeholder',
     archiveCols: { no: 'No.', project: 'Project', org: 'Context', stack: 'Stack', result: 'Outcome' },
     backToTop: 'Back to top',
+    home: 'Home',
+    contactCta: "Let's talk",
+    menu: 'Menu',
+    sectionNav: 'Sections',
+    comingSoon: 'Coming soon',
+    year: 'Year',
   },
 
   hero: {
     status: 'Currently at SHINWON · System Innovation',
+    greeting: "Hi, I'm Gwiyeol",
     name: 'Gwiyeol Park',
     role: 'Full-stack Developer · Java/Spring backend',
     headline: ['I turn spreadsheets and email threads', 'into systems.'],
@@ -50,7 +58,7 @@ const en: Content = {
       { value: 60, suffix: '%↑', label: 'faster fabric inspection', note: 'Tablet tool at overseas plants' },
       { value: 50, suffix: '+', label: 'ITSM tickets / month', note: 'Single help-desk channel' },
     ],
-    cta: { email: 'Email me', github: 'GitHub', resume: 'Résumé PDF', blog: 'Blog' },
+    cta: { about: 'About me', work: 'See my work', email: 'Email', github: 'GitHub', resume: 'Résumé PDF', blog: 'Blog' },
   },
 
   about: {
@@ -221,7 +229,7 @@ const en: Content = {
   archive: {
     label: 'Archive',
     title: 'More projects',
-    intro: 'From day-job systems to my own business, client-ready samples, side projects and open source.',
+    intro: 'Systems from my day job and the business I run on the side.',
     categories: {
       work: 'Professional',
       business: 'Business',
@@ -259,6 +267,12 @@ const en: Content = {
 
       { id: 'code-analyzer', category: 'oss', status: 'done', title: 'Code Analyzer', summary: 'Static analysis library/CLI for Java and Python: hand-written lexer and recursive-descent parser, 14 quality rules, 15 security rules (CWE), clone detection', org: 'Open source · JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
     ],
+  },
+
+  lab: {
+    label: 'Lab',
+    title: 'Samples · side projects · open source',
+    intro: 'Client-ready samples you can point at and say "something like this", plus things I built on my own.',
   },
 
   stack: {

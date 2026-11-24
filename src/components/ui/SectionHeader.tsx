@@ -6,19 +6,18 @@ interface Props {
   id: string;
 }
 
-/** 섹션 머리말: [02] ——— ABOUT / 큰 세리프 영문 + 한글 제목 */
+/** 섹션 머리말: 작은 회색 라벨 + 큰 제목 (poulo 톤) + 번호(bratiiev 톤) */
 export default function SectionHeader({ index, label, title, intro, id }: Props) {
   return (
-    <header className="mb-10 md:mb-14" data-reveal>
-      <div className="flex items-center gap-3 label">
-        <span className="text-accent">[{index}]</span>
-        <span aria-hidden="true" className="h-px flex-1 max-w-24 bg-line-strong" />
-        <span>{label}</span>
-      </div>
-      <h2 id={`${id}-title`} className="mt-4 text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+    <header className="mb-12 md:mb-16" data-reveal>
+      <p className="flex items-center gap-3 text-muted">
+        <span className="font-mono text-xs text-faint">{index}</span>
+        <span className="text-lg md:text-xl">{label}</span>
+      </p>
+      <h2 id={`${id}-title`} className="mt-3 text-3xl font-semibold tracking-tight md:text-[2.6rem] md:leading-tight">
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-2xl text-muted leading-relaxed">{intro}</p>}
+      {intro && <p className="mt-4 max-w-2xl leading-relaxed text-muted">{intro}</p>}
     </header>
   );
 }

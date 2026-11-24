@@ -5,7 +5,8 @@ import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
 import Tag from '../ui/Tag';
 
-const ORDER: Category[] = ['work', 'business', 'outsource', 'personal', 'oss'];
+// 아카이브는 실무·사업만. 외주 샘플·개인·오픈소스는 Lab 섹션(카드형)
+const ORDER: Category[] = ['work', 'business'];
 
 export default function Archive() {
   const { t, lang } = usePrefs();
@@ -13,33 +14,33 @@ export default function Archive() {
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const ref = useReveal<HTMLElement>([lang, filter]);
 
+  const base = useMemo(() => a.items.filter((i) => ORDER.includes(i.category)), [a.items]);
   const counts = useMemo(() => {
     const c = {} as Record<Category, number>;
-    ORDER.forEach((k) => (c[k] = a.items.filter((i) => i.category === k).length));
+    ORDER.forEach((k) => (c[k] = base.filter((i) => i.category === k).length));
     return c;
-  }, [a.items]);
+  }, [base]);
 
-  const items = filter === 'all' ? a.items : a.items.filter((i) => i.category === filter);
+  const items = filter === 'all' ? base : base.filter((i) => i.category === filter);
   const cols = 'md:grid-cols-[56px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)]';
 
   const chip = (active: boolean) =>
-    `label h-9 px-3 rounded-[4px] border transition-colors inline-flex items-center gap-2 ${
-      active ? 'border-ink bg-ink !text-bg' : 'border-line hover:border-ink hover:text-ink'
+    `h-10 px-4 rounded-full border text-sm font-medium transition-colors inline-flex items-center gap-2 ${
+      active ? 'border-ink bg-ink text-bg' : 'border-line-strong text-muted hover:border-ink hover:text-ink'
     }`;
 
   return (
-    <section ref={ref} id="archive" aria-labelledby="archive-title" className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
+    <section ref={ref} id="archive" aria-labelledby="archive-title">
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
         <SectionHeader id="archive" index="05" label={a.label} title={a.title} intro={a.intro} />
 
         <div role="group" aria-label="Filter" className="mb-8 flex flex-wrap gap-2">
           <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} className={chip(filter === 'all')}>
-            {t.ui.all} <span>{a.items.length}</span>
+            {t.ui.all} <span className="font-mono text-xs">{base.length}</span>
           </button>
-          {ORDER.map((k, i) => (
+          {ORDER.map((k) => (
             <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={chip(filter === k)}>
-              <span className={filter === k ? '' : 'text-accent'}>{i + 1}.</span> {a.categories[k]}{' '}
-              <span>{counts[k]}</span>
+              {a.categories[k]} <span className="font-mono text-xs">{counts[k]}</span>
             </button>
           ))}
         </div>
@@ -55,13 +56,13 @@ export default function Archive() {
 
         <ol aria-live="polite">
           {items.map((item) => {
-            const no = String(a.items.indexOf(item) + 1).padStart(3, '0');
+            const no = String(base.indexOf(item) + 1).padStart(3, '0');
             const planned = item.status === 'planned';
             return (
               <li
                 key={item.id}
                 data-reveal
-                className={`grid ${cols} gap-x-6 gap-y-2 border-b border-line py-5 md:py-6 transition-colors hover:bg-bg/60`}
+                className={`grid ${cols} gap-x-6 gap-y-2 border-b border-line py-5 md:py-6 transition-colors hover:bg-card/60`}
               >
                 <span className="font-mono text-sm text-faint">/{no}</span>
 
@@ -87,7 +88,7 @@ export default function Archive() {
                           href={l.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="label text-accent underline-offset-4 hover:underline"
+                          className="label text-ink underline-offset-4 hover:underline"
                         >
                           {l.label} ↗<span className="sr-only"> — {item.title}</span>
                         </a>

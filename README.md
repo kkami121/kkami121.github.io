@@ -65,7 +65,11 @@ src/
 
 ## 디자인 메모
 
-- 참고: bratiiev.com — 번호 인덱스(`/001`), `YEAR ::: CATEGORY` 형식의 모노 라벨, 도트 그리드, 대문자 시스템 라벨 구조를 차용
-- 톤: 차분한 미니멀, 포인트 컬러 teal 1개, 얇은 테두리, 4~6px 라운드
+- 참고 1 — poulo.site: 다크 기본 톤, 상단 빛 번짐, 가운데 떠 있는 알약 내비 + 흰 알약 CTA, 왼쪽 섹션 위치 표시기, 3단 Hero, 둥근(24px) 2칸 프로젝트 카드, 3열 Lab 카드, 아이콘 스택 그리드, 본문 좌우 세로 가이드선
+- 참고 2 — bratiiev.com: `/001` 번호, `YEAR ::: CATEGORY` 모노 라벨, 섹션 번호
+- 색: 흑백 기반, teal 은 성과 수치·현재 위치·하이라이트에만
 - 폰트: Pretendard(본문), Geist Mono(라벨·수치), Instrument Serif(번호 장식)
-- 접근성: 스킵 링크, 네이티브 `<dialog>` 모달(포커스 가두기·Esc), 모션 최소화 설정 시 애니메이션 끔, 라이트/다크 모두 대비 AA
+- 기본 테마는 다크. 사용자가 전환하면 localStorage 에 저장
+- 기술 아이콘: [Simple Icons](https://simpleicons.org) (CC0). 매핑은 `src/components/ui/stackIcons.ts`, 없는 기술은 글자 모노그램
+- Lab 카드에 실제 화면을 넣으려면 항목에 `media: '/images/projects/xxx.mp4'`(또는 .png) 지정
+- 접근성: 스킵 링크, 네이티브 `<dialog>` 모달, 모션 최소화 설정 시 애니메이션 끔

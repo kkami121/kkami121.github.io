@@ -1,90 +1,104 @@
-import { useEffect, useState } from 'react';
+import type { ComponentType, SVGProps } from 'react';
 import { usePrefs } from '../../hooks/usePrefs';
+import { useActiveSection } from '../../hooks/useActiveSection';
+import {
+  DotsBadge,
+  IconArchive,
+  IconBriefcase,
+  IconClock,
+  IconFlask,
+  IconHome,
+  IconLayers,
+  IconMoon,
+  IconSun,
+  IconUser,
+} from '../ui/Icons';
+
+const NAV_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  top: IconHome,
+  about: IconUser,
+  featured: IconBriefcase,
+  archive: IconArchive,
+  lab: IconFlask,
+  stack: IconLayers,
+  timeline: IconClock,
+};
+
+/** 섹션 id → 내비 항목 id (내비에 없는 섹션은 가까운 항목을 활성화) */
+const SECTION_TO_NAV: Record<string, string> = {
+  top: 'top',
+  about: 'about',
+  lessons: 'about',
+  strengths: 'about',
+  featured: 'featured',
+  archive: 'archive',
+  lab: 'lab',
+  stack: 'stack',
+  timeline: 'timeline',
+  contact: 'timeline',
+};
 
 export default function Header() {
   const { t, lang, toggleLang, theme, toggleTheme } = usePrefs();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const active = SECTION_TO_NAV[useActiveSection(Object.keys(SECTION_TO_NAV))];
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  const btn =
-    'label h-9 min-w-9 px-2.5 rounded-[4px] border border-line hover:border-ink hover:text-ink transition-colors inline-flex items-center justify-center';
+  const round =
+    'inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-pill backdrop-blur-md hover:border-ink transition-colors';
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors ${
-        scrolled || open ? 'bg-bg/85 backdrop-blur border-b border-line' : 'border-b border-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 md:px-8">
-        <a href="#top" className="font-mono text-sm font-medium tracking-tight">
-          <span className="text-accent">●</span> {t.hero.name}
-        </a>
-
-        <nav aria-label="Primary" className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-6">
-            {t.nav.map((n) => (
-              <li key={n.id}>
-                <a href={`#${n.id}`} className="label hover:text-ink transition-colors">
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="ml-auto md:ml-2 flex items-center gap-2">
-          <button type="button" onClick={toggleLang} className={btn} aria-label={`${lang === 'ko' ? 'EN' : 'KO'} — ${t.ui.langSwitch}`}>
-            {lang === 'ko' ? 'EN' : 'KO'}
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={btn}
-            aria-label={theme === 'dark' ? t.ui.themeLight : t.ui.themeDark}
-          >
-            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-          </button>
-          <button
-            type="button"
-            className={`${btn} md:hidden`}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label="Menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span aria-hidden="true">{open ? '✕' : '≡'}</span>
-          </button>
-        </div>
+    <>
+      {/* 오른쪽 위: 언어·테마 */}
+      <div className="fixed right-4 top-4 z-50 flex gap-2 md:right-6 md:top-5">
+        <button
+          type="button"
+          onClick={toggleLang}
+          className={`${round} font-mono text-xs font-medium`}
+          aria-label={`${lang === 'ko' ? 'EN' : 'KO'} — ${t.ui.langSwitch}`}
+        >
+          {lang === 'ko' ? 'EN' : 'KO'}
+        </button>
+        <button type="button" onClick={toggleTheme} className={round} aria-label={theme === 'dark' ? t.ui.themeLight : t.ui.themeDark}>
+          {theme === 'dark' ? <IconSun /> : <IconMoon />}
+        </button>
       </div>
 
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="md:hidden border-t border-line px-5 pb-5">
-          <ul className="divide-y divide-line">
-            {t.nav.map((n, i) => (
-              <li key={n.id}>
-                <a href={`#${n.id}`} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-3.5 text-lg font-semibold">
-                  <span className="label text-accent">0{i + 1}</span>
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </header>
+      {/* 가운데 알약 내비: 데스크톱은 위, 모바일은 아래 */}
+      <header className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 md:bottom-auto md:top-5">
+        <div className="pointer-events-auto flex items-center gap-2">
+          <nav
+            aria-label="Primary"
+            className="rounded-full border border-line-strong bg-pill p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md"
+          >
+            <ul className="flex items-center">
+              {t.nav.map((n) => {
+                const Icon = NAV_ICONS[n.id] ?? IconHome;
+                const isActive = active === n.id;
+                return (
+                  <li key={n.id}>
+                    <a
+                      href={`#${n.id}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      aria-label={n.label}
+                      className={`flex h-9 items-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors sm:px-2.5 xl:px-3.5 ${
+                        isActive ? 'bg-pill-active text-ink' : 'text-muted hover:text-ink'
+                      }`}
+                    >
+                      <Icon />
+                      <span aria-hidden="true" className="hidden xl:inline">
+                        {n.label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <a href="#contact" className="btn-cta !h-[3.1rem] shadow-[0_8px_30px_rgba(0,0,0,0.25)] max-sm:!px-[0.3rem]">
+            <DotsBadge />
+            <span className="max-sm:sr-only">{t.ui.contactCta}</span>
+          </a>
+        </div>
+      </header>
+    </>
   );
 }

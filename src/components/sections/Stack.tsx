@@ -1,6 +1,7 @@
 import { usePrefs } from '../../hooks/usePrefs';
 import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
+import { STACK_ICONS, monogram } from '../ui/stackIcons';
 
 export default function Stack() {
   const { t, lang } = usePrefs();
@@ -8,29 +9,39 @@ export default function Stack() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="stack" aria-labelledby="stack-title" className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
-      <SectionHeader id="stack" index="06" label={s.label} title={s.title} />
-      <div className="divide-y divide-line border-y border-line">
+    <section ref={ref} id="stack" aria-labelledby="stack-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+      <SectionHeader id="stack" index="07" label={s.label} title={s.title} />
+      <div className="space-y-14">
         {s.tiers.map((tier, i) => (
-          <div key={tier.name} data-reveal className="grid gap-5 py-8 md:grid-cols-[220px_1fr] md:gap-10">
-            <div>
-              <p className="label">
-                <span className="text-accent">T-{i + 1}</span>
-              </p>
-              <h3 className="mt-2 text-2xl font-bold tracking-tight">{tier.name}</h3>
-              <p className="mt-1 text-sm text-muted">{tier.caption}</p>
+          <div key={tier.name} data-reveal>
+            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pb-4">
+              <h3 className="text-xl font-semibold tracking-tight">{tier.name}</h3>
+              <p className="text-sm text-muted">{tier.caption}</p>
+              {i === 0 && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 rounded-full bg-accent" />}
             </div>
-            <ul className="flex flex-wrap content-start gap-2">
-              {tier.items.map((item) => (
-                <li
-                  key={item}
-                  className={`rounded-[4px] border px-3 py-1.5 font-mono text-[0.8rem] ${
-                    i === 0 ? 'border-accent bg-accent-soft text-accent-strong font-medium' : i === 1 ? 'border-line-strong' : 'border-line text-muted'
-                  }`}
-                >
-                  {item}
-                </li>
-              ))}
+            <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
+              {tier.items.map((item) => {
+                const icon = STACK_ICONS[item];
+                return (
+                  <li key={item} className="group flex flex-col items-center text-center">
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors group-hover:border-ink ${
+                        i === 0 ? 'border-line-strong bg-card text-ink' : 'border-line bg-card/60 text-muted'
+                      }`}
+                    >
+                      {icon ? (
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                          <path d={icon.path} />
+                        </svg>
+                      ) : (
+                        <span className="font-mono text-sm font-medium">{monogram(item)}</span>
+                      )}
+                    </span>
+                    <span className={`mt-2.5 text-xs leading-snug ${i === 0 ? 'text-ink' : 'text-muted'}`}>{item}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}

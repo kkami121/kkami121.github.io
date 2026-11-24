@@ -8,19 +8,19 @@ export default function Lessons() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="lessons" aria-labelledby="lessons-title" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
-        <SectionHeader id="lessons" index="02" label={l.label} title={l.title} intro={l.intro} />
-        <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2">
-          {l.items.map((item, i) => (
-            <li key={item.title} data-reveal className="bg-surface p-6 md:p-8">
-              <p className="font-serif text-5xl italic leading-none text-accent">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-5 text-lg md:text-xl font-bold tracking-tight">{item.title}</h3>
-              <p className="mt-3 text-muted leading-relaxed">{item.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section ref={ref} id="lessons" aria-labelledby="lessons-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+      <SectionHeader id="lessons" index="02" label={l.label} title={l.title} intro={l.intro} />
+      <ol className="grid gap-4 md:grid-cols-2">
+        {l.items.map((item, i) => (
+          <li key={item.title} data-reveal className="rounded-[var(--radius-card)] bg-card p-3">
+            <div className="h-full rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+              <p className="font-serif text-5xl italic leading-none text-faint">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className="mt-5 text-lg font-semibold tracking-tight md:text-xl">{item.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
