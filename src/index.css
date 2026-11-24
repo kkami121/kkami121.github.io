@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* 다크 모드는 <html data-theme="dark"> 로 제어 */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── 디자인 토큰 ───────────────────────────────────────────── */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #0e0f0f;
+  --muted: #5f6261;
+  --faint: #6f7271;
+  --line: #e2e3e0;
+  --line-strong: #c9cbc7;
+  --dot: #c4c6c2;
+  --accent: #0d7a6f; /* 본문 위 텍스트 대비 AA 이상 */
+  --accent-strong: #0a5f57;
+  --accent-soft: #d6f5ee;
+  --accent-glow: #5eead4;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0c0c;
+  --surface: #121414;
+  --ink: #ecedeb;
+  --muted: #a3a6a4;
+  --faint: #8d918f;
+  --line: #222625;
+  --line-strong: #353a38;
+  --dot: #2a2e2d;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-soft: #0f2e2a;
+  --accent-glow: #2dd4bf;
+  --on-accent: #04201c;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+
+  --radius-card: 6px;
+}
+
+/* ── 기본 ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss06";
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection { background: var(--accent-glow); color: #04201c; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+/* 배경 도트 그리드 */
+.dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  background-position: -14px -14px;
+}
+
+/* 모노 라벨 */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* 형광펜 하이라이트 */
+.mark {
+  background: linear-gradient(transparent 58%, var(--accent-soft) 58%, var(--accent-soft) 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+}
+
+/* 스크롤 진입 애니메이션 초기 상태 — JS 가 켜졌고 모션 허용일 때만 숨김 */
+.js-motion [data-reveal],
+.js-motion [data-hero] { opacity: 0; }
+
+/* 다이어그램 공통 */
+.diagram text { font-family: var(--font-mono); }

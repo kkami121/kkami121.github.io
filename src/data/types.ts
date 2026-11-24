@@ -1,0 +1,129 @@
+// 포트폴리오 콘텐츠 타입 정의
+// 문구는 ko.ts / en.ts, 언어와 무관한 정보(링크 등)는 profile.ts 에서 관리합니다.
+
+export type Lang = 'ko' | 'en';
+
+/** 아카이브 분류 — 메인 구조의 1~5번 */
+export type Category = 'work' | 'business' | 'outsource' | 'personal' | 'oss';
+
+/** 진행 상태: 완료 / 진행 중 / 준비 중(자리만) */
+export type Status = 'done' | 'wip' | 'planned';
+
+/** 대표 프로젝트 다이어그램 종류 (src/components/diagrams) */
+export type DiagramKey = 'itsm' | 'platform' | 'meeting';
+
+export interface Metric {
+  /** 카운트업 대상 숫자 */
+  value: number;
+  /** 숫자 뒤 기호. 예: '%', '+' */
+  suffix?: string;
+  /** 숫자 앞 기호. 예: '↓' 같은 방향 표시는 suffix 권장 */
+  prefix?: string;
+  label: string;
+  /** 출처·맥락 (작게 표시) */
+  note?: string;
+}
+
+export interface FeaturedProject {
+  id: string;
+  no: string; // '001'
+  title: string;
+  summary: string;
+  period: string;
+  org: string; // 예: '신원 · SAP 전환'
+  role: string; // 예: '1인 개발·운영'
+  diagram: DiagramKey;
+  /** 나중에 실제 캡처를 넣을 경우 public/images/projects/ 경로 */
+  image?: string;
+  problem: string;
+  roleDetail: string;
+  features: string[];
+  techPoints: string[];
+  results: string[];
+  stack: string[];
+}
+
+export interface ArchiveItem {
+  id: string;
+  category: Category;
+  status: Status;
+  title: string;
+  summary: string;
+  org: string;
+  year?: string;
+  stack: string[];
+  result?: string;
+  /** 데모·GitHub 등 외부 링크 (없으면 표시 안 함) */
+  links?: { label: string; href: string }[];
+}
+
+export interface Strength {
+  title: string;
+  body: string;
+}
+
+export interface Lesson {
+  title: string;
+  body: string;
+}
+
+export interface TimelineItem {
+  period: string;
+  title: string;
+  body: string;
+  kind: 'work' | 'intern' | 'activity' | 'cert' | 'edu';
+}
+
+export interface Content {
+  meta: { title: string; description: string };
+  nav: { id: string; label: string }[];
+  ui: {
+    skipToContent: string;
+    themeLight: string;
+    themeDark: string;
+    langSwitch: string;
+    viewDetail: string;
+    close: string;
+    all: string;
+    status: Record<Status, string>;
+    detail: {
+      problem: string;
+      role: string;
+      features: string;
+      techPoints: string;
+      results: string;
+      stack: string;
+    };
+    imagePlaceholder: string;
+    archiveCols: { no: string; project: string; org: string; stack: string; result: string };
+    backToTop: string;
+  };
+  hero: {
+    status: string;
+    name: string;
+    role: string;
+    headline: string[]; // 줄 단위
+    highlight: string; // headline 안에서 강조할 단어
+    intro: string;
+    metrics: Metric[];
+    cta: { email: string; github: string; resume: string; blog: string };
+  };
+  about: { label: string; title: string; paragraphs: string[]; facts: { k: string; v: string }[] };
+  lessons: { label: string; title: string; intro: string; items: Lesson[] };
+  strengths: { label: string; title: string; items: Strength[] };
+  featured: { label: string; title: string; intro: string; items: FeaturedProject[] };
+  archive: {
+    label: string;
+    title: string;
+    intro: string;
+    categories: Record<Category, string>;
+    items: ArchiveItem[];
+  };
+  stack: {
+    label: string;
+    title: string;
+    tiers: { name: string; caption: string; items: string[] }[];
+  };
+  timeline: { label: string; title: string; items: TimelineItem[] };
+  contact: { label: string; title: string; body: string; next: string; footer: string };
+}
