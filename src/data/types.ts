@@ -78,6 +78,8 @@ export interface ArchiveItem {
 export interface Strength {
   title: string;
   body: string;
+  /** 카드 하단에 붙는 근거 칩 (확인된 숫자·사실만) */
+  proof?: string[];
 }
 
 export interface Lesson {
@@ -137,7 +139,7 @@ export interface Content {
     cta: { about: string; work: string; email: string; github: string; resume: string; blog: string };
   };
   about: { label: string; title: string; paragraphs: string[]; facts: { k: string; v: string }[] };
-  lessons: { label: string; title: string; intro: string; items: Lesson[] };
+  lessons: { label: string; title: string; intro: string; groups: { title: string; items: Lesson[] }[] };
   strengths: { label: string; title: string; items: Strength[] };
   featured: { label: string; title: string; intro: string; items: FeaturedProject[] };
   archive: {

@@ -54,7 +54,7 @@ const en: Content = {
     headline: ['Scattered work,', 'one system.'],
     highlight: 'one system',
     intro:
-      'From IT requests and manuals to meeting rooms and data — I plan, build and run the internal systems people open every day.',
+      'I find what slows teams down, propose a fix, and build it with them into a system people use every day — from the IT help desk and manuals to meeting-room booking and department data platforms.',
     metrics: [
       { value: 90, suffix: '%↓', label: 'less spreadsheet work', note: 'Order & sales status moved into ERP' },
       { value: 50, suffix: '%↓', label: 'fewer approval delays', note: 'SSO mobile e-approval' },
@@ -66,9 +66,9 @@ const en: Content = {
 
   about: {
     label: 'About',
-    title: 'I start by defining the problem',
+    title: 'I look for the friction first',
     paragraphs: [
-      'I am a full-stack developer who works right next to business teams, defines the problem myself, and carries it from planning to development, deployment, and operations.',
+      'I am a full-stack developer who finds what slows business teams down, proposes a system, defines it with them, and then carries it through development, deployment, operations and handover on my own.',
       'At SHINWON, an apparel manufacturing and export company, I single-handedly build and run the ITSM, FAQ, training-video and manual portal, as well as a department data platform. In the company-wide SAP migration, I contributed to the integrated portal Sphere (meeting rooms, notifications, calendar), AWS infrastructure, and data migration.',
       'I started on Java/Spring and now work across Python, React, Docker, and AWS. What I do best is bringing requests, documents, schedules and data scattered across email, spreadsheets and phone calls into one system.',
     ],
@@ -82,25 +82,64 @@ const en: Content = {
 
   lessons: {
     label: 'Lessons',
-    title: 'What a new ERP rollout taught me',
+    title: 'What the work taught me',
     intro:
-      'Living through an SAP migration on the ground taught me that systems succeed or fail on the standards and structure that come before the code.',
-    items: [
+      'Systems succeed or fail on the standards and structure that come before the code — and on how they are run after it ships.',
+    groups: [
       {
-        title: 'Master data comes first',
-        body: 'When employee data, org changes, and permissions are unstable, every screen and approval built on top of them wobbles too. That is why the data platform starts with hourly HR data sync and automatic detection of personnel changes.',
+        title: 'From the new ERP (SAP) rollout',
+        items: [
+          {
+            title: 'Master data comes first',
+            body: 'When employee data, org changes and permissions are unstable, every screen and approval built on top of them wobbles too. That is why the data platform starts with hourly HR data sync and automatic detection of personnel changes.',
+          },
+          {
+            title: 'Integration style decides operational quality',
+            body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. Each interface should be chosen by latency needs, blast radius and ownership — and designed with a way to detect failure.',
+          },
+          {
+            title: 'Clear R&R and vendor management',
+            body: 'When it is unclear who decides and who verifies, even basic features break. Defining assignments and deliverable criteria early — and keeping enough in-house skill to verify outsourced work — matters more than I expected.',
+          },
+          {
+            title: 'One door for every question',
+            body: 'Right after go-live, questions scattered across email, chat and phone meant the same answers were repeated with no history. That is where I proposed the ITSM portal: one channel plus self-service manuals and FAQ.',
+          },
+        ],
       },
       {
-        title: 'Integration style decides operational quality',
-        body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. Each interface should be chosen by latency needs, blast radius, and ownership — and designed with a way to detect failure.',
+        title: 'From building and running systems alone',
+        items: [
+          {
+            title: 'Assume integrations will fail',
+            body: 'Email and Teams will go down at some point. That is why notifications are sent asynchronously after commit and de-duplicated across servers. When an outside system stops, the business process must not.',
+          },
+          {
+            title: 'Run books are part of the product',
+            body: 'A system built by one person stops when that person is away. Every system I build ships with a user guide plus an operations and handover document covering deployment, rollback and server rebuilds.',
+          },
+          {
+            title: 'What people must remember eventually gets missed',
+            body: 'Revoking leavers’ permissions, checking deadlines and expiries, reminding people of meetings — anything that relies on memory slips. Replacing them with hourly and daily schedulers was the most reliable improvement.',
+          },
+          {
+            title: 'Requirements live on the floor',
+            body: 'The tablet fabric-inspection screen only took shape after I saw the paper checklists and the walking routes at the overseas plant. Problems seen where people work were more accurate than requirements gathered in a meeting room.',
+          },
+        ],
       },
       {
-        title: 'Clear R&R and vendor management',
-        body: 'When it is unclear who decides and who verifies, even basic features break. Defining assignments and deliverable criteria early — and keeping enough in-house skill to verify outsourced work — matters more than I expected.',
-      },
-      {
-        title: 'One door for every question',
-        body: 'Right after go-live, questions scattered across email, chat, and phone meant the same answers were repeated with no history. That became the starting point for the ITSM renewal: a single channel plus self-service manuals and FAQ.',
+        title: 'From working with AI tools',
+        items: [
+          {
+            title: 'AI brings speed; responsibility stays with me',
+            body: 'AI coding tools let me build four platforms alone in four and a half months. Design decisions, permission and security reviews, and production checks stay with me — moving faster means more to verify.',
+          },
+          {
+            title: 'AI adoption spreads when it is measured',
+            body: 'Building the AI platform showed that sharing use cases is not enough. Tracking subscription cost against time saved — the return on investment — is what moves teams and makes the next adoption decision easier.',
+          },
+        ],
       },
     ],
   },
@@ -110,24 +149,34 @@ const en: Content = {
     title: 'Core strengths',
     items: [
       {
-        title: 'Problem definition, on site',
-        body: 'I translate the spreadsheets teams already use into screens and data models, join AS-IS analysis and TO-BE design, and travel to overseas plants to build tools on the floor.',
+        title: 'Find the friction, propose first',
+        body: 'I do not wait for requests. I look at the spreadsheets, email flows and floor routines teams already use, find what slows them down, and propose a system — then define it together with finance, HR, compliance and overseas plants.',
+        proof: ['Proposed the ITSM portal', 'On-site work at overseas plants'],
       },
       {
-        title: 'Automation you can measure',
-        body: '90% less spreadsheet work, 50% fewer approval delays, 60% faster inspection. Schedulers and notifications remove repetitive work.',
+        title: 'Own it end to end',
+        body: 'Planning, data modeling, backend and frontend, Docker · Jenkins · Nginx delivery, operations and handover docs — all by one person, with rollback and rebuild procedures so others can take over.',
+        proof: ['ITSM & data platform, solo', 'Ops & handover docs'],
       },
       {
-        title: 'Backend through infrastructure',
-        body: 'Spring Boot / FastAPI, PostgreSQL and React, plus Docker, Jenkins, Nginx and AWS S3 — built and deployed by one person.',
+        title: 'Automate the repetitive',
+        body: 'Syncs, reminders and clean-ups people used to remember now run on schedulers: HR data every hour, meeting reminders 15 minutes ahead, leavers’ permissions every day.',
+        proof: ['90%↓ spreadsheet work', '50%↓ approval delay', '60%↑ inspection speed'],
       },
       {
-        title: 'Putting AI to work',
-        body: 'A Copilot agent grounded in manuals and FAQ, a ChatGPT use-case sharing platform, and ChatGPT Enterprise API integration.',
+        title: 'Connect scattered systems',
+        body: 'SSO (JWT) and signed links open the right screen straight from a notification; SAP HR data, in-app alerts, email, Teams and S3 are wired together, with async and de-duplicated delivery that assumes outside systems will fail.',
+        proof: ['3 request channels → 1', '4 platforms, one login'],
       },
       {
-        title: 'Steady learning, written down',
-        body: 'I write handover documents and user manuals for every system, and use AI coding tools actively to move faster.',
+        title: 'Build fast, keep it running',
+        body: 'Spring Boot, FastAPI, React (TS), PostgreSQL, Docker and AWS — chosen per problem. AI coding tools add speed; design, security and production checks stay my responsibility.',
+        proof: ['4 platforms in 4.5 months', 'ITSM: 50+ requests / month'],
+      },
+      {
+        title: 'Put AI to work',
+        body: 'A Copilot agent grounded in manuals and FAQ, ChatGPT Enterprise management, tracking of AI subscriptions approved through internal requests, and ROI reporting — the groundwork for AI use across the company.',
+        proof: ['Copilot internal Q&A', 'AI ROI tracking'],
       },
     ],
   },
@@ -158,6 +207,7 @@ const en: Content = {
           'FAQ: rich-text editor, plus a public viewer with OCR used as a Copilot agent knowledge source',
           'Training videos: background re-encoding after upload, multilingual subtitles (.vtt), chapter markers',
           'Portal SSO (JWT) and signed link tokens for one-click login from notifications',
+          'Answered requests compiled into PDFs daily (Copilot knowledge source); leavers’ permissions revoked automatically every day',
         ],
         techPoints: [
           'Notifications are sent asynchronously after the transaction commits, so email/Teams outages never affect business processing',
@@ -166,7 +216,7 @@ const en: Content = {
           'Server-side HTML sanitization protects the FAQ editor against XSS',
           'FFmpeg background encoding decouples upload response time from transcoding',
         ],
-        results: ['Single request process', '50+ requests handled per month', 'Self-service manuals & FAQ'],
+        results: ['3 request channels → 1', '50+ requests / month', 'Auto alerts in 5 situations', 'Self-service manuals & FAQ'],
         stack: ['Spring Boot', 'Java 17', 'JPA', 'MyBatis', 'PostgreSQL', 'Vanilla JS', 'Docker', 'Jenkins', 'Nginx', 'JWT SSO', 'PDFBox', 'FFmpeg'],
       },
       {
@@ -189,15 +239,16 @@ const en: Content = {
           'Business planning: profit plans, key strategies, expense plans and shared-cost allocation per sales group, run as a 9-step workflow (distribute → fill in and submit → review) with an organization × stage dashboard',
           'People: org, employees, org chart, personnel orders and company calendar from SAP HR data; hires, transfers and exits computed every hour',
           'AI: ChatGPT Enterprise API management, management of AI subscriptions approved through internal requests, ROI tracking, and use-case sharing (likes, comments, stats)',
-          'Rule-based notification bell, Korean/English UI',
+          'Hourly automatic alerts for deadlines, document expiry and missing submissions; rule-based notification bell; Korean/English UI',
         ],
         techPoints: [
           'DB-trigger-based change tracking preserves history independent of application code',
+          'Hourly SAP HR sync records hires, transfers and exits and removes leavers from SSO (advisory lock prevents double runs)',
           'Automatic sync of HR data from the production DB keeps master data consistent',
           'Zero-downtime migration of attachments to AWS S3 with signed URLs for access control',
           'Independent module per platform so new departments reuse the shared foundation',
         ],
-        results: ['Unified department data with history', 'AI adoption via ChatGPT integration', 'Single login & permission model for 5 platforms'],
+        results: ['4 platforms in 4.5 months', '4 platforms, one login', 'Hourly HR data sync', 'Automatic change history'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
       },
       {
@@ -226,7 +277,7 @@ const en: Content = {
           'Recurring bookings expanded into individual events with conflict checks',
           'Migration of booking data from the previous system',
         ],
-        results: ['Automated bookings and reminders', 'Holiday calendar unified across 9 countries'],
+        results: ['Reminders 15 min before', 'Holidays synced for 9 countries', 'Zero duplicate sends', '4 booking types in one system'],
         stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'SSO'],
       },
     ],
