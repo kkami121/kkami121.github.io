@@ -24,7 +24,7 @@ export default function SectionRail() {
     })[id] ?? id;
 
   return (
-    <nav aria-label={t.ui.sectionNav} className="fixed left-0 top-1/2 z-30 hidden -translate-y-1/2 lg:block">
+    <nav aria-label={t.ui.sectionNav} className="fixed left-0 top-1/2 z-30 hidden -translate-y-1/2 xl:block">
       <ul className="flex flex-col gap-3">
         {SECTIONS.map((id, i) => {
           const dist = Math.abs(i - idx);

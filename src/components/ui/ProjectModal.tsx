@@ -5,6 +5,7 @@ import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion } from '../../hooks/motion';
 import Diagram from '../diagrams/Diagram';
 import Tag from './Tag';
+import ScreenMockup, { SCREEN_CAPTIONS } from '../mockups/ScreenMockup';
 
 interface Props {
   project: FeaturedProject | null;
@@ -13,7 +14,7 @@ interface Props {
 
 /** 대표 프로젝트 상세. 네이티브 <dialog> 로 포커스 가두기·Esc 닫기 기본 지원 */
 export default function ProjectModal({ project, onClose }: Props) {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -85,7 +86,24 @@ export default function ProjectModal({ project, onClose }: Props) {
                 <Diagram kind={project.diagram} />
               )}
               </div>
+              <figcaption className="label mt-3 px-1">{t.ui.architecture}</figcaption>
             </figure>
+
+            {project.screens && project.screens.length > 0 && (
+              <section aria-label={t.ui.screens} className="mt-4">
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {project.screens.map((s) => (
+                    <li key={s}>
+                      <figure className="rounded-[var(--radius-card)] bg-card p-3">
+                        <ScreenMockup kind={s} lang={lang} decorative />
+                        <figcaption className="mt-2.5 px-1 text-sm text-muted">{SCREEN_CAPTIONS[s][lang]}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 px-1 text-xs text-faint">{t.ui.mockupNote}</p>
+              </section>
+            )}
 
             <div className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-[180px_1fr] md:gap-y-10">
               <h3 className="label pt-1 max-md:mt-7">01 — {d.problem}</h3>

@@ -4,7 +4,7 @@ import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion } from '../../hooks/motion';
 import { profile } from '../../data/profile';
 import CountUp from '../ui/CountUp';
-import SystemGraphic from '../ui/SystemGraphic';
+import HubGraphic from '../ui/HubGraphic';
 import { IconArrowUpRight, IconDownload, IconGithub, IconMail, IconPen } from '../ui/Icons';
 
 /** headline 의 한 줄에서 highlight 단어만 형광펜 처리 */
@@ -50,7 +50,7 @@ export default function Hero() {
       <div aria-hidden="true" className="top-glow pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
 
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(300px,400px)_1fr] lg:gap-10">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_minmax(300px,380px)_1fr] lg:gap-10">
           {/* 왼쪽: 헤드라인 + 버튼 */}
           <div className="order-1">
             <h1 id="hero-title">
@@ -60,7 +60,7 @@ export default function Hero() {
                   key={i}
                   data-hero
                   className={`block font-bold tracking-tight leading-[1.15] ${
-                    lang === 'ko' ? 'text-[2.1rem] sm:text-5xl lg:text-[2.6rem]' : 'text-[2rem] sm:text-5xl lg:text-[2.5rem]'
+                    lang === 'ko' ? 'text-[2.1rem] sm:text-5xl lg:whitespace-nowrap lg:text-[1.9rem] xl:text-[2.4rem]' : 'text-[2rem] sm:text-5xl lg:text-[2.3rem] xl:text-[2.6rem]'
                   }`}
                 >
                   <Highlighted line={line} word={h.highlight} />
@@ -77,9 +77,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* 가운데: 엑셀 → 시스템 그래픽 */}
+          {/* 가운데: 흩어진 채널 → 하나의 포털 그래픽 */}
           <div data-hero className="order-3 flex justify-center lg:order-2">
-            <SystemGraphic label={lang === 'ko' ? '엑셀 시트의 행이 시스템 화면으로 옮겨지는 그림' : 'Spreadsheet rows moving into a system screen'} />
+            <HubGraphic lang={lang} />
           </div>
 
           {/* 오른쪽: 인사 + 소개 */}

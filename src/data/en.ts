@@ -41,6 +41,9 @@ const en: Content = {
     sectionNav: 'Sections',
     comingSoon: 'Coming soon',
     year: 'Year',
+    architecture: 'Architecture overview',
+    screens: 'Screen mockups',
+    mockupNote: 'Mockups traced from the real screen layouts. No real data — names, emails, IDs, meeting titles or figures — is included.',
   },
 
   hero: {
@@ -48,10 +51,10 @@ const en: Content = {
     greeting: "Hi, I'm Gwiyeol",
     name: 'Gwiyeol Park',
     role: 'Full-stack Developer · Java/Spring backend',
-    headline: ['I turn spreadsheets and email threads', 'into systems.'],
-    highlight: 'systems',
+    headline: ['Scattered work,', 'one system.'],
+    highlight: 'one system',
     intro:
-      'I define problems side by side with business teams, then take them from planning through development, deployment, and operations — end to end.',
+      'From IT requests and manuals to meeting rooms and data — I plan, build and run the internal systems people open every day.',
     metrics: [
       { value: 90, suffix: '%↓', label: 'less spreadsheet work', note: 'Order & sales status moved into ERP' },
       { value: 50, suffix: '%↓', label: 'fewer approval delays', note: 'SSO mobile e-approval' },
@@ -67,7 +70,7 @@ const en: Content = {
     paragraphs: [
       'I am a full-stack developer who works right next to business teams, defines the problem myself, and carries it from planning to development, deployment, and operations.',
       'At SHINWON, an apparel manufacturing and export company, I single-handedly build and run the ITSM, FAQ, training-video and manual portal, as well as a department data platform. In the company-wide SAP migration, I contributed to the integrated portal Sphere (meeting rooms, notifications, calendar), AWS infrastructure, and data migration.',
-      'I started on Java/Spring and now work across Python, React, Docker, and AWS. What I do best is moving work that lives in spreadsheets and email into real systems.',
+      'I started on Java/Spring and now work across Python, React, Docker, and AWS. What I do best is bringing requests, documents, schedules and data scattered across email, spreadsheets and phone calls into one system.',
     ],
     facts: [
       { k: 'Now', v: 'SHINWON System Innovation · since 2023.02' },
@@ -132,7 +135,7 @@ const en: Content = {
   featured: {
     label: 'Selected Work',
     title: 'Featured projects',
-    intro: 'Internal screens cannot be shown, so each project is presented as an abstracted architecture diagram.',
+    intro: 'Internal screens cannot be shown as-is, so each project is presented with mockups that follow the real layouts with all data removed.',
     items: [
       {
         id: 'itsm',
@@ -143,6 +146,7 @@ const en: Content = {
         org: 'SHINWON · SAP migration',
         role: 'Solo dev & ops',
         diagram: 'itsm',
+        screens: ['itsm', 'manual', 'faq', 'video'],
         problem:
           'After the SAP go-live, IT questions were scattered across email, chat and phone with no history, and manuals and training material lived in many places — so the same questions kept coming back.',
         roleDetail:
@@ -174,16 +178,17 @@ const en: Content = {
         org: 'SHINWON · New build',
         role: 'Solo dev & ops',
         diagram: 'platform',
+        screens: ['cns', 'people', 'orgchart', 'plan', 'ai'],
         problem:
           'Compliance, business-planning and HR data were managed in spreadsheets and email, with scattered versions and no change history. AI usage stayed at the individual level.',
         roleDetail:
           'Designing, building and running the shared foundation (login, permissions, common codes) and five department platforms alone — roughly 21k lines of Python and 67k lines of TypeScript.',
         features: [
-          'Five independent department platforms on a shared login/permission/common-code base (C&S Compliance / Business Planning / People / AI / System)',
-          'C&S: per-factory audits, environment, overtime, document vault and checklists, with dashboards scoped by permission',
-          'Business planning: a 9-step workflow — distribute templates per round → organizations fill in and submit → review',
-          'People: org, employees and org chart from SAP HR data; hires, transfers and exits computed every hour',
-          'AI: ChatGPT use-case sharing (likes, comments, stats) and ChatGPT Enterprise API integration',
+          'Four department platforms (C&S / Business Planning / People / AI) plus system admin, on a shared login, permission and common-code base',
+          'C&S: compliance and audit management per overseas factory — factory profiles, document vault with expiry alerts, environment and checklists, dashboards scoped by permission',
+          'Business planning: profit plans, key strategies, expense plans and shared-cost allocation per sales group, run as a 9-step workflow (distribute → fill in and submit → review) with an organization × stage dashboard',
+          'People: org, employees, org chart, personnel orders and company calendar from SAP HR data; hires, transfers and exits computed every hour',
+          'AI: ChatGPT Enterprise API management, management of AI subscriptions approved through internal requests, ROI tracking, and use-case sharing (likes, comments, stats)',
           'Rule-based notification bell, Korean/English UI',
         ],
         techPoints: [
@@ -204,6 +209,7 @@ const en: Content = {
         org: 'SHINWON · SAP migration · Sphere',
         role: 'Sole developer',
         diagram: 'meeting',
+        screens: ['meeting', 'sphere'],
         problem:
           'With the SAP migration came a new integrated portal, Sphere. Existing room bookings had to move over, and manufacturing-specific booking types such as factory and buyer meetings had to be supported.',
         roleDetail:

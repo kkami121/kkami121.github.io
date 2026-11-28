@@ -12,6 +12,20 @@ export type Status = 'done' | 'wip' | 'planned';
 /** 대표 프로젝트 다이어그램 종류 (src/components/diagrams) */
 export type DiagramKey = 'itsm' | 'platform' | 'meeting';
 
+/** 실제 화면을 단순화한 목업 종류 (src/components/mockups/ScreenMockup.tsx) */
+export type ScreenKey =
+  | 'sphere'
+  | 'itsm'
+  | 'manual'
+  | 'faq'
+  | 'video'
+  | 'meeting'
+  | 'ai'
+  | 'people'
+  | 'orgchart'
+  | 'plan'
+  | 'cns';
+
 export interface Metric {
   /** 카운트업 대상 숫자 */
   value: number;
@@ -33,6 +47,8 @@ export interface FeaturedProject {
   org: string; // 예: '신원 · SAP 전환'
   role: string; // 예: '1인 개발·운영'
   diagram: DiagramKey;
+  /** 카드·모달에 보여줄 화면 목업 (첫 번째가 대표) */
+  screens?: ScreenKey[];
   /** 나중에 실제 캡처를 넣을 경우 public/images/projects/ 경로 */
   image?: string;
   problem: string;
@@ -105,6 +121,9 @@ export interface Content {
     sectionNav: string;
     comingSoon: string;
     year: string;
+    architecture: string;
+    screens: string;
+    mockupNote: string;
   };
   hero: {
     status: string;

@@ -1,0 +1,69 @@
+import { useEffect, useState } from 'react';
+import type { Lang, ScreenKey } from '../../data/types';
+import { prefersReducedMotion } from '../../hooks/motion';
+import ScreenMockup, { SCREEN_CAPTIONS } from './ScreenMockup';
+
+interface Props {
+  screens: ScreenKey[];
+  lang: Lang;
+  /** 자동 넘김 간격(ms) */
+  interval?: number;
+}
+
+/**
+ * 화면 목업을 겹쳐 두고 크로스페이드로 넘김.
+ * 마우스를 올리거나 포커스가 있으면 멈추고, 모션 최소화 설정이면 자동 넘김 없음.
+ */
+export default function ScreenCarousel({ screens, lang, interval = 4800 }: Props) {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || screens.length < 2 || prefersReducedMotion()) return;
+    const id = window.setInterval(() => setIdx((i) => (i + 1) % screens.length), interval);
+    return () => window.clearInterval(id);
+  }, [paused, screens.length, interval]);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="relative">
+        {screens.map((s, i) => (
+          <div
+            key={s}
+            className={`transition-opacity duration-700 ${i === 0 ? 'relative' : 'absolute inset-0'} ${i === idx ? 'opacity-100' : 'opacity-0'}`}
+            aria-hidden={i !== idx}
+          >
+            <ScreenMockup kind={s} lang={lang} active={i === idx} decorative={i !== idx} />
+          </div>
+        ))}
+      </div>
+
+      {screens.length > 1 && (
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <p className="truncate text-xs text-white/85" aria-live="polite">
+            {SCREEN_CAPTIONS[screens[idx]][lang]}
+          </p>
+          <div className="flex shrink-0 gap-1.5">
+            {screens.map((s, i) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setIdx(i)}
+                aria-label={SCREEN_CAPTIONS[s][lang]}
+                aria-pressed={i === idx}
+                className="flex h-6 min-w-6 items-center justify-center"
+              >
+                <span className={`block h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}`} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

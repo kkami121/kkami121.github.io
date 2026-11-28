@@ -5,6 +5,7 @@ import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
 import Diagram from '../diagrams/Diagram';
 import ProjectModal from '../ui/ProjectModal';
+import ScreenCarousel from '../mockups/ScreenCarousel';
 import { DotsBadge } from '../ui/Icons';
 
 // 프로젝트별 미디어 카드 배경 (흑백 톤 위 은은한 색)
@@ -47,9 +48,14 @@ export default function Featured() {
               <div data-reveal className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
                 {/* 미디어 카드 */}
                 <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] p-3 md:p-5" style={{ background: GRADIENTS[p.diagram] }}>
-                  <div className="rounded-[var(--radius-inner)] bg-card-inner/95 p-3 md:p-5">
-                    {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
-                  </div>
+                  {p.screens?.length ? (
+                    // 실제 화면을 단순화한 목업이 자동으로 넘어감
+                    <ScreenCarousel screens={p.screens} lang={lang} />
+                  ) : (
+                    <div className="rounded-[var(--radius-inner)] bg-card-inner/95 p-3 md:p-5">
+                      {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
+                    </div>
+                  )}
                   <div className="mt-auto flex items-end justify-between gap-4 px-2 pt-6 text-white">
                     <p>
                       <span className="block font-mono text-xs text-white/75">/{p.no}</span>

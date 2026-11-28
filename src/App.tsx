@@ -18,8 +18,8 @@ function Divider() {
   return (
     <div aria-hidden="true" className="relative mx-auto max-w-6xl">
       <div className="h-px bg-line" />
-      <span className="absolute -left-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint md:block" />
-      <span className="absolute -right-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint md:block" />
+      <span className="absolute -left-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint xl:block" />
+      <span className="absolute -right-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint xl:block" />
     </div>
   );
 }
@@ -38,7 +38,7 @@ export default function App() {
       <SectionRail />
 
       {/* 본문 좌우 세로 가이드선 */}
-      <div aria-hidden="true" className="frame-lines pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-6xl -translate-x-1/2 md:block" />
+      <div aria-hidden="true" className="frame-lines pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-6xl -translate-x-1/2 xl:block" />
 
       <main id="main" className="relative z-10">
         <Hero />

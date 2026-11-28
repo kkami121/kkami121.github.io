@@ -41,6 +41,9 @@ const ko: Content = {
     sectionNav: '섹션 이동',
     comingSoon: '준비 중',
     year: '연도',
+    architecture: '아키텍처 개요',
+    screens: '화면 목업',
+    mockupNote: '실제 화면의 레이아웃을 따라 그린 목업입니다. 이름·이메일·사번·회의 제목·수치 등 실제 데이터는 넣지 않았습니다.',
   },
 
   hero: {
@@ -48,10 +51,10 @@ const ko: Content = {
     greeting: '안녕하세요, 박귀열입니다',
     name: '박귀열',
     role: '풀스택 개발자 · Java/Spring 백엔드 중심',
-    headline: ['엑셀과 메일로 하던 일을', '시스템으로 옮깁니다.'],
-    highlight: '시스템',
+    headline: ['흩어진 업무를,', '하나의 시스템으로.'],
+    highlight: '하나의 시스템',
     intro:
-      '현업 부서 옆에서 문제를 직접 정의하고, 기획부터 개발·배포·운영까지 혼자 끝냅니다.',
+      '문의·매뉴얼·회의실·데이터까지, 직원들이 매일 여는 사내 시스템을 기획부터 운영까지 만듭니다.',
     metrics: [
       { value: 90, suffix: '%↓', label: '엑셀 작업 축소', note: '오더·수주 현황 ERP 전환' },
       { value: 50, suffix: '%↓', label: '결재 지연 감소', note: 'SSO 모바일 전자결재' },
@@ -67,7 +70,7 @@ const ko: Content = {
     paragraphs: [
       '현업 부서 옆에서 문제를 직접 정의하고, 기획부터 개발·배포·운영까지 혼자 끝내는 풀스택 개발자입니다.',
       '의류 제조·수출 기업 신원의 IT 부서에서 ITSM·FAQ·교육영상·매뉴얼 포털과 부서별 데이터 플랫폼을 1인 주도로 개발·운영하고, SAP 전환 프로젝트에서 통합 포털 Sphere(회의실 예약·업무 알림·캘린더), AWS 인프라, 마이그레이션에 참여했습니다.',
-      'Java/Spring 백엔드에서 출발해 Python, React, Docker, AWS까지 다루며, "엑셀과 메일로 하던 일을 시스템으로 옮기는 것"을 가장 잘합니다.',
+      'Java/Spring 백엔드에서 출발해 Python, React, Docker, AWS까지 다루며, 메일·엑셀·전화로 흩어져 있던 문의·자료·일정·데이터를 "하나의 시스템으로 모으는 것"을 가장 잘합니다.',
     ],
     facts: [
       { k: '현재', v: '신원 System Innovation팀 · 2023.02~' },
@@ -132,7 +135,7 @@ const ko: Content = {
   featured: {
     label: 'Selected Work',
     title: '대표 프로젝트',
-    intro: '사내 화면은 공개할 수 없어, 구조를 추상화한 다이어그램으로 대신합니다.',
+    intro: '사내 화면은 그대로 공개할 수 없어, 실제 화면의 레이아웃만 따라 그리고 데이터는 지운 목업으로 보여드립니다.',
     items: [
       {
         id: 'itsm',
@@ -143,6 +146,7 @@ const ko: Content = {
         org: '신원 · SAP 전환',
         role: '1인 개발·운영',
         diagram: 'itsm',
+        screens: ['itsm', 'manual', 'faq', 'video'],
         problem:
           'SAP 전환 직후 IT 문의가 메일·메신저·전화로 흩어져 처리 이력이 남지 않았고, 매뉴얼과 교육 자료도 여러 곳에 분산되어 같은 질문이 반복됐습니다.',
         roleDetail:
@@ -174,16 +178,17 @@ const ko: Content = {
         org: '신원 · 신규 구축',
         role: '1인 개발·운영',
         diagram: 'platform',
+        screens: ['cns', 'people', 'orgchart', 'plan', 'ai'],
         problem:
           '부서마다 엑셀과 메일로 관리하던 컴플라이언스·경영계획·인사 데이터는 버전이 흩어지고 변경 이력이 남지 않았습니다. AI 활용도 개인 단위에 머물러 있었습니다.',
         roleDetail:
           '공통 기반(로그인·권한·공통코드)과 부서별 플랫폼 5개를 1인으로 설계·개발·운영합니다. 규모는 Python 약 2.1만 줄, TypeScript 약 6.7만 줄입니다.',
         features: [
-          '공통 로그인·권한·공통코드 위에 부서별 독립 플랫폼 5개 (C&S 컴플라이언스 / 경영계획 / People 인사 / AI / System)',
-          'C&S: 해외 공장별 Audit·환경·초과근무·문서 보관함·체크리스트, 권한 범위별 대시보드',
-          '경영계획: 회차별 양식 배포 → 조직별 작성·제출 → 검토의 9단계 워크플로우',
-          'People: SAP 인사 데이터 기반 조직·임직원·조직도, 인사 변동(입사·이동·퇴사) 매시간 자동 산출',
-          'AI: ChatGPT 활용 사례 공유(좋아요·댓글·통계), ChatGPT Enterprise API 연동',
+          '공통 로그인·권한·공통코드 위에 부서별 독립 플랫폼 4개 (C&S / 경영계획 / People / AI) + 시스템 관리',
+          'C&S: 해외 공장별 컴플라이언스·Audit 관리 — Factory Profile, 문서 보관함·만료 임박 알림, 환경·체크리스트, 권한 범위별 대시보드',
+          '경영계획: 영업 그룹별 이익계획·중점추진전략·경비계획·공통비 배부 등을 회차별 양식 배포 → 작성·제출 → 검토의 9단계 워크플로우로 관리, 조직 × 단계 진행 현황 대시보드',
+          'People: SAP 인사 데이터 기반 조직·임직원·조직도·인사 발령·전사 일정 관리, 인사 변동(입사·이동·퇴사) 매시간 자동 산출',
+          'AI: ChatGPT Enterprise API 연동 관리, 품의로 구독한 AI 관리, 투자 대비 효과 집계, 활용 사례 공유(좋아요·댓글·통계)',
           '규칙 기반 알림 벨, 한/영 다국어',
         ],
         techPoints: [
@@ -204,6 +209,7 @@ const ko: Content = {
         org: '신원 · SAP 전환 · Sphere',
         role: '단독 개발',
         diagram: 'meeting',
+        screens: ['meeting', 'sphere'],
         problem:
           'SAP 전환과 함께 새 통합 포털 Sphere가 도입되면서, 기존 회의실 예약을 새 포털로 옮기고 공장·바이어 미팅 같은 제조업 특유의 예약 유형을 지원해야 했습니다.',
         roleDetail:
