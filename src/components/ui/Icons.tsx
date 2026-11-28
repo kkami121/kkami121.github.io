@@ -37,6 +37,7 @@ export const IconMail = base(<><rect x="3" y="5" width="18" height="14" rx="2" /
 export const IconGithub = base(<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />);
 export const IconPen = base(<><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z" /></>);
 export const IconPlay = base(<path d="M7 4.5v15l12-7.5-12-7.5Z" />);
+export const IconBoard = base(<><rect x="3" y="4" width="18" height="14" rx="1.5" /><path d="M7 9h4M7 12h3M14 8l3 5" /><circle cx="14" cy="8" r="1" /><circle cx="17" cy="13" r="1" /><path d="M8 21l2-3M16 21l-2-3" /></>);
 
 /** poulo 풍 CTA 의 점 동그라미 아이콘 */
 export function DotsBadge({ className = '' }: { className?: string }) {

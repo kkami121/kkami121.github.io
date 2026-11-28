@@ -126,6 +126,7 @@ export interface Content {
     architecture: string;
     screens: string;
     mockupNote: string;
+    boardMode: string;
   };
   hero: {
     status: string;
@@ -157,4 +158,25 @@ export interface Content {
   };
   timeline: { label: string; title: string; items: TimelineItem[] };
   contact: { label: string; title: string; body: string; next: string; footer: string };
+  board: BoardText;
+}
+
+/** 3D 보드 모드 화면 문구 */
+export interface BoardText {
+  entry: string; // 일반 사이트 → 보드 모드 버튼
+  back: string; // 보드 모드 → 일반 사이트
+  title: string;
+  hint: string;
+  loading: string;
+  lightsOn: string;
+  lightsOff: string;
+  list: string;
+  reset: string;
+  zoomIn: string;
+  zoomOut: string;
+  openDetail: string;
+  caseLabel: string; // 포스터 상단 'CASE FILE'
+  subject: string; // 포스터 '조사 대상'
+  photoHint: string; // 사진이 없을 때 안내
+  notes: { metrics: string; strengths: string; archive: string; lessons: string; stack: string; contact: string; timeline: string };
 }

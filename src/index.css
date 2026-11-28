@@ -174,3 +174,11 @@ body {
 
 /* 다이어그램 공통 */
 .diagram text { font-family: var(--font-mono); }
+
+/* 보드 모드 필름 그레인 흔들림 */
+@keyframes grain {
+  0% { background-position: 0 0; }
+  33% { background-position: -37px 21px; }
+  66% { background-position: 19px -43px; }
+  100% { background-position: 0 0; }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>보드 모드 — 박귀열 포트폴리오</title>
+    <meta name="description" content="현업 옆에서 문제를 정의하고 기획부터 운영까지 끝까지 책임지는 풀스택 개발자 박귀열의 포트폴리오. Java·Spring 백엔드, ITSM, 데이터 플랫폼, 업무 자동화." />
+    <meta property="og:title" content="박귀열 — 풀스택 개발자 포트폴리오" />
+    <meta property="og:description" content="흩어진 업무를, 하나의 시스템으로. 현업의 불편을 먼저 찾아 제안하고, 부서와 함께 매일 쓰는 시스템으로 완성하는 풀스택 개발자." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kkami121.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <script>
+      // 첫 페인트 전에 테마·언어 적용 (깜빡임 방지)
+      (function () {
+        try {
+          // 기본은 다크, 사용자가 직접 바꾼 경우에만 저장값 사용
+          document.documentElement.dataset.theme = 'dark';
+          var l = localStorage.getItem('lang');
+          if (l === 'en') document.documentElement.lang = 'en';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/board/main.tsx"></script>
+  </body>
+</html>

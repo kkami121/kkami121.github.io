@@ -4,6 +4,7 @@ import { useActiveSection } from '../../hooks/useActiveSection';
 import {
   DotsBadge,
   IconArchive,
+  IconBoard,
   IconBriefcase,
   IconClock,
   IconFlask,
@@ -49,6 +50,17 @@ export default function Header() {
     <>
       {/* 오른쪽 위: 언어·테마 */}
       <div className="fixed right-4 top-4 z-50 flex gap-2 md:right-6 md:top-5">
+        <a
+          href="/board/"
+          className={`${round.replace('w-11', 'min-w-11')} gap-2 px-3 text-sm font-medium xl:px-4`}
+          aria-label={t.ui.boardMode}
+          title={t.ui.boardMode}
+        >
+          <IconBoard />
+          <span aria-hidden="true" className="hidden xl:inline">
+            {t.board.entry}
+          </span>
+        </a>
         <button
           type="button"
           onClick={toggleLang}
