@@ -90,10 +90,12 @@ export default function Hero() {
             <p data-hero className="text-muted">
               {h.greeting}
             </p>
-            <p data-hero className="mt-3 text-lg font-semibold">
+            {/* 직함은 한 줄로 유지 (좁은 3단 레이아웃에서는 글자 크기만 살짝 줄임) */}
+            <p data-hero className="mt-3 whitespace-nowrap text-lg font-semibold lg:text-[1.02rem] xl:text-lg">
               {h.role}
             </p>
-            <p data-hero className="mt-3 leading-relaxed text-muted">
+            {/* intro 안의 줄바꿈(\n)을 그대로 표시 */}
+            <p data-hero className="mt-3 whitespace-pre-line leading-relaxed text-muted">
               {h.intro}
             </p>
             <p data-hero className="mt-5 flex items-center gap-2 text-sm text-muted">

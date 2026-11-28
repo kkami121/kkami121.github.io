@@ -1,7 +1,7 @@
 import { usePrefs } from '../../hooks/usePrefs';
 import { useReveal } from '../../hooks/motion';
 import { profile } from '../../data/profile';
-import { DotsBadge, IconArrowUpRight } from '../ui/Icons';
+import { IconArrowUpRight, IconMail } from '../ui/Icons';
 
 export default function Contact() {
   const { t, lang } = usePrefs();
@@ -35,8 +35,12 @@ export default function Contact() {
         </p>
 
         <div data-reveal className="mt-10">
-          <a href={`mailto:${profile.email}`} className="btn-cta !h-14 max-w-full text-[0.95rem] sm:text-base">
-            <DotsBadge className="shrink-0" />
+          {/* 헤더 "연락하기"와 같은 스타일 */}
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex h-14 max-w-full items-center gap-3 rounded-full bg-accent px-6 text-[0.95rem] font-semibold text-on-accent transition-colors hover:bg-accent-strong sm:text-base"
+          >
+            <IconMail width={20} height={20} className="shrink-0" />
             <span className="truncate">{profile.email}</span>
           </a>
         </div>

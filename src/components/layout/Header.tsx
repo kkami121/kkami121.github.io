@@ -2,7 +2,6 @@ import type { ComponentType, SVGProps } from 'react';
 import { usePrefs } from '../../hooks/usePrefs';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import {
-  DotsBadge,
   IconArchive,
   IconBoard,
   IconBriefcase,
@@ -10,6 +9,7 @@ import {
   IconFlask,
   IconHome,
   IconLayers,
+  IconMail,
   IconMoon,
   IconSun,
   IconUser,
@@ -105,8 +105,12 @@ export default function Header() {
               })}
             </ul>
           </nav>
-          <a href="#contact" className="btn-cta !h-[3.1rem] shadow-[0_8px_30px_rgba(0,0,0,0.25)] max-sm:!px-[0.3rem]">
-            <DotsBadge />
+          {/* 연락하기: 내비 알약과 같은 높이(50px), 사이트 포인트색 */}
+          <a
+            href="#contact"
+            className="inline-flex h-[50px] min-w-[50px] items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-colors hover:bg-accent-strong max-sm:px-0"
+          >
+            <IconMail width={18} height={18} />
             <span className="max-sm:sr-only">{t.ui.contactCta}</span>
           </a>
         </div>
