@@ -45,7 +45,7 @@ export default function ScreenCarousel({ screens, lang, interval = 4800 }: Props
 
       {screens.length > 1 && (
         <div className="mt-3 flex items-center justify-between gap-3">
-          <p className="truncate text-xs text-white/85" aria-live="polite">
+          <p className="truncate text-xs text-muted" aria-live="polite">
             {SCREEN_CAPTIONS[screens[idx]][lang]}
           </p>
           <div className="flex shrink-0 gap-1.5">
@@ -58,7 +58,7 @@ export default function ScreenCarousel({ screens, lang, interval = 4800 }: Props
                 aria-pressed={i === idx}
                 className="flex h-6 min-w-6 items-center justify-center"
               >
-                <span className={`block h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}`} />
+                <span className={`block h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-ink' : 'w-1.5 bg-line-strong hover:bg-faint'}`} />
               </button>
             ))}
           </div>

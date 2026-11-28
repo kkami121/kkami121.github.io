@@ -105,10 +105,10 @@ export default function Header() {
               })}
             </ul>
           </nav>
-          {/* 연락하기: 내비 알약과 같은 높이(50px), 사이트 포인트색 */}
+          {/* 연락하기: 내비 알약과 같은 높이(50px), 은은한 teal */}
           <a
             href="#contact"
-            className="inline-flex h-[50px] min-w-[50px] items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-colors hover:bg-accent-strong max-sm:px-0"
+            className="inline-flex h-[50px] min-w-[50px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold shadow-[0_8px_30px_rgba(0,0,0,0.25)] border border-accent/40 bg-[color-mix(in_srgb,var(--accent)_14%,var(--bg))] text-accent-strong transition-colors hover:border-accent hover:bg-[color-mix(in_srgb,var(--accent)_24%,var(--bg))] max-sm:px-0"
           >
             <IconMail width={18} height={18} />
             <span className="max-sm:sr-only">{t.ui.contactCta}</span>

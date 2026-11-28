@@ -8,13 +8,6 @@ import ProjectModal from '../ui/ProjectModal';
 import ScreenCarousel from '../mockups/ScreenCarousel';
 import { DotsBadge } from '../ui/Icons';
 
-// 프로젝트별 미디어 카드 배경 (흑백 톤 위 은은한 색)
-const GRADIENTS: Record<string, string> = {
-  itsm: 'linear-gradient(160deg, #273449 0%, #4a5b7c 45%, #8c86a8 100%)',
-  platform: 'linear-gradient(160deg, #142a27 0%, #2c5650 45%, #7da59c 100%)',
-  meeting: 'linear-gradient(160deg, #2d2621 0%, #5e4b3e 45%, #a48e78 100%)',
-};
-
 const hashtag = (s: string) => '#' + s.replace(/[^A-Za-z0-9가-힣]/g, '');
 
 export default function Featured() {
@@ -36,7 +29,9 @@ export default function Featured() {
             <article aria-labelledby={`fp-${p.id}`}>
               <header data-reveal>
                 <h3 id={`fp-${p.id}`} className="text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">
-                  {p.title}. <span className="text-muted">{p.summary}</span>
+                  {p.title}.
+                  {/* 한 줄 설명은 제목 아래 줄로 */}
+                  <span className="mt-1 block text-muted">{p.summary}</span>
                 </h3>
                 <p className="mt-3 flex flex-wrap gap-x-2 text-xs font-semibold text-faint">
                   {p.stack.slice(0, 4).map((s) => (
@@ -47,7 +42,7 @@ export default function Featured() {
 
               <div data-reveal className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
                 {/* 미디어 카드 */}
-                <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] p-3 md:p-5" style={{ background: GRADIENTS[p.diagram] }}>
+                <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card p-3 md:p-5">
                   {p.screens?.length ? (
                     // 실제 화면을 단순화한 목업이 자동으로 넘어감
                     <ScreenCarousel screens={p.screens} lang={lang} />
@@ -56,9 +51,9 @@ export default function Featured() {
                       {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
                     </div>
                   )}
-                  <div className="mt-auto flex items-end justify-between gap-4 px-2 pt-6 text-white">
+                  <div className="mt-auto flex items-end justify-between gap-4 px-2 pt-6">
                     <p>
-                      <span className="block font-mono text-xs text-white/75">/{p.no}</span>
+                      <span className="block font-mono text-xs text-faint">/{p.no}</span>
                       <span className="mt-1 block font-semibold">{p.org}</span>
                     </p>
                     <p className="text-sm font-semibold">

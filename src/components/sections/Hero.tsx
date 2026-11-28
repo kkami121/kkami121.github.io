@@ -3,9 +3,8 @@ import { animate, stagger } from 'animejs';
 import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion } from '../../hooks/motion';
 import { profile } from '../../data/profile';
-import CountUp from '../ui/CountUp';
 import HubGraphic from '../ui/HubGraphic';
-import { IconArrowUpRight, IconBoard, IconDownload, IconGithub, IconMail, IconPen } from '../ui/Icons';
+import { IconArrowUpRight, IconBoard, IconDownload, IconGithub, IconPen } from '../ui/Icons';
 
 /** headline 의 한 줄에서 highlight 단어만 형광펜 처리 */
 function Highlighted({ line, word }: { line: string; word: string }) {
@@ -39,10 +38,10 @@ export default function Hero() {
   }, []);
 
   const links = [
-    { href: `mailto:${profile.email}`, label: h.cta.email, Icon: IconMail, external: false },
-    { href: profile.github, label: h.cta.github, Icon: IconGithub, external: true },
-    { href: profile.resume, label: h.cta.resume, Icon: IconDownload, external: true },
-    { href: profile.blog, label: h.cta.blog, Icon: IconPen, external: true },
+    // 순서: GitHub → 블로그 → 이력서 (이메일은 헤더·Contact 의 연락하기 버튼으로)
+    { href: profile.github, label: h.cta.github, Icon: IconGithub },
+    { href: profile.blog, label: h.cta.blog, Icon: IconPen },
+    { href: profile.resume, label: h.cta.resume, Icon: IconDownload },
   ];
 
   return (
@@ -105,13 +104,14 @@ export default function Hero() {
               </span>
               {h.status}
             </p>
-            <ul data-hero className="mt-6 flex flex-wrap gap-2">
-              {links.map(({ href, label, Icon, external }) => (
+            <ul data-hero className="mt-6 flex flex-nowrap gap-2">
+              {links.map(({ href, label, Icon }) => (
                 <li key={href}>
                   <a
                     href={href}
-                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-[0.82rem] font-medium text-muted transition-colors hover:border-ink hover:text-ink"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-3.5 text-[0.82rem] font-medium text-muted transition-colors hover:border-ink hover:text-ink"
                   >
                     <Icon width={15} height={15} />
                     {label}
@@ -122,19 +122,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* 핵심 수치 */}
-        <dl data-hero className="mt-16 grid grid-cols-2 gap-3 md:mt-24 lg:grid-cols-4">
-          {h.metrics.map((m, i) => (
-            <div key={i} className="rounded-[var(--radius-card)] border border-line bg-card p-5 md:p-6">
-              <dt className="text-sm text-muted">{m.label}</dt>
-              <dd className="mt-3 font-mono text-4xl font-medium tracking-tighter md:text-5xl">
-                <CountUp value={m.value} prefix={m.prefix} />
-                <span className="text-accent">{m.suffix}</span>
-              </dd>
-              {m.note && <dd className="mt-2 text-xs text-faint md:text-sm">{m.note}</dd>}
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

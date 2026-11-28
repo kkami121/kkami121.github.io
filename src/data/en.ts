@@ -109,27 +109,6 @@ const en: Content = {
         ],
       },
       {
-        title: 'From building and running systems alone',
-        items: [
-          {
-            title: 'Assume integrations will fail',
-            body: 'Email and Teams will go down at some point. That is why notifications are sent asynchronously after commit and de-duplicated across servers. When an outside system stops, the business process must not.',
-          },
-          {
-            title: 'Run books are part of the product',
-            body: 'A system built by one person stops when that person is away. Every system I build ships with a user guide plus an operations and handover document covering deployment, rollback and server rebuilds.',
-          },
-          {
-            title: 'What people must remember eventually gets missed',
-            body: 'Revoking leavers’ permissions, checking deadlines and expiries, reminding people of meetings — anything that relies on memory slips. Replacing them with hourly and daily schedulers was the most reliable improvement.',
-          },
-          {
-            title: 'Requirements live on the floor',
-            body: 'The tablet fabric-inspection screen only took shape after I saw the paper checklists and the walking routes at the overseas plant. Problems seen where people work were more accurate than requirements gathered in a meeting room.',
-          },
-        ],
-      },
-      {
         title: 'From working with AI tools',
         items: [
           {
@@ -152,7 +131,7 @@ const en: Content = {
       {
         title: 'Find the friction, propose first',
         body: 'I do not wait for requests. I look at the spreadsheets, email flows and floor routines teams already use, find what slows them down, and propose a system — then define it together with finance, HR, compliance and overseas plants.',
-        proof: ['Proposed the ITSM portal', 'On-site work at overseas plants'],
+        proof: ['Proposed the ITSM portal', 'Proposed data platforms (People · AI)', 'On-site work at overseas plants'],
       },
       {
         title: 'Own it end to end',
@@ -162,16 +141,16 @@ const en: Content = {
       {
         title: 'Automate the repetitive',
         body: 'Syncs, reminders and clean-ups people used to remember now run on schedulers: HR data every hour, meeting reminders 15 minutes ahead, leavers’ permissions every day.',
-        proof: ['90%↓ spreadsheet work', '50%↓ approval delay', '60%↑ inspection speed'],
+        proof: ['Hourly HR data sync', 'Auto emails for audits & expiry', '30%↓ email workload'],
       },
       {
         title: 'Connect scattered systems',
-        body: 'SSO (JWT) and signed links open the right screen straight from a notification; SAP HR data, in-app alerts, email, Teams and S3 are wired together, with async and de-duplicated delivery that assumes outside systems will fail.',
-        proof: ['3 request channels → 1', '4 platforms, one login'],
+        body: 'ITSM and the data platform verify SSO tokens (JWT) from the Sphere portal, so people get in without a separate login, and signed links in notification emails open the exact screen. The data platform supports both employee SSO and external accounts for overseas plants. With the RPA team, I built SSO mobile e-approval so approvals can happen in Teams and on mobile, cutting approval delays.',
+        proof: ['50%↓ approval delay', '4 platforms, one login'],
       },
       {
         title: 'Build fast, keep it running',
-        body: 'Spring Boot, FastAPI, React (TS), PostgreSQL, Docker and AWS — chosen per problem. AI coding tools add speed; design, security and production checks stay my responsibility.',
+        body: 'I built four data platforms in four and a half months and the four-module ITSM portal (requests, manuals, FAQ, training videos), and I still run both myself. Shared features such as login, permissions and notifications came first, and new features were layered on top so the systems could grow quickly.',
         proof: ['4 platforms in 4.5 months', 'ITSM: 50+ requests / month'],
       },
       {

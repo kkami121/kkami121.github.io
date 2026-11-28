@@ -327,15 +327,13 @@ export function buildPapers(t: Content, lang: Lang): { papers: PaperSpec[]; link
       ctx.fillStyle = 'rgba(180,60,60,0.25)';
       ctx.fillRect(p * 1.25, 0, 2, H);
       let y = label(ctx, t.board.notes.lessons, p * 1.6, p * 0.9, W * 0.032);
-      let n = 0;
-      t.lessons.groups.forEach((g) => {
-        y = text(ctx, g.title, p * 1.6, y + 4, W - p * 2.6, { size: W * 0.038, weight: 700, color: INK.accent, lh: 1.3, maxLines: 1 });
-        g.items.forEach((it) => {
-          n += 1;
-          y = text(ctx, `${String(n).padStart(2, '0')}  ${it.title}`, p * 1.6, y, W - p * 2.6, { size: W * 0.04, lh: 1.55, maxLines: 1, font: 'sans', weight: 500 });
+      // 그룹 제목 없이 항목만 이어서 번호 매김 (사이트 Lessons 와 동일)
+      y += W * 0.03;
+      t.lessons.groups
+        .flatMap((g) => g.items)
+        .forEach((it, n) => {
+          y = text(ctx, `${String(n + 1).padStart(2, '0')}  ${it.title}`, p * 1.6, y, W - p * 2.6, { size: W * 0.045, lh: 1.7, maxLines: 1, font: 'sans', weight: 500 });
         });
-        y += W * 0.02;
-      });
     },
   });
 
