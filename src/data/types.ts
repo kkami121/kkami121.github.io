@@ -136,6 +136,8 @@ export interface Content {
     headline: string[]; // 줄 단위
     highlight: string; // headline 안에서 강조할 단어
     intro: string;
+    /** 가운데 큰 문장: 줄 단위, note 가 있는 조각은 가리키면 사례가 나타나는 키워드 */
+    statement: { lines: { t: string; note?: string }[][]; hint: string };
     metrics: Metric[];
     cta: { about: string; work: string; email: string; github: string; resume: string; blog: string };
   };

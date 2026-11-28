@@ -299,7 +299,7 @@ export function buildPapers(t: Content, lang: Lang): { papers: PaperSpec[]; link
       t.strengths.items.forEach((s, i) => {
         label(ctx, `SYS-00${i + 1}`, p, y + 4, W * 0.022);
         y = text(ctx, s.title, p + W * 0.17, y, W - p * 2 - W * 0.17, { size: W * 0.04, weight: 700, lh: 1.3, maxLines: 1 });
-        const proof = (s.proof ?? []).join(' · ');
+        const proof = (s.proof ?? []).map((x) => `#${x}`).join('  ');
         y = text(ctx, proof, p + W * 0.17, y, W - p * 2 - W * 0.17, { size: W * 0.027, color: INK.accent, weight: 600, lh: 1.35, maxLines: 2 });
         y += W * 0.028;
       });

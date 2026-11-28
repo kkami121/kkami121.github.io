@@ -55,7 +55,15 @@ const en: Content = {
     headline: ['Scattered work,', 'one system.'],
     highlight: 'one system',
     intro:
-      'I find what slows teams down, propose a fix, and build it with them into a system people use every day — from the IT help desk and manuals to meeting-room booking and department data platforms.',
+      'A developer who finds what slows people down and proposes the fix before anyone asks. I own the work from planning through development, deployment and operations — automating the repetitive and bringing scattered systems together. I use AI to build fast, and I keep what I build running reliably.',
+    statement: {
+      lines: [
+        [{ t: 'Find the ' }, { t: 'friction', note: 'ITSM, proposed after watching spreadsheets and email threads' }, { t: ',' }],
+        [{ t: 'own it ' }, { t: 'to the end', note: 'Planning to deployment, operations and handover' }, { t: ',' }],
+        [{ t: 'automate', note: 'HR sync and leaver access revocation on schedulers' }, { t: ' the rest.' }],
+      ],
+      hint: 'Point at the underlined words',
+    },
     metrics: [
       { value: 90, suffix: '%↓', label: 'less spreadsheet work', note: 'Order & sales status moved into ERP' },
       { value: 50, suffix: '%↓', label: 'fewer approval delays', note: 'SSO mobile e-approval' },
@@ -116,8 +124,8 @@ const en: Content = {
             body: 'AI coding tools let me build four platforms alone in four and a half months. Design decisions, permission and security reviews, and production checks stay with me — moving faster means more to verify.',
           },
           {
-            title: 'AI adoption spreads when it is measured',
-            body: 'Building the AI platform showed that sharing use cases is not enough. Tracking subscription cost against time saved — the return on investment — is what moves teams and makes the next adoption decision easier.',
+            title: 'Spreading AI means moving both users and leadership',
+            body: 'For teams, real use cases from colleagues and hands-on training created the "I could try this too" moment. For leadership, I tracked subscription cost against time saved to show the return on investment in numbers.',
           },
         ],
       },
@@ -130,33 +138,33 @@ const en: Content = {
     items: [
       {
         title: 'Find the friction, propose first',
-        body: 'I do not wait for requests. I look at the spreadsheets, email flows and floor routines teams already use, find what slows them down, and propose a system — then define it together with finance, HR, compliance and overseas plants.',
-        proof: ['Proposed the ITSM portal', 'Proposed data platforms (People · AI)', 'On-site work at overseas plants'],
+        body: 'Rather than waiting for requests, I look for friction first in the spreadsheets, email flows and floor routines teams already use.',
+        proof: ['Proactive', 'ITSM'],
       },
       {
         title: 'Own it end to end',
-        body: 'Planning, data modeling, backend and frontend, Docker · Jenkins · Nginx delivery, operations and handover docs — all by one person, with rollback and rebuild procedures so others can take over.',
-        proof: ['ITSM & data platform, solo', 'Ops & handover docs'],
+        body: 'Planning, DB design, backend and frontend, through Docker · Jenkins · Nginx delivery and operations — I own the whole process myself.',
+        proof: ['FullStack', 'DevOps'],
       },
       {
         title: 'Automate the repetitive',
-        body: 'Syncs, reminders and clean-ups people used to remember now run on schedulers: HR data every hour, meeting reminders 15 minutes ahead, leavers’ permissions every day.',
-        proof: ['Hourly HR data sync', 'Auto emails for audits & expiry', '30%↓ email workload'],
+        body: 'Repetitive work people used to handle by hand — department mapping, admin permissions, email notifications — now runs on schedulers.',
+        proof: ['Scheduler', 'Email30%↓'],
       },
       {
         title: 'Connect scattered systems',
-        body: 'ITSM and the data platform verify SSO tokens (JWT) from the Sphere portal, so people get in without a separate login, and signed links in notification emails open the exact screen. The data platform supports both employee SSO and external accounts for overseas plants. With the RPA team, I built SSO mobile e-approval so approvals can happen in Teams and on mobile, cutting approval delays.',
-        proof: ['50%↓ approval delay', '4 platforms, one login'],
+        body: 'With SSO from the Sphere portal, people get into the in-house ERP, ITSM and data platforms without logging in separately.',
+        proof: ['SSO', 'OneLogin'],
       },
       {
         title: 'Build fast, keep it running',
-        body: 'I built four data platforms in four and a half months and the four-module ITSM portal (requests, manuals, FAQ, training videos), and I still run both myself. Shared features such as login, permissions and notifications came first, and new features were layered on top so the systems could grow quickly.',
-        proof: ['4 platforms in 4.5 months', 'ITSM: 50+ requests / month'],
+        body: 'Using generative AI, I built data platforms for four departments and a four-module ITSM (requests, manuals, FAQ, training videos) in four and a half months, and I run them myself.',
+        proof: ['4.5Months', 'SelfRun'],
       },
       {
         title: 'Put AI to work',
-        body: 'A Copilot agent grounded in manuals and FAQ, ChatGPT Enterprise management, tracking of AI subscriptions approved through internal requests, and ROI reporting — the groundwork for AI use across the company.',
-        proof: ['Copilot internal Q&A', 'AI ROI tracking'],
+        body: 'I built a Copilot agent grounded in ITSM, manuals and FAQ, so employees can ask common questions in one place, in plain language, and get answers right away.',
+        proof: ['Copilot', 'InternalQ&A'],
       },
     ],
   },

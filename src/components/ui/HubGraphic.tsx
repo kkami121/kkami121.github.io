@@ -1,98 +1,136 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { createTimeline, svg } from 'animejs';
+import { createTimeline, stagger, svg, utils, type Timeline } from 'animejs';
 import type { Lang } from '../../data/types';
 import { prefersReducedMotion } from '../../hooks/motion';
 
 /*
- * Hero 가운데 그래픽: "흩어진 업무를, 하나의 시스템으로."
- * 왼쪽의 메일·엑셀·전화·종이(흩어진 채널)에서 점이 날아와
- * 오른쪽 포털 안의 모듈 타일(문의·매뉴얼·회의실·캘린더·알림·데이터)이 차례로 켜짐.
- * 모션 최소화 설정에서는 모든 타일이 켜진 완성 상태로 정지.
+ * Hero 가운데 그래픽: 흩어진 업무 → IT 포털 안의 세 시스템 → SSO 한 번.
+ *  · 문의(메일·전화·메신저)        → ITSM
+ *  · 부서 요구사항(경영관리·인사·C&S) → 데이터 플랫폼
+ *  · 일정(회의실·포털 캘린더·MS 캘린더) → 캘린더 연동
+ * 레인별로 점이 흘러가 시스템이 켜지고, 마지막에 SSO 로 하나로 묶임 (루프).
+ * 레인에 마우스를 올리면 루프가 멈추고 그 레인만 강조. 떠나면 처음부터 다시.
+ * 모션 최소화 설정에서는 모두 켜진 완성 상태로 정지.
  */
 
-const SOURCES = [
-  { key: 'mail', label: 'MAIL', y: 62 },
-  { key: 'excel', label: 'EXCEL', y: 142 },
-  { key: 'call', label: 'CALL', y: 222 },
-  { key: 'paper', label: 'PAPER', y: 302 },
-] as const;
+type Src = { key: string; ko: string; en: string };
+type Lane = { sources: Src[]; ko: string; en: string; subKo: string; subEn: string; glyph: string };
 
-const TILES: { key: string; ko: string; en: string }[] = [
-  { key: 'inquiry', ko: '문의', en: 'Requests' },
-  { key: 'manual', ko: '매뉴얼', en: 'Manuals' },
-  { key: 'room', ko: '회의실', en: 'Rooms' },
-  { key: 'calendar', ko: '캘린더', en: 'Calendar' },
-  { key: 'alert', ko: '알림', en: 'Alerts' },
-  { key: 'data', ko: '데이터', en: 'Data' },
+const LANES: Lane[] = [
+  {
+    sources: [
+      { key: 'mail', ko: '메일', en: 'Email' },
+      { key: 'call', ko: '전화', en: 'Calls' },
+      { key: 'chat', ko: '메신저', en: 'Chat' },
+    ],
+    ko: 'ITSM',
+    en: 'ITSM',
+    subKo: '문의 · 매뉴얼 · FAQ',
+    subEn: 'requests · manuals · FAQ',
+    glyph: 'inquiry',
+  },
+  {
+    sources: [
+      { key: 'sheet', ko: '경영관리', en: 'Finance' },
+      { key: 'sheet', ko: '인사', en: 'HR' },
+      { key: 'sheet', ko: 'C&S', en: 'C&S' },
+    ],
+    ko: '데이터 플랫폼',
+    en: 'Data platforms',
+    subKo: '부서별 요구사항 · 4종',
+    subEn: 'per-team needs · 4 platforms',
+    glyph: 'data',
+  },
+  {
+    sources: [
+      { key: 'room', ko: '회의실', en: 'Rooms' },
+      { key: 'calendar', ko: '포털 캘린더', en: 'Portal' },
+      { key: 'calClock', ko: 'MS 캘린더', en: 'MS Cal' },
+    ],
+    ko: '캘린더 연동',
+    en: 'Calendar sync',
+    subKo: '회의실 예약 · 일정 동기화',
+    subEn: 'room booking · sync',
+    glyph: 'sync',
+  },
 ];
 
-// 포털 창 위치
-const PX = 148;
-const PY = 40;
-const PW = 238;
-const PH = 320;
-const ENTRY = { x: PX, y: PY + PH / 2 }; // 채널이 모이는 지점
+/* ── 레이아웃 (viewBox 400×400) ── */
+const CHIP = { x: 6, w: 84, h: 26 };
+const PORTAL = { x: 166, y: 8, w: 226, h: 380 };
+const HEAD_H = 34;
+const TILE = { x: PORTAL.x + 14, w: PORTAL.w - 28, h: 100 };
+const tileY = (l: number) => PORTAL.y + HEAD_H + 10 + l * 112;
+const tileCY = (l: number) => tileY(l) + TILE.h / 2;
+const chipY = (l: number, s: number) => tileCY(l) - 47 + s * 34;
 
-const tilePos = (i: number) => ({ x: PX + 14 + (i % 2) * 108, y: PY + 52 + Math.floor(i / 2) * 82 });
-
-/* 작은 선 아이콘들 (16×16 기준, x/y 는 왼쪽 위) */
-function Glyph({ kind, x, y }: { kind: string; x: number; y: number }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+/* 작은 선 아이콘 (16×16, x/y 는 왼쪽 위) */
+function Glyph({ kind, x, y, size = 16 }: { kind: string; x: number; y: number; size?: number }) {
+  const k = size / 16;
+  // 작게 그려도 선 굵기는 다른 아이콘과 비슷하게 유지
+  const c = { fill: 'none', stroke: 'currentColor', strokeWidth: Math.min(1.3 / k, 2.2), strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   const g: Record<string, ReactNode> = {
     mail: (
       <>
-        <rect x={0} y={2} width={16} height={12} rx={2} {...common} />
-        <path d="M0.5 3.5 8 9l7.5-5.5" {...common} />
+        <rect x={0} y={2} width={16} height={12} rx={2} {...c} />
+        <path d="M0.5 3.5 8 9l7.5-5.5" {...c} />
       </>
     ),
-    excel: (
+    call: <path d="M3 1h3l1.5 4-2 1.5a9 9 0 0 0 4 4l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.5 1.5A13.5 13.5 0 0 1 1.5 2.5 1.5 1.5 0 0 1 3 1Z" {...c} />,
+    chat: (
       <>
-        <rect x={0} y={0} width={16} height={16} rx={2} {...common} />
-        <path d="M0 5.5h16M0 10.5h16M5.5 0v16M10.5 0v16" {...common} />
+        <path d="M1 2h14v9H6l-4 3v-3H1Z" {...c} />
+        <path d="M4.5 6.5h7" {...c} />
       </>
     ),
-    call: <path d="M3 1h3l1.5 4-2 1.5a9 9 0 0 0 4 4l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.5 1.5A13.5 13.5 0 0 1 1.5 2.5 1.5 1.5 0 0 1 3 1Z" {...common} />,
-    paper: (
+    sheet: (
       <>
-        <path d="M3 0h7l4 4v12H3Z" {...common} />
-        <path d="M10 0v4h4M5.5 8h6M5.5 11h6" {...common} />
-      </>
-    ),
-    inquiry: (
-      <>
-        <path d="M1 2h14v9H6l-4 3v-3H1Z" {...common} />
-        <path d="M4.5 6.5h7" {...common} />
-      </>
-    ),
-    manual: (
-      <>
-        <path d="M2 1h9l3 3v11H2Z" {...common} />
-        <path d="M5 6h6M5 9h6M5 12h4" {...common} />
+        <rect x={0} y={0} width={16} height={16} rx={2} {...c} />
+        <path d="M0 5.5h16M0 10.5h16M5.5 0v16" {...c} />
       </>
     ),
     room: (
       <>
-        <rect x={2} y={1} width={12} height={14} rx={1} {...common} />
+        <rect x={2} y={1} width={12} height={14} rx={1} {...c} />
         <circle cx={10.5} cy={8.5} r={0.8} fill="currentColor" />
       </>
     ),
     calendar: (
       <>
-        <rect x={1} y={2} width={14} height={13} rx={2} {...common} />
-        <path d="M1 6h14M5 0.5v3M11 0.5v3" {...common} />
-        <circle cx={5} cy={10} r={0.9} fill="currentColor" />
-        <circle cx={8} cy={10} r={0.9} fill="currentColor" />
+        <rect x={1} y={2} width={14} height={13} rx={2} {...c} />
+        <path d="M1 6h14M5 0.5v3M11 0.5v3" {...c} />
       </>
     ),
-    alert: (
+    // 일정 시각이 붙은 캘린더 (MS 캘린더용, 포털 캘린더와 구분)
+    calClock: (
       <>
-        <path d="M3 12h10l-1.5-2V7a3.5 3.5 0 0 0-7 0v3Z" {...common} />
-        <path d="M6.5 14a1.5 1.5 0 0 0 3 0" {...common} />
+        <path d="M8 15H2.5A1.5 1.5 0 0 1 1 13.5v-10A1.5 1.5 0 0 1 2.5 2h11A1.5 1.5 0 0 1 15 3.5V7" {...c} />
+        <path d="M1 6h14M5 0.5v3M11 0.5v3" {...c} />
+        <circle cx={12} cy={12} r={3.5} {...c} />
+        <path d="M12 10.3V12l1.1 0.8" {...c} />
       </>
     ),
-    data: <path d="M1 15h14M3 12V8M7 12V3M11 12V6M15 12v-2" {...common} />,
+    inquiry: (
+      <>
+        <path d="M1 2h14v9H6l-4 3v-3H1Z" {...c} />
+        <path d="M4.5 5.5h7M4.5 8h4" {...c} />
+      </>
+    ),
+    data: <path d="M1 15h14M3 12V8M7 12V3M11 12V6M15 12v-2" {...c} />,
+    sync: (
+      <>
+        <path d="M2.5 6.5A6 6 0 0 1 13 4M13.5 9.5A6 6 0 0 1 3 12" {...c} />
+        <path d="M13 1v3h-3M3 15v-3h3" {...c} />
+      </>
+    ),
+    lock: (
+      <>
+        <rect x={2} y={7} width={12} height={8} rx={2} {...c} />
+        <path d="M5 7V5a3 3 0 0 1 6 0v2" {...c} />
+      </>
+    ),
   };
-  return <g transform={`translate(${x} ${y})`}>{g[kind]}</g>;
+  return <g transform={`translate(${x} ${y})${k === 1 ? '' : ` scale(${k})`}`}>{g[kind]}</g>;
 }
 
 export default function HubGraphic({ lang }: { lang: Lang }) {
@@ -101,121 +139,169 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const lit = root.querySelectorAll<SVGGElement>('[data-lit]');
-    const sso = root.querySelector<SVGGElement>('[data-sso]')!;
+    const q = <T extends Element>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const lanes = q<SVGGElement>('[data-lane]');
+    const lit = q<SVGGElement>('[data-lit]');
+    const sso = q<SVGGElement>('[data-sso]');
 
     if (prefersReducedMotion()) {
-      lit.forEach((el) => (el.style.opacity = '1'));
-      sso.style.opacity = '1';
+      [...lit, ...sso].forEach((el) => (el.style.opacity = '1'));
       return;
     }
 
-    const paths = root.querySelectorAll<SVGPathElement>('[data-flow]');
-    const dots = root.querySelectorAll<SVGCircleElement>('[data-dot]');
-    const srcs = root.querySelectorAll<SVGGElement>('[data-src]');
-    sso.style.opacity = '0';
+    let tl: Timeline | null = null;
 
-    const tl = createTimeline({ loop: true, defaults: { ease: 'outCubic' } });
-    TILES.forEach((_, i) => {
-      const s = i % SOURCES.length;
-      tl.add(srcs[s], { opacity: [0.55, 1], duration: 160 })
-        .add(dots[s], { opacity: [0, 1], duration: 60 })
-        .add(dots[s], { ...svg.createMotionPath(paths[s]), duration: 560, ease: 'inOutSine' })
-        .add(dots[s], { opacity: 0, duration: 60 })
-        .add(lit[i], { opacity: [0, 1], scale: [0.96, 1], duration: 360 }, '-=60')
-        .add(srcs[s], { opacity: 0.55, duration: 200 }, '-=300');
+    const build = () => {
+      tl?.revert();
+      utils.set([...lit, ...sso], { opacity: 0 });
+      const t = createTimeline({ loop: true, defaults: { ease: 'outCubic' } });
+      LANES.forEach((_, l) => {
+        const srcs = q<SVGGElement>(`[data-src="${l}"]`);
+        const dots = q<SVGCircleElement>(`[data-dot="${l}"]`);
+        const paths = q<SVGPathElement>(`[data-flow="${l}"]`);
+        t.add(srcs, { opacity: [0.5, 1], duration: 200, delay: stagger(70) });
+        dots.forEach((d, s) => {
+          t.add(d, { opacity: [0, 1], duration: 60 }, s === 0 ? '<<+=120' : '<<+=110')
+            .add(d, { ...svg.createMotionPath(paths[s]), duration: 620, ease: 'inOutSine' }, '<<')
+            .add(d, { opacity: 0, duration: 80 }, '<<+=560');
+        });
+        t.add(lit[l], { opacity: [0, 1], scale: [0.97, 1], duration: 380 }, '-=40')
+          .add(srcs, { opacity: 0.5, duration: 300 }, '<<');
+      });
+      t.add(sso, { opacity: [0, 1], duration: 450 }, '+=150')
+        .add([...lit, ...sso], { opacity: 0, duration: 500, delay: 2600 });
+      tl = t;
+    };
+    build();
+
+    // 레인 호버: 루프 멈추고 해당 레인만 강조
+    const enter = (l: number) => () => {
+      tl?.pause();
+      lanes.forEach((g, i) => {
+        g.style.transition = 'opacity .3s';
+        g.style.opacity = i === l ? '1' : '0.3';
+      });
+      lit.forEach((el, i) => (el.style.opacity = i === l ? '1' : '0'));
+      q<SVGGElement>('[data-src]').forEach((el) => (el.style.opacity = el.dataset.src === String(l) ? '1' : '0.5'));
+      q<SVGCircleElement>('[data-dot]').forEach((el) => (el.style.opacity = '0'));
+      sso.forEach((el) => (el.style.opacity = '1'));
+    };
+    const leave = () => {
+      lanes.forEach((g) => (g.style.opacity = '1'));
+      build();
+    };
+    const handlers = lanes.map((g, l) => {
+      const h = enter(l);
+      g.addEventListener('mouseenter', h);
+      g.addEventListener('mouseleave', leave);
+      return h;
     });
-    tl.add(sso, { opacity: [0, 1], translateY: [6, 0], duration: 500 })
-      .add([...lit, sso], { opacity: 0, duration: 500, delay: 2200 });
 
     return () => {
-      tl.revert();
+      lanes.forEach((g, l) => {
+        g.removeEventListener('mouseenter', handlers[l]);
+        g.removeEventListener('mouseleave', leave);
+      });
+      tl?.revert();
     };
   }, []);
 
-  const label =
-    lang === 'ko'
-      ? '메일·엑셀·전화·종이로 흩어진 업무가 문의·매뉴얼·회의실·캘린더·알림·데이터를 담은 하나의 포털로 모이는 그림'
-      : 'Work scattered across email, spreadsheets, calls and paper flowing into one portal with requests, manuals, rooms, calendar, alerts and data';
+  const ko = lang === 'ko';
+  const label = ko
+    ? '메일·전화·메신저 문의는 ITSM으로, 부서별 요구사항은 데이터 플랫폼으로, 회의실·포털 캘린더·MS 캘린더는 캘린더 연동으로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
+    : 'Requests from email, calls and chat flow into ITSM, team needs into data platforms, and rooms, portal and MS calendars into calendar sync — all three behind one SSO login in the IT portal';
 
   return (
     <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={label} className="h-auto w-full max-w-[420px]">
-      {/* 흩어진 채널 → 포털 입구 곡선 */}
-      {SOURCES.map((s) => (
-        <path
-          key={s.key}
-          data-flow
-          d={`M74,${s.y + 18} C112,${s.y + 18} 112,${ENTRY.y} ${ENTRY.x - 2},${ENTRY.y}`}
-          fill="none"
-          stroke="var(--line-strong)"
-          strokeDasharray="3 4"
-        />
-      ))}
-
-      {/* 채널 칩 */}
-      {SOURCES.map((s) => (
-        <g key={s.key} data-src opacity={0.55} style={{ color: 'var(--muted)' }}>
-          <rect x={10} y={s.y} width={64} height={36} rx={12} fill="var(--card)" stroke="var(--line-strong)" />
-          <Glyph kind={s.key} x={20} y={s.y + 10} />
-          <text x={42} y={s.y + 22} fontSize="7.5" fill="var(--faint)" fontFamily="var(--font-mono)">
-            {s.label}
-          </text>
-        </g>
-      ))}
-
-      {/* 포털 창 */}
-      <rect x={PX} y={PY} width={PW} height={PH} rx={18} fill="var(--surface)" stroke="var(--line-strong)" />
-      <circle cx={PX + 18} cy={PY + 18} r={3.5} fill="var(--line-strong)" />
-      <circle cx={PX + 30} cy={PY + 18} r={3.5} fill="var(--line-strong)" />
-      <circle cx={PX + 42} cy={PY + 18} r={3.5} fill="var(--line-strong)" />
-      <rect x={PX + 110} y={PY + 10} width={114} height={16} rx={8} fill="var(--card)" />
-      <text x={PX + 167} y={PY + 21} textAnchor="middle" fontSize="7.5" fill="var(--faint)" fontFamily="var(--font-mono)">
-        portal
+      {/* ── IT 포털 ── */}
+      <rect x={PORTAL.x} y={PORTAL.y} width={PORTAL.w} height={PORTAL.h} rx={18} fill="var(--surface)" stroke="var(--line-strong)" />
+      <line x1={PORTAL.x} x2={PORTAL.x + PORTAL.w} y1={PORTAL.y + HEAD_H} y2={PORTAL.y + HEAD_H} stroke="var(--line)" />
+      <text x={PORTAL.x + 16} y={PORTAL.y + 21.5} fontSize="10" fontWeight="600" fill="var(--ink)">
+        {ko ? 'IT 포털' : 'IT Portal'}
       </text>
-      <line x1={PX} x2={PX + PW} y1={PY + 36} y2={PY + 36} stroke="var(--line)" />
-      <circle cx={ENTRY.x} cy={ENTRY.y} r={3} fill="var(--line-strong)" />
-
-      {/* 모듈 타일 */}
-      {TILES.map((tile, i) => {
-        const { x, y } = tilePos(i);
-        return (
-          <g key={tile.key}>
-            {/* 기본(꺼진) 상태 */}
-            <g style={{ color: 'var(--faint)' }}>
-              <rect x={x} y={y} width={102} height={72} rx={12} fill="var(--card)" stroke="var(--line)" />
-              <Glyph kind={tile.key} x={x + 12} y={y + 12} />
-              <text x={x + 12} y={y + 46} fontSize="10" fill="var(--faint)">
-                {tile[lang]}
-              </text>
-              <rect x={x + 12} y={y + 54} width={[46, 38, 52, 30, 42, 56][i]} height={4} rx={2} fill="var(--line-strong)" />
-            </g>
-            {/* 켜진 상태 (애니메이션 대상) */}
-            <g data-lit opacity={0} style={{ color: 'var(--accent)', transformBox: 'fill-box', transformOrigin: 'center' }}>
-              <rect x={x} y={y} width={102} height={72} rx={12} fill="var(--accent-soft)" stroke="var(--accent)" />
-              <Glyph kind={tile.key} x={x + 12} y={y + 12} />
-              <text x={x + 12} y={y + 46} fontSize="10" fontWeight="600" fill="var(--ink)">
-                {tile[lang]}
-              </text>
-              <rect x={x + 12} y={y + 54} width={[46, 38, 52, 30, 42, 56][i]} height={4} rx={2} fill="var(--accent)" />
-              <circle cx={x + 88} cy={y + 14} r={3} fill="var(--accent)" />
-            </g>
-          </g>
-        );
-      })}
-
-      {/* 이동하는 점 */}
-      {SOURCES.map((s) => (
-        <circle key={s.key} data-dot cx={0} cy={0} r={4} fill="var(--accent)" opacity={0} />
-      ))}
-
-      {/* 마지막: 한 번 로그인 */}
-      <g data-sso>
-        <rect x={PX + 44} y={PY + PH - 4} width={150} height={28} rx={14} fill="var(--card)" stroke="var(--line-strong)" />
-        <circle cx={PX + 60} cy={PY + PH + 10} r={3.5} fill="var(--accent)" />
-        <text x={PX + 72} y={PY + PH + 14} fontSize="8.5" fill="var(--ink)" fontFamily="var(--font-mono)">
+      {/* SSO 배지: 꺼진 상태 + 켜진 상태 */}
+      <g style={{ color: 'var(--faint)' }}>
+        <rect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} width={98} height={18} rx={9} fill="var(--card)" stroke="var(--line)" />
+        <Glyph kind="lock" x={PORTAL.x + PORTAL.w - 101} y={PORTAL.y + 12.5} size={8} />
+        <text x={PORTAL.x + PORTAL.w - 88} y={PORTAL.y + 20} fontSize="7.5" fill="var(--faint)" fontFamily="var(--font-mono)">
           SSO · ONE LOGIN
         </text>
       </g>
+      <g data-sso opacity={0} style={{ color: 'var(--accent)' }}>
+        <rect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} width={98} height={18} rx={9} fill="var(--accent-soft)" stroke="var(--accent)" />
+        <Glyph kind="lock" x={PORTAL.x + PORTAL.w - 101} y={PORTAL.y + 12.5} size={8} />
+        <text x={PORTAL.x + PORTAL.w - 88} y={PORTAL.y + 20} fontSize="7.5" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-mono)">
+          SSO · ONE LOGIN
+        </text>
+      </g>
+
+      {/* ── 레인 ── */}
+      {LANES.map((lane, l) => {
+        const ty = tileY(l);
+        const cy = tileCY(l);
+        return (
+          <g key={l} data-lane style={{ cursor: 'default' }}>
+            {/* 호버 영역 */}
+            <rect x={0} y={ty - 6} width={400} height={TILE.h + 12} fill="transparent" />
+
+            {lane.sources.map((_, i) => {
+              const y = chipY(l, i);
+              return (
+                <path
+                  key={`f${i}`}
+                  data-flow={l}
+                  d={`M${CHIP.x + CHIP.w} ${y + CHIP.h / 2} C${CHIP.x + CHIP.w + 40} ${y + CHIP.h / 2} ${TILE.x - 50} ${cy} ${TILE.x - 1} ${cy}`}
+                  fill="none"
+                  stroke="var(--line-strong)"
+                  strokeDasharray="3 4"
+                />
+              );
+            })}
+
+            {lane.sources.map((s, i) => {
+              const y = chipY(l, i);
+              return (
+                <g key={`s${i}`} data-src={l} opacity={0.5} style={{ color: 'var(--muted)' }}>
+                  <rect x={CHIP.x} y={y} width={CHIP.w} height={CHIP.h} rx={9} fill="var(--card)" stroke="var(--line-strong)" />
+                  <Glyph kind={s.key} x={CHIP.x + 9} y={y + 5} />
+                  <text x={CHIP.x + 31} y={y + 17} fontSize="9" fill="var(--muted)">
+                    {s[lang]}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* 시스템 타일: 꺼진 상태 */}
+            <g style={{ color: 'var(--faint)' }}>
+              <rect x={TILE.x} y={ty} width={TILE.w} height={TILE.h} rx={14} fill="var(--card)" stroke="var(--line)" />
+              <Glyph kind={lane.glyph} x={TILE.x + 14} y={ty + 16} />
+              <text x={TILE.x + 14} y={ty + 56} fontSize="13" fontWeight="600" fill="var(--faint)">
+                {lane[lang]}
+              </text>
+              <text x={TILE.x + 14} y={ty + 76} fontSize="8.5" fill="var(--faint)" fontFamily="var(--font-mono)">
+                {ko ? lane.subKo : lane.subEn}
+              </text>
+            </g>
+            {/* 시스템 타일: 켜진 상태 */}
+            <g data-lit opacity={0} style={{ color: 'var(--accent)', transformBox: 'fill-box', transformOrigin: 'center' }}>
+              <rect x={TILE.x} y={ty} width={TILE.w} height={TILE.h} rx={14} fill="var(--accent-soft)" stroke="var(--accent)" />
+              <Glyph kind={lane.glyph} x={TILE.x + 14} y={ty + 16} />
+              <circle cx={TILE.x + TILE.w - 16} cy={ty + 16} r={3.5} fill="var(--accent)" />
+              <text x={TILE.x + 14} y={ty + 56} fontSize="13" fontWeight="600" fill="var(--ink)">
+                {lane[lang]}
+              </text>
+              <text x={TILE.x + 14} y={ty + 76} fontSize="8.5" fill="var(--muted)" fontFamily="var(--font-mono)">
+                {ko ? lane.subKo : lane.subEn}
+              </text>
+            </g>
+
+            {/* 흐르는 점 */}
+            {lane.sources.map((_, i) => (
+              <circle key={`d${i}`} data-dot={l} cx={0} cy={0} r={3.5} fill="var(--accent)" opacity={0} />
+            ))}
+          </g>
+        );
+      })}
     </svg>
   );
 }

@@ -175,6 +175,12 @@ body {
 /* 다이어그램 공통 */
 .diagram text { font-family: var(--font-mono); }
 
+/* Hero 문장 사례 한 줄 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* 보드 모드 필름 그레인 흔들림 */
 @keyframes grain {
   0% { background-position: 0 0; }

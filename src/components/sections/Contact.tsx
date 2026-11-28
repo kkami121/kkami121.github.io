@@ -38,7 +38,7 @@ export default function Contact() {
           {/* 헤더 "연락하기"와 같은 스타일 */}
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex h-14 max-w-full items-center gap-3 rounded-full px-6 text-[0.95rem] font-semibold sm:text-base border border-accent/40 bg-[color-mix(in_srgb,var(--accent)_14%,var(--bg))] text-accent-strong transition-colors hover:border-accent hover:bg-[color-mix(in_srgb,var(--accent)_24%,var(--bg))]"
+            className="inline-flex h-14 max-w-full items-center gap-3 rounded-full px-6 text-[0.95rem] font-semibold sm:text-base border border-line-strong bg-white text-neutral-900 transition-colors hover:bg-neutral-200"
           >
             <IconMail width={20} height={20} className="shrink-0" />
             <span className="truncate">{profile.email}</span>

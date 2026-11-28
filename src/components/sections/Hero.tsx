@@ -79,7 +79,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* 가운데: 흩어진 채널 → 하나의 포털 그래픽 */}
+          {/* 가운데: 문의→ITSM, 요구사항→데이터 플랫폼, 일정→캘린더 연동, SSO 로 하나 */}
           <div data-hero className="order-3 flex justify-center lg:order-2">
             <HubGraphic lang={lang} />
           </div>
