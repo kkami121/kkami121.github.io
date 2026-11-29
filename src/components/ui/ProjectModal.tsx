@@ -6,7 +6,6 @@ import { prefersReducedMotion } from '../../hooks/motion';
 import Diagram from '../diagrams/Diagram';
 import Tag from './Tag';
 import ScreenMockup, { SCREEN_CAPTIONS } from '../mockups/ScreenMockup';
-import SketchGraphic from './SketchGraphic';
 
 interface Props {
   project: FeaturedProject | null;
@@ -90,25 +89,14 @@ export default function ProjectModal({ project, onClose }: Props) {
               <figcaption className="label mt-3 px-1">{t.ui.architecture}</figcaption>
             </figure>
 
-            {/* ITSM: 손그림 기획 스케치 → 실제 화면 (모달을 열 때 재생) */}
-            {project.id === 'itsm' && (
-              <figure className="mt-4 rounded-[var(--radius-card)] bg-card p-3 md:p-5">
-                <div className="flex justify-center rounded-[var(--radius-inner)] bg-card-inner p-3 md:p-5">
-                  <SketchGraphic lang={lang} />
-                </div>
-                <figcaption className="label mt-3 px-1">
-                  {lang === 'ko' ? '기획 스케치에서 실제 화면까지' : 'From sketch to screen'}
-                </figcaption>
-              </figure>
-            )}
-
             {project.screens && project.screens.length > 0 && (
               <section aria-label={t.ui.screens} className="mt-4">
                 <ul className="grid gap-4 sm:grid-cols-2">
-                  {project.screens.map((s) => (
+                  {project.screens.map((s, i) => (
                     <li key={s}>
                       <figure className="rounded-[var(--radius-card)] bg-card p-3">
-                        <ScreenMockup kind={s} lang={lang} decorative />
+                        {/* ITSM: 기획 스케치 → 실제 화면 (모달을 열 때 재생, 목업마다 조금씩 늦게 시작) */}
+                        <ScreenMockup kind={s} lang={lang} decorative sketch={project.id === 'itsm'} sketchDelay={i * 500} />
                         <figcaption className="mt-2.5 px-1 text-sm text-muted">{SCREEN_CAPTIONS[s][lang]}</figcaption>
                       </figure>
                     </li>

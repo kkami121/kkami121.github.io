@@ -85,30 +85,32 @@ function GroupLabel({ x, y, children }: { x: number; y: number; children: string
 function Itsm() {
   return (
     <>
-      <Box x={14} y={46} w={96} h={40} label="Portal SSO" sub="JWT · signed link" />
-      <Box x={14} y={130} w={96} h={40} label="Users" sub="web · mobile" />
-      <Box x={14} y={214} w={96} h={40} label="Copilot Agent" sub="FAQ viewer + OCR" dashed />
+      <Box x={14} y={46} w={96} h={40} label="Portal SSO" sub="JWT · signed link" />
+      <Box x={14} y={130} w={96} h={40} label="Users" sub="web · mobile" />
+      <Box x={14} y={214} w={96} h={40} label="Copilot Agent" sub="ITSM·manual·FAQ PDF" dashed />
       <Box x={128} y={130} w={64} h={40} label="Nginx" />
 
       <rect x={212} y={22} width={156} height={256} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
       <GroupLabel x={222} y={38}>SPRING BOOT</GroupLabel>
-      <Box x={222} y={48} w={136} h={44} label="Inquiry flow" sub="submit→accept→answer" accent />
-      <Box x={222} y={102} w={136} h={44} label="Manuals" sub="PDFBox · Range stream" />
+      <Box x={222} y={48} w={136} h={44} label="ITSM Inquiry" sub="submit→accept→answer · cc" accent />
+      <Box x={222} y={102} w={136} h={44} label="Manuals" sub="PDFBox · Range stream" />
       <Box x={222} y={156} w={136} h={44} label="FAQ" sub="HTML sanitize" />
-      <Box x={222} y={210} w={136} h={44} label="Training video" sub="FFmpeg · .vtt" />
+      <Box x={222} y={210} w={136} h={44} label="Training video" sub="FFmpeg · vtt" />
 
-      <Box x={384} y={48} w={92} h={44} label="PostgreSQL" sub="JPA · MyBatis" />
-      <Box x={384} y={128} w={92} h={44} label="Mail · Teams" sub="after-commit" accent />
-      <Box x={384} y={210} w={92} h={44} label="File cache" sub="background" />
+      <Box x={384} y={48} w={92} h={44} label="PostgreSQL" sub="MyBatis" />
+      <Box x={384} y={128} w={92} h={44} label="Mail" sub="submit · answer · cc" accent />
+      <Box x={384} y={210} w={92} h={44} label="AWS S3" sub="upload · local cache" />
 
       <Arrow d="M60,86 L60,126" />
       <Arrow d="M110,150 L124,150" />
       <Arrow d="M192,150 L208,150" />
-      <Arrow d="M110,234 L208,234" dashed />
+      {/* 최신 자료를 PDF 로 만들어 에이전트 지식 소스로 제공 */}
+      <Arrow d="M208,234 L114,234" dashed />
+      <text x={161} y={228} textAnchor="middle" fontSize="7" fill="var(--faint)">latest PDF</text>
       <Arrow d="M358,70 L380,70" />
       <Arrow d="M358,80 C370,80 370,150 380,150" accent dashed />
       <Arrow d="M358,232 L380,232" />
-      <text x={240} y={294} fontSize="9" fill="var(--faint)">Docker · Jenkins · Nginx</text>
+      <text x={240} y={294} fontSize="9" fill="var(--faint)">Docker · Nginx</text>
     </>
   );
 }
@@ -117,7 +119,7 @@ function Platform() {
   const apps = ['C&S', 'Planning', 'People', 'AI', 'System'];
   return (
     <>
-      <GroupLabel x={14} y={26}>REACT · TYPESCRIPT</GroupLabel>
+      <GroupLabel x={14} y={26}>REACT · TYPESCRIPT</GroupLabel>
       {apps.map((a, i) => (
         <Box key={a} x={14 + i * 92} y={34} w={82} h={40} label={a} accent={i === 0} />
       ))}
@@ -126,8 +128,8 @@ function Platform() {
       ))}
 
       <rect x={14} y={108} width={450} height={70} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={24} y={124}>FASTAPI · SHARED CORE</GroupLabel>
-      <Box x={24} y={132} w={104} h={36} label="Auth · RBAC" />
+      <GroupLabel x={24} y={124}>FASTAPI · SHARED CORE</GroupLabel>
+      <Box x={24} y={132} w={104} h={36} label="Auth · RBAC" />
       <Box x={136} y={132} w={104} h={36} label="Common codes" />
       <Box x={248} y={132} w={104} h={36} label="Notify rules" />
       <Box x={360} y={132} w={94} h={36} label="i18n ko/en" />
@@ -139,7 +141,7 @@ function Platform() {
       <Arrow d="M78,178 L78,210" />
       <Arrow d="M232,178 L232,210" />
       <Arrow d="M393,178 L393,210" dashed />
-      <Box x={14} y={274} w={128} h={20} label="↻ HR sync · hourly" />
+      <Box x={14} y={274} w={128} h={20} label="↻ HR sync · hourly" />
     </>
   );
 }
@@ -149,14 +151,14 @@ function Meeting() {
     <>
       <GroupLabel x={14} y={26}>SPHERE PORTAL</GroupLabel>
       <Box x={14} y={34} w={96} h={40} label="Groupware SSO" />
-      <Box x={14} y={92} w={96} h={40} label="Web · Mobile" />
+      <Box x={14} y={92} w={96} h={40} label="Web · Mobile" />
 
       <rect x={136} y={22} width={190} height={196} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={146} y={38}>SPRING MVC · JSP</GroupLabel>
+      <GroupLabel x={146} y={38}>SPRING MVC · JSP</GroupLabel>
       <Box x={146} y={46} w={170} h={36} label="Factory › Zone › Room" />
       <Box x={146} y={90} w={170} h={36} label="Booking" sub="regular·buyer·recurring" accent />
       <Box x={146} y={134} w={170} h={36} label="Conflict check" />
-      <Box x={146} y={176} w={170} h={34} label="Scheduler · T-15min" accent />
+      <Box x={146} y={176} w={170} h={34} label="Scheduler · T-15min" accent />
 
       <Box x={350} y={46} w={116} h={40} label="PostgreSQL" />
       <Box x={350} y={110} w={116} h={40} label="Calendar" sub="9-country holidays" />

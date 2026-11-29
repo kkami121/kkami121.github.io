@@ -1,41 +1,32 @@
-// 기술 이름 → Simple Icons (CC0). 목록에 없는 기술은 글자 모노그램으로 표시합니다.
-import {
-  siOpenjdk, siSpringboot, siSpring, siJavascript, siPostgresql, siHibernate, siHtml5, siPython,
-  siFastapi, siTypescript, siReact, siLinux, siDocker, siGit, siJenkins, siApachetomcat, siNginx,
-  siJsonwebtokens, siClaude, siThreedotjs, siFigma, siSap, siOpencv, siFfmpeg, siApache,
-} from 'simple-icons';
+// 기술 이름 → 아이콘.
+//  1) 원래 컬러 로고 (stackLogos.ts, Iconify 에서 추출)
+//  2) 컬러 로고가 없는 것은 Simple Icons 단색 (글자색을 따름)
+//  3) 둘 다 없으면 글자 모노그램
+import { siAnimedotjs, siYolo } from 'simple-icons';
+import mybatisLogo from '../../assets/stack/mybatis.png';
+import { STACK_LOGOS, type StackLogo } from './stackLogos';
 
-type SimpleIcon = { path: string; title: string };
+export type StackIcon =
+  | { kind: 'logo'; logo: StackLogo }
+  | { kind: 'image'; src: string; darkBackdrop?: boolean }
+  | { kind: 'mono'; path: string };
 
-export const STACK_ICONS: Record<string, SimpleIcon> = {
-  Java: siOpenjdk,
-  'Spring Boot': siSpringboot,
-  'Spring MVC': siSpring,
-  JavaScript: siJavascript,
-  PostgreSQL: siPostgresql,
-  JPA: siHibernate,
-  'HTML/CSS': siHtml5,
-  'Python (FastAPI)': siPython,
-  TypeScript: siTypescript,
-  React: siReact,
-  Linux: siLinux,
-  'Docker / Compose': siDocker,
-  Git: siGit,
-  Jenkins: siJenkins,
-  Tomcat: siApachetomcat,
-  Nginx: siNginx,
-  'SSO / JWT': siJsonwebtokens,
-  'Claude Agent SDK': siClaude,
-  'Three.js': siThreedotjs,
-  Figma: siFigma,
-  'SAP 연동': siSap,
-  'SAP integration': siSap,
-  OpenCV: siOpencv,
-  FFmpeg: siFfmpeg,
-  'Apache POI': siApache,
-  PDFBox: siApache,
-  FastAPI: siFastapi,
+const IMAGES: Record<string, { src: string; darkBackdrop?: boolean }> = {
+  // MyBatis 공식 로고의 새 (검은 새라 다크 모드에서는 밝은 바탕을 깔아 줌)
+  MyBatis: { src: mybatisLogo, darkBackdrop: true },
 };
+
+const MONO: Record<string, { path: string }> = {
+  'anime.js': siAnimedotjs,
+  YOLOv5: siYolo,
+};
+
+export function getStackIcon(name: string): StackIcon | null {
+  if (STACK_LOGOS[name]) return { kind: 'logo', logo: STACK_LOGOS[name] };
+  if (IMAGES[name]) return { kind: 'image', ...IMAGES[name] };
+  if (MONO[name]) return { kind: 'mono', path: MONO[name].path };
+  return null;
+}
 
 /** 아이콘이 없을 때 쓸 2글자 모노그램 */
 export const monogram = (name: string) =>

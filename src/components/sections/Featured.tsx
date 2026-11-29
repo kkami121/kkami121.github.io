@@ -67,10 +67,19 @@ export default function Featured() {
                   <div className="rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
                     <p className="leading-relaxed">{p.problem}</p>
                   </div>
-                  <div className="flex flex-1 flex-col justify-end px-3 pb-2 pt-8">
-                    <p className="text-sm text-muted">
-                      {t.ui.detail.role}: {p.role} · {p.period}
-                    </p>
+                  <div className="flex flex-1 flex-col justify-end px-3 pb-2 pt-3">
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-muted">
+                      <dt>{t.ui.detail.role}</dt>
+                      <dd>{p.role}</dd>
+                      <dt>{t.ui.detail.period}</dt>
+                      <dd>{p.period}</dd>
+                      {p.operation && (
+                        <>
+                          <dt>{t.ui.detail.operation}</dt>
+                          <dd>{p.operation}</dd>
+                        </>
+                      )}
+                    </dl>
                     <ul className="mt-3 space-y-1.5">
                       {p.results.map((r) => (
                         <li key={r} className="flex items-baseline gap-2 font-semibold">

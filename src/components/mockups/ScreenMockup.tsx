@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { animate, stagger } from 'animejs';
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { animate, createTimeline, stagger, svg, utils } from 'animejs';
+import { checkPath, HAND_FONT, NOTE_SIZE, noteWidth, roughRect, SKETCH_NOTES } from './sketch';
 import type { Lang, ScreenKey } from '../../data/types';
 import { prefersReducedMotion } from '../../hooks/motion';
 
@@ -11,7 +12,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
  */
 
 export const SCREEN_CAPTIONS: Record<ScreenKey, Record<Lang, string>> = {
-  sphere: { ko: 'Sphere 포털 · 업무 알림 · 캘린더', en: 'Sphere portal · notifications · calendar' },
+  sphere: { ko: 'IT 통합 포털 · 업무 알림 · 캘린더', en: 'Integrated IT portal · notifications · calendar' },
   itsm: { ko: 'ITSM · 문의 상세', en: 'ITSM · request detail' },
   manual: { ko: '매뉴얼 · PDF 뷰어', en: 'Manuals · PDF viewer' },
   faq: { ko: 'FAQ · 카테고리별 질문', en: 'FAQ · by category' },
@@ -850,17 +851,84 @@ interface Props {
   active?: boolean;
   /** 같은 정보가 근처 텍스트에 있으면 스크린리더에서 숨김 */
   decorative?: boolean;
+  /**
+   * 기획 스케치 모드: 목업의 박스를 펜으로 따라 그린 뒤 손글씨 메모를 붙이고,
+   * 그 위로 실제 화면이 채워지고 메모 옆에 체크(반영됨). 한 번 재생 후 완성 상태로 멈춤.
+   */
+  sketch?: boolean;
+  /** 스케치 시작 지연(ms). 여러 목업을 차례로 재생할 때 사용 */
+  sketchDelay?: number;
   className?: string;
 }
 
-export default function ScreenMockup({ kind, lang, active = true, decorative = false, className = '' }: Props) {
-  const ref = useRef<SVGSVGElement>(null);
-  const clipId = `clip-${useId().replace(/:/g, '')}`;
-  const Screen = SCREENS[kind];
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
+export default function ScreenMockup({ kind, lang, active = true, decorative = false, sketch = false, sketchDelay = 0, className = '' }: Props) {
+  const ref = useRef<SVGSVGElement>(null);
+  const uid = useId().replace(/:/g, '');
+  const clipId = `clip-${uid}`;
+  const Screen = SCREENS[kind];
+  const notes = sketch ? (SKETCH_NOTES[kind] ?? []) : [];
+
+  // 스케치 모드 (그리기 전 화면이 잠깐 보이지 않도록 layout effect)
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!sketch || !root || !active) return;
+    const real = root.querySelector<SVGGElement>('[data-real]')!;
+    const layer = root.querySelector<SVGGElement>('[data-sketch]')!;
+    const wipes = [...root.querySelectorAll<SVGRectElement>('[data-wipe]')];
+    const marks = [...root.querySelectorAll<SVGPathElement>('[data-mark]')];
+    const checks = [...root.querySelectorAll<SVGPathElement>('[data-check]')];
+
+    if (prefersReducedMotion()) {
+      wipes.forEach((w) => w.setAttribute('width', w.dataset.w!));
+      return;
+    }
+
+    // 목업의 박스를 읽어 손그림 선으로 따라 그림 (작은 장식·배경 전체는 제외)
+    const boxes = [...real.querySelectorAll<SVGRectElement>('rect')]
+      .map((r) => ({ x: +r.getAttribute('x')!, y: +r.getAttribute('y')!, w: +r.getAttribute('width')!, h: +r.getAttribute('height')! }))
+      .filter((b) => b.w >= 20 && b.h >= 9 && !(b.w >= 470 && b.h >= 290))
+      .sort((a, b) => b.w * b.h - a.w * a.h)
+      .slice(0, 28)
+      .sort((a, b) => a.x - b.x || a.y - b.y);
+    const strokes = boxes.map((b, i) => {
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', roughRect(b.x, b.y, b.w, b.h, 13 + i * 7));
+      layer.appendChild(path);
+      return path;
+    });
+
+    const drawStrokes = svg.createDrawable(strokes);
+    // 메모별로 동그라미·화살표를 묶어서 → 그 메모의 글씨 순서로 재생
+    const noteMarks = wipes.map((_, i) => svg.createDrawable(marks.filter((m) => m.dataset.note === String(i))));
+    const drawChecks = svg.createDrawable(checks);
+    utils.set([...drawStrokes, ...noteMarks.flat(), ...drawChecks], { draw: '0 0' });
+    utils.set(real, { opacity: 0 });
+    utils.set(layer, { opacity: 1 });
+
+    const tl = createTimeline({ defaults: { ease: 'inOutSine' }, delay: 300 + sketchDelay });
+    tl.add(drawStrokes, { draw: ['0 0', '0 1'], duration: 420, delay: stagger(45) });
+    wipes.forEach((w, i) => {
+      tl.add(noteMarks[i], { draw: ['0 0', '0 1'], duration: 420, delay: stagger(120) }, i === 0 ? '+=150' : '+=100').add(
+        w,
+        { width: [0, Number(w.dataset.w)], duration: 650, ease: 'linear' },
+        '-=250',
+      );
+    });
+    tl.add(layer, { opacity: [1, 0.15], duration: 800, ease: 'outQuad' }, '+=450').add(real, { opacity: [0, 1], duration: 700, ease: 'outQuad' }, '<<');
+    if (checks.length) tl.add(drawChecks, { draw: ['0 0', '0 1'], duration: 260, ease: 'outQuad', delay: stagger(200) }, '+=100');
+
+    return () => {
+      tl.revert();
+      strokes.forEach((p) => p.remove());
+    };
+  }, [active, kind, sketch, sketchDelay]);
+
+  // 기본: [data-pop] 요소가 차례로 나타남 (스케치 모드에서는 화면 전체가 한 번에 채워지므로 생략)
   useEffect(() => {
     const root = ref.current;
-    if (!root || !active || prefersReducedMotion()) return;
+    if (sketch || !root || !active || prefersReducedMotion()) return;
     const els = root.querySelectorAll<SVGElement>('[data-pop]');
     if (!els.length) return;
     const anim = animate(els, {
@@ -873,7 +941,7 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
     return () => {
       anim.revert();
     };
-  }, [active, kind]);
+  }, [active, kind, sketch]);
 
   return (
     <svg
@@ -888,10 +956,37 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
         <clipPath id={clipId}>
           <rect x={0} y={0} width={480} height={300} rx={10} />
         </clipPath>
+        {notes.map((n, i) => (
+          <clipPath key={i} id={`${uid}-note-${i}`}>
+            <rect data-wipe data-w={noteWidth(n, lang)} x={n.x - 2} y={n.y - 15} width={0} height={22} />
+          </clipPath>
+        ))}
       </defs>
       <g clipPath={`url(#${clipId})`}>
         <rect x={0} y={0} width={480} height={300} fill={S.bg} />
-        <Screen />
+        <g data-real>
+          <Screen />
+        </g>
+        {sketch && (
+          <>
+            {/* 펜 스케치 (선은 effect 에서 목업 박스를 읽어 생성) */}
+            <g data-sketch fill="none" stroke="var(--muted)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.15} />
+            {/* 손글씨 메모 */}
+            <g fill="none" stroke={S.accent} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              {notes.map((n, i) => (
+                <g key={i}>
+                  {n.marks.map((d, k) => (
+                    <path key={k} data-mark data-note={i} d={d} />
+                  ))}
+                  <text x={n.x} y={n.y} clipPath={`url(#${uid}-note-${i})`} fontFamily={HAND_FONT} fontSize={NOTE_SIZE} fill={S.accent} stroke="none">
+                    {n[lang]}
+                  </text>
+                  <path data-check d={checkPath(n)} strokeWidth={1.8} />
+                </g>
+              ))}
+            </g>
+          </>
+        )}
       </g>
       <rect x={0.5} y={0.5} width={479} height={299} rx={10} fill="none" stroke={S.strong} />
     </svg>

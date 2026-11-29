@@ -1,7 +1,7 @@
 import { usePrefs } from '../../hooks/usePrefs';
 import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
-import { STACK_ICONS, monogram } from '../ui/stackIcons';
+import { getStackIcon, monogram } from '../ui/stackIcons';
 
 export default function Stack() {
   const { t, lang } = usePrefs();
@@ -21,7 +21,7 @@ export default function Stack() {
             </div>
             <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
               {tier.items.map((item) => {
-                const icon = STACK_ICONS[item];
+                const icon = getStackIcon(item);
                 return (
                   <li key={item} className="group flex flex-col items-center text-center">
                     <span
@@ -30,7 +30,20 @@ export default function Stack() {
                         i === 0 ? 'border-line-strong bg-card text-ink' : 'border-line bg-card/60 text-muted'
                       }`}
                     >
-                      {icon ? (
+                      {icon?.kind === 'logo' ? (
+                        // 원래 컬러 로고 (Iconify 데이터, 신뢰할 수 있는 정적 SVG)
+                        <svg
+                          viewBox={icon.logo.viewBox}
+                          width="28"
+                          height="28"
+                          className={icon.logo.mono ? 'text-ink' : undefined}
+                          dangerouslySetInnerHTML={{ __html: icon.logo.body }}
+                        />
+                      ) : icon?.kind === 'image' ? (
+                        <span className={`flex h-8 w-8 items-center justify-center ${icon.darkBackdrop ? 'dark:rounded-full dark:bg-white/90' : ''}`}>
+                          <img src={icon.src} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+                        </span>
+                      ) : icon?.kind === 'mono' ? (
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
                           <path d={icon.path} />
                         </svg>

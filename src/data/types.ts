@@ -46,6 +46,8 @@ export interface FeaturedProject {
   period: string;
   org: string; // 예: '신원 · SAP 전환'
   role: string; // 예: '1인 개발·운영'
+  /** 오픈 이후 운영 상태 (있을 때만 카드에 '운영' 줄로 표시) */
+  operation?: string;
   diagram: DiagramKey;
   /** 카드·모달에 보여줄 화면 목업 (첫 번째가 대표) */
   screens?: ScreenKey[];
@@ -109,6 +111,8 @@ export interface Content {
     detail: {
       problem: string;
       role: string;
+      period: string;
+      operation: string;
       features: string;
       techPoints: string;
       results: string;
