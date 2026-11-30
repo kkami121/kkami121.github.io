@@ -958,7 +958,7 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
         </clipPath>
         {notes.map((n, i) => (
           <clipPath key={i} id={`${uid}-note-${i}`}>
-            <rect data-wipe data-w={noteWidth(n, lang)} x={n.x - 2} y={n.y - 15} width={0} height={22} />
+            <rect data-wipe data-w={noteWidth(n, lang)} x={n.x - 2} y={n.y - 14} width={0} height={20} />
           </clipPath>
         ))}
       </defs>
@@ -975,6 +975,8 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
             <g fill="none" stroke={S.accent} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               {notes.map((n, i) => (
                 <g key={i}>
+                  {/* 메모 뒤 종이 배경: 실제 화면이 채워진 뒤에도 글씨가 UI에 묻히지 않게 */}
+                  <rect x={n.x - 4} y={n.y - 13} width={noteWidth(n, lang) - 8} height={18} rx={3} fill={S.bg} opacity={0.9} stroke="none" />
                   {n.marks.map((d, k) => (
                     <path key={k} data-mark data-note={i} d={d} />
                   ))}

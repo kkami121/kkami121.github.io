@@ -3,7 +3,7 @@ import { animate } from 'animejs';
 import type { FeaturedProject } from '../../data/types';
 import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion } from '../../hooks/motion';
-import Diagram from '../diagrams/Diagram';
+import Diagram, { hasDetailedDiagram } from '../diagrams/Diagram';
 import Tag from './Tag';
 import ScreenMockup, { SCREEN_CAPTIONS } from '../mockups/ScreenMockup';
 
@@ -52,7 +52,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         // 배경(::backdrop) 클릭 시 닫기
         if (e.target === ref.current) ref.current?.close();
       }}
-      className="m-auto max-h-[calc(100dvh-24px)] w-[min(960px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       {project && (
         <article className="relative">
@@ -82,6 +82,11 @@ export default function ProjectModal({ project, onClose }: Props) {
               <div className="rounded-[var(--radius-inner)] bg-card-inner p-3 md:p-5">
               {project.image ? (
                 <img src={project.image} alt="" className="w-full rounded" loading="lazy" />
+              ) : hasDetailedDiagram(project.diagram) ? (
+                // 상세 다이어그램은 글자가 작아지지 않도록 모바일에선 가로 스크롤
+                <div className="overflow-x-auto">
+                  <Diagram kind={project.diagram} detailed className="min-w-[860px]" />
+                </div>
               ) : (
                 <Diagram kind={project.diagram} />
               )}
