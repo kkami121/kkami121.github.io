@@ -76,6 +76,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             <p className="mt-3 text-muted">{project.summary}</p>
             <p className="mt-3 label">
               {project.period} ::: {project.role}
+              {project.operation && <> ::: {project.operation}</>}
             </p>
 
             <figure className="mt-8 rounded-[var(--radius-card)] bg-card p-3 md:p-5">
@@ -100,8 +101,8 @@ export default function ProjectModal({ project, onClose }: Props) {
                   {project.screens.map((s, i) => (
                     <li key={s}>
                       <figure className="rounded-[var(--radius-card)] bg-card p-3">
-                        {/* ITSM: 기획 스케치 → 실제 화면 (모달을 열 때 재생, 목업마다 조금씩 늦게 시작) */}
-                        <ScreenMockup kind={s} lang={lang} decorative sketch={project.id === 'itsm'} sketchDelay={i * 500} />
+                        {/* 기획 스케치 → 실제 화면 (모달을 열 때 재생, 목업마다 조금씩 늦게 시작) */}
+                        <ScreenMockup kind={s} lang={lang} decorative sketch sketchDelay={i * 500} />
                         <figcaption className="mt-2.5 px-1 text-sm text-muted">{SCREEN_CAPTIONS[s][lang]}</figcaption>
                       </figure>
                     </li>

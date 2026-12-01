@@ -383,7 +383,7 @@ export function buildPapers(t: Content, lang: Lang): { papers: PaperSpec[]; link
       let y = label(ctx, t.board.notes.stack, p, p, W * 0.032);
       t.stack.tiers.forEach((tier, i) => {
         y = text(ctx, tier.name, p, y + 2, W - p * 2, { size: W * 0.045, weight: 700, color: i === 0 ? INK.accent : INK.ink, lh: 1.3 });
-        y = text(ctx, tier.items.join(', '), p, y, W - p * 2, { size: W * 0.03, color: INK.muted, lh: 1.4, maxLines: 3 });
+        y = text(ctx, tier.groups.flatMap((g) => g.items).join(', '), p, y, W - p * 2, { size: W * 0.03, color: INK.muted, lh: 1.4, maxLines: 3 });
         y += W * 0.02;
       });
     },

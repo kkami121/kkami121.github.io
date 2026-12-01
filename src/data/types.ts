@@ -53,6 +53,9 @@ export interface FeaturedProject {
   screens?: ScreenKey[];
   /** 나중에 실제 캡처를 넣을 경우 public/images/projects/ 경로 */
   image?: string;
+  /** 카드용 한 줄 요약: 문제 · 해결 (긴 배경은 problem 에) */
+  challenge: string;
+  solution: string;
   problem: string;
   roleDetail: string;
   features: string[];
@@ -109,6 +112,8 @@ export interface Content {
     all: string;
     status: Record<Status, string>;
     detail: {
+      challenge: string;
+      solution: string;
       problem: string;
       role: string;
       period: string;
@@ -160,7 +165,8 @@ export interface Content {
   stack: {
     label: string;
     title: string;
-    tiers: { name: string; caption: string; items: string[] }[];
+    /** 단계(주력·경험·기타) 안에서 같은 영역끼리 묶은 그룹 */
+    tiers: { name: string; caption: string; groups: { label: string; items: string[] }[] }[];
   };
   timeline: { label: string; title: string; items: TimelineItem[] };
   contact: { label: string; title: string; body: string; next: string; footer: string };

@@ -2,7 +2,7 @@
 //  1) 원래 컬러 로고 (stackLogos.ts, Iconify 에서 추출)
 //  2) 컬러 로고가 없는 것은 Simple Icons 단색 (글자색을 따름)
 //  3) 둘 다 없으면 글자 모노그램
-import { siAnimedotjs, siYolo } from 'simple-icons';
+import { siAnimedotjs, siGithub, siGitlab, siNotion } from 'simple-icons';
 import mybatisLogo from '../../assets/stack/mybatis.png';
 import { STACK_LOGOS, type StackLogo } from './stackLogos';
 
@@ -18,7 +18,9 @@ const IMAGES: Record<string, { src: string; darkBackdrop?: boolean }> = {
 
 const MONO: Record<string, { path: string }> = {
   'anime.js': siAnimedotjs,
-  YOLOv5: siYolo,
+  GitHub: siGithub,
+  GitLab: siGitlab,
+  Notion: siNotion,
 };
 
 export function getStackIcon(name: string): StackIcon | null {

@@ -342,6 +342,306 @@ function ItsmDetailed() {
   );
 }
 
+/* ───────── 상세 다이어그램 공통: 강조 루프 선 · 단계 번호 · 레인 ───────── */
+
+/** 강조 루프 선 (흐르는 점선, y1 → y2 방향으로 흐름) */
+function FlowLine({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
+  const id = useContext(IdCtx);
+  return (
+    <path
+      d={`M${x},${y1} L${x},${y2}`}
+      className="flow-up"
+      fill="none"
+      stroke="var(--accent-strong)"
+      strokeWidth={2.2}
+      strokeDasharray="6 4"
+      markerEnd={`url(#${id}-arr-accent)`}
+    />
+  );
+}
+
+function Step({ x, y, n, left, children }: { x: number; y: number; n: number; left?: boolean; children: string }) {
+  // left: 오른쪽 여백이 좁을 때 번호·라벨을 선 왼쪽에
+  const cx = left ? x + 14 : x - 14;
+  return (
+    <g>
+      <circle cx={cx} cy={y - 3} r={6} fill="var(--accent-strong)" />
+      <text x={cx} y={y} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="var(--bg)">
+        {n}
+      </text>
+      <text x={left ? x - 8 : x + 8} y={y} textAnchor={left ? 'end' : 'start'} fontSize="7.5" fill="var(--accent-strong)">
+        {children}
+      </text>
+    </g>
+  );
+}
+
+/** 왼쪽 계층 라벨 아래 보조 설명 (그룹 라벨 대신 — 연결선과 겹치지 않게) */
+function TierSub({ y, children }: { y: number; children: string }) {
+  return (
+    <text x={14} y={y} fontSize="7" fill="var(--faint)">
+      {children}
+    </text>
+  );
+}
+
+/** 오른쪽 레인 배경 + 상단 라벨 (사용자 요청 경로 / 레인 두 칸) */
+function Lanes({ h, left, mid, right }: { h: number; left: string; mid: string; right: string }) {
+  return (
+    <>
+      <rect x={664} y={12} width={336} height={h} rx={8} fill="var(--line)" opacity={0.45} />
+      <line x1={664} x2={664} y1={12} y2={12 + h} stroke="var(--line-strong)" strokeDasharray="2 4" />
+      <text x={90} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">{left}</text>
+      <text x={680} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">{mid}</text>
+      <text x={842} y={24} fontSize="7.5" letterSpacing="0.1em" fontWeight="600" fill="var(--accent-strong)">
+        {right}
+      </text>
+    </>
+  );
+}
+
+function Legend({ y, loop, note }: { y: number; loop: string; note?: string }) {
+  return (
+    <>
+      {note && (
+        <text x={14} y={y + 3} fontSize="8" fill="var(--faint)">
+          {note}
+        </text>
+      )}
+      <g fontSize="7.5" fill="var(--faint)">
+        <line x1={560} x2={584} y1={y} y2={y} stroke="var(--line-strong)" strokeWidth={1.2} />
+        <text x={590} y={y + 3}>sync request</text>
+        <line x1={664} x2={688} y1={y} y2={y} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={694} y={y + 3}>scheduled</text>
+        <line x1={760} x2={784} y1={y} y2={y} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={790} y={y + 3}>external</text>
+        <line x1={850} x2={874} y1={y} y2={y} stroke="var(--accent-strong)" strokeWidth={2.2} strokeDasharray="6 4" />
+        <text x={880} y={y + 3}>{loop}</text>
+      </g>
+    </>
+  );
+}
+
+/**
+ * 회의실 예약 상세 — 사용자 요청(SSO → Spring MVC 모듈)과
+ * 스케줄 작업(15분 전 알림 · 공휴일 동기화)을 레인으로 분리.
+ * 알림은 모든 서버에서 돌지만 DB 잠금으로 한 번만 발송되는 것이 핵심.
+ */
+function MeetingDetailed() {
+  const mods = [
+    { title: 'Room hierarchy', lines: ['Factory › Zone › Room', 'tree navigation', 'web · mobile layout'] },
+    { title: 'Booking', lines: ['regular · buyer', 'recurring (day/week)', 'participation'], accent: true },
+    { title: 'Conflict check', lines: ['recurring → occurrences', 'overlap per occurrence', 'reject before save'] },
+    { title: 'Calendar', lines: ['weekly room view', 'portal dashboard feed', 'holiday overlay'] },
+  ];
+  const colX = (i: number) => 90 + i * 144;
+  const colC = (i: number) => colX(i) + 64;
+  const NX = 680;
+  const KX = 842;
+  const CW = 150;
+  const NC = NX + CW / 2;
+  const KC = KX + CW / 2;
+  const BUS = 330;
+
+  return (
+    <>
+      {[92, 316].map((y) => (
+        <line key={y} x1={14} x2={996} y1={y} y2={y} stroke="var(--line)" strokeDasharray="1 4" />
+      ))}
+      <TierLabel y={58}>CLIENT</TierLabel>
+      <TierLabel y={200}>APP</TierLabel>
+      <TierLabel y={392}>DATA</TierLabel>
+      <Lanes h={296} left="USER REQUEST PATH" mid="OUT-OF-BAND · SYNC" right="REMINDER LOOP" />
+
+      {/* ── CLIENT ── */}
+      <Box x={90} y={30} w={170} h={48} label="Groupware SSO" sub="no extra login" />
+      <Box x={274} y={30} w={170} h={48} label="Web" sub="JSP · weekly calendar" />
+      <Box x={458} y={30} w={192} h={48} label="Mobile web" sub="book · join on the go" />
+      <Box x={NX} y={30} w={CW} h={48} label="Holiday source" sub="9 countries" dashed />
+      <Box x={KX} y={30} w={CW} h={48} label="Portal alert + Mail" sub="T-15 min · once" accent />
+
+      {[230, 359, 554].map((x) => (
+        <Arrow key={x} d={`M${x},78 L${x},120`} />
+      ))}
+
+      {/* ── APP ── */}
+      <rect x={84} y={100} width={572} height={164} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={96} y={117}>SPRING MVC · JSP</GroupLabel>
+      <rect x={672} y={100} width={322} height={164} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
+      <GroupLabel x={682} y={117}>SAME APP · SCHEDULED</GroupLabel>
+
+      {mods.map((_, i) => (
+        <line key={i} x1={colC(i)} x2={colC(i)} y1={250} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
+      ))}
+      <line x1={NC} x2={NC} y1={208} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
+
+      <Box x={90} y={124} w={560} h={30} label="Sphere portal session (SSO) · role check · Controller → Service → PostgreSQL" />
+      {mods.map((_, i) => (
+        <Arrow key={i} d={`M${colC(i)},154 L${colC(i)},162`} />
+      ))}
+      {mods.map((m, i) => (
+        <Node key={m.title} x={colX(i)} y={166} w={128} h={84} title={m.title} lines={m.lines} accent={m.accent} />
+      ))}
+      {/* Booking → Conflict check */}
+      <Arrow d="M362,208 L374,208" accent />
+
+      {/* 공휴일 동기화 */}
+      <Node x={NX} y={124} w={CW} h={84} title="Holiday sync" lines={['scheduled · 9 countries', 'upsert holiday table', '→ calendar overlay']} dashed />
+      {/* 그룹 라벨을 피해 오른쪽으로 */}
+      <Arrow d={`M${NX + CW - 16},78 L${NX + CW - 16},120`} dashed />
+
+      {/* 15분 전 알림: 모든 서버에서 돌지만 한 번만 발송 */}
+      <rect x={KX + 4} y={132} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
+      <rect x={KX + 2} y={128} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
+      <Node x={KX} y={124} w={CW} h={84} title="Reminder @ T-15" lines={['runs on every server', 'DB lock → send once', 'alert + mail']} accent />
+      <text x={KX + CW - 4} y={226} textAnchor="end" fontSize="7" fill="var(--faint)">× N servers</text>
+
+      <FlowLine x={KC} y1={BUS} y2={232} />
+      <FlowLine x={KC} y1={124} y2={82} />
+      <Step x={KC} y={290} n={1} left>bookings due in 15 min</Step>
+      <Step x={KC} y={108} n={2} left>lock won → send once</Step>
+
+      {/* ── 공유 데이터 ── */}
+      <line x1={colC(0)} x2={KC} y1={BUS} y2={BUS} stroke="var(--accent)" strokeWidth={1.6} />
+      {[...mods.map((_, i) => colC(i)), NC, KC].map((x) => (
+        <Dot key={x} x={x} y={BUS} />
+      ))}
+      <Arrow d={`M420,${BUS} L420,356`} accent />
+
+      <rect x={84} y={340} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={96} y={353}>SHARED DATA — ROOMS · BOOKINGS · HOLIDAYS</GroupLabel>
+      <Node
+        x={96}
+        y={360}
+        w={560}
+        h={56}
+        title="PostgreSQL"
+        lines={['factory · zone · room · bookings · recurring occurrences', 'holidays · reminder send log (lock)']}
+        accent
+      />
+      <Node x={672} y={360} w={320} h={56} title="Legacy bookings" lines={['one-off migration', '→ new room hierarchy']} dashed />
+      <Arrow d="M672,388 L660,388" dashed />
+
+      <Legend y={443} loop="reminder loop" />
+    </>
+  );
+}
+
+/**
+ * 데이터 플랫폼 상세 — React 앱 5개 → FastAPI 모듈 → 공통 기반(인증·권한·공통코드·알림·i18n).
+ * 오른쪽 레인: 매시간 SAP 인사 동기화(강조 루프)와 마감·만료 알림.
+ */
+function PlatformDetailed() {
+  const apps = [
+    { label: 'C&S', sub: 'compliance · audit' },
+    { label: 'Planning', sub: '9-step workflow' },
+    { label: 'People', sub: 'org · HR moves' },
+    { label: 'AI', sub: 'subscriptions · ROI' },
+    { label: 'System', sub: 'codes · roles' },
+  ];
+  const apis = [
+    { title: 'C&S', lines: ['factory profile', 'doc vault · expiry'] },
+    { title: 'Planning', lines: ['round → submit', '→ review'] },
+    { title: 'People', lines: ['org chart · staff', 'HR change log'], accent: true },
+    { title: 'AI', lines: ['ChatGPT API mgmt', 'cases · likes · stats'] },
+    { title: 'System', lines: ['common codes', 'menus · roles'] },
+  ];
+  const core = ['Auth · RBAC', 'Common codes', 'Notify rules', 'i18n ko / en'];
+  const ax = (i: number) => 90 + i * 114; // w104 + gap10
+  const ac = (i: number) => ax(i) + 52;
+  const NX = 680;
+  const KX = 842;
+  const CW = 150;
+  const NC = NX + CW / 2;
+  const KC = KX + CW / 2;
+  const BUS = 340;
+
+  return (
+    <>
+      {[88, 164, 326].map((y) => (
+        <line key={y} x1={14} x2={996} y1={y} y2={y} stroke="var(--line)" strokeDasharray="1 4" />
+      ))}
+      <TierLabel y={58}>CLIENT</TierLabel>
+      <TierLabel y={130}>REACT</TierLabel>
+      <TierSub y={142}>TypeScript</TierSub>
+      <TierLabel y={240}>FASTAPI</TierLabel>
+      <TierSub y={252}>Python · modules</TierSub>
+      <TierSub y={264}>on a shared core</TierSub>
+      <TierLabel y={400}>DATA</TierLabel>
+      <Lanes h={306} left="USER REQUEST PATH" mid="EXTERNAL · HOURLY ALERT" right="HR SYNC LOOP" />
+
+      {/* ── CLIENT ── */}
+      <Box x={90} y={30} w={270} h={44} label="Sphere Portal SSO" sub="one login → every platform" />
+      <Box x={380} y={30} w={270} h={44} label="Browser" sub="role-based menus · ko / en" />
+      <Box x={NX} y={30} w={CW} h={44} label="ChatGPT Enterprise" sub="API" dashed />
+      <Box x={KX} y={30} w={CW} h={44} label="SAP HR" sub="HR master data" accent />
+      <Arrow d="M225,74 L225,106" />
+      <Arrow d="M515,74 L515,106" />
+
+      {/* ── WEB: React 앱 5개 ── */}
+      {apps.map((a, i) => (
+        <Box key={a.label} x={ax(i)} y={110} w={104} h={40} label={a.label} sub={a.sub} accent={i === 2} />
+      ))}
+      {apps.map((a, i) => (
+        <Arrow key={a.label} d={`M${ac(i)},150 L${ac(i)},194`} />
+      ))}
+
+      {/* ── API: FastAPI ── */}
+      <rect x={84} y={172} width={572} height={146} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <rect x={672} y={172} width={322} height={146} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
+      <GroupLabel x={682} y={189}>SAME APP · HOURLY JOBS</GroupLabel>
+
+      {apis.map((_, i) => (
+        <line key={i} x1={ac(i)} x2={ac(i)} y1={248} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
+      ))}
+      <line x1={NC} x2={NC} y1={282} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
+
+      {apis.map((m, i) => (
+        <Node key={m.title} x={ax(i)} y={198} w={104} h={50} title={m.title} lines={m.lines} accent={m.accent} />
+      ))}
+      {core.map((c, i) => (
+        <Box key={c} x={90 + i * 143} y={262} w={131} h={30} label={c} />
+      ))}
+
+      {/* AI 모듈 → ChatGPT Enterprise API */}
+      <Arrow d={`M520,198 L520,160 L${NC},160 L${NC},78`} dashed />
+
+      {/* 매시간 알림 */}
+      <Node x={NX} y={198} w={CW} h={84} title="Alert job · hourly" lines={['deadlines · doc expiry', 'unsubmitted forms', '→ rule-based bell']} dashed />
+
+      {/* SAP 인사 동기화 루프 */}
+      <Node x={KX} y={198} w={CW} h={84} title="HR sync · hourly" lines={['advisory lock (1 run)', 'join · move · leave log', 'leaver SSO removed']} accent />
+      <FlowLine x={KC} y1={74} y2={194} />
+      <FlowLine x={KC} y1={282} y2={BUS - 4} />
+      <Step x={KC} y={136} n={1}>pull hourly</Step>
+      <Step x={KC} y={306} n={2}>write → history</Step>
+
+      {/* ── 공유 데이터 ── */}
+      <line x1={ac(0)} x2={KC} y1={BUS} y2={BUS} stroke="var(--accent)" strokeWidth={1.6} />
+      {[...apis.map((_, i) => ac(i)), NC, KC].map((x) => (
+        <Dot key={x} x={x} y={BUS} />
+      ))}
+      <Arrow d={`M420,${BUS} L420,366`} accent />
+      <Arrow d={`M760,${BUS} L760,366`} accent />
+
+      <rect x={84} y={350} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={96} y={363}>SHARED DATA LAYER — EVERY PLATFORM</GroupLabel>
+      <Node
+        x={96}
+        y={370}
+        w={560}
+        h={56}
+        title="PostgreSQL"
+        lines={['C&S · plans · people · AI usage · common codes', 'DB triggers → change history, independent of app code']}
+        accent
+      />
+      <Node x={672} y={370} w={320} h={56} title="AWS S3" lines={['attachments · signed URL', 'migrated with no downtime']} accent />
+
+      <Legend y={453} loop="HR sync loop" note="DEPLOY ▸ Docker · ~21k Python · ~67k TypeScript" />
+    </>
+  );
+}
+
 function Platform() {
   const apps = ['C&S', 'Planning', 'People', 'AI', 'System'];
   return (
@@ -410,12 +710,16 @@ const TITLES: Record<DiagramKey, string> = {
 };
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
+  meeting: 'Meeting room booking technical architecture. Users arrive through groupware SSO on web (JSP) or mobile web into the Sphere portal, a Spring MVC application with four modules: room hierarchy (factory, zone, room), booking (regular, buyer, recurring, participation), conflict check that expands recurring bookings into occurrences, and a calendar view feeding the portal dashboard. Outside the request path, a scheduled holiday sync loads holidays for nine countries, and a reminder job running on every server takes a database lock so the portal alert and mail 15 minutes before a meeting is sent only once. All modules share PostgreSQL; legacy bookings were migrated into it once.',
+  platform: 'Data platform technical architecture. Users sign in once through the Sphere portal SSO and use five React and TypeScript apps (C&S, planning, people, AI, system), each backed by an independent FastAPI module on a shared core of authentication and role-based access, common codes, notification rules and Korean/English i18n. The AI module calls the ChatGPT Enterprise API. Outside the request path, an hourly HR sync pulls SAP HR data under an advisory lock, records joins, moves and leavers and removes leavers from SSO, and an hourly alert job raises deadline, document expiry and unsubmitted-form alerts. Every platform shares PostgreSQL, where database triggers record change history, and AWS S3 for attachments behind signed URLs.',
   itsm: 'ITSM technical architecture. Clients (web/mobile in Vanilla JS, Sphere portal SSO issuing JWT, signed-token mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter verifies JWT and signed-link tokens and checks roles in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier sends mail, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content to PDF, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up leaver permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 
 /** 상세 다이어그램이 있는 종류는 모달에서 더 넓은 캔버스로 */
 const DETAILED_VIEWBOX: Partial<Record<DiagramKey, string>> = {
   itsm: '0 0 1004 494',
+  meeting: '0 0 1004 456',
+  platform: '0 0 1004 466',
 };
 
 export function hasDetailedDiagram(kind: DiagramKey) {
@@ -449,8 +753,8 @@ export default function Diagram({
     >
       <Defs />
       {kind === 'itsm' && (useDetailed ? <ItsmDetailed /> : <Itsm />)}
-      {kind === 'platform' && <Platform />}
-      {kind === 'meeting' && <Meeting />}
+      {kind === 'platform' && (useDetailed ? <PlatformDetailed /> : <Platform />)}
+      {kind === 'meeting' && (useDetailed ? <MeetingDetailed /> : <Meeting />)}
     </svg>
     </IdCtx.Provider>
   );

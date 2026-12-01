@@ -19,11 +19,16 @@ export default function Stack() {
               <p className="text-sm text-muted">{tier.caption}</p>
               {i === 0 && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 rounded-full bg-accent" />}
             </div>
-            <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
-              {tier.items.map((item) => {
+            {/* 같은 영역끼리 묶은 그룹: 작은 라벨 + 아이콘 줄 */}
+            <div className="flex flex-wrap gap-x-10 gap-y-8">
+            {tier.groups.map((g) => (
+            <section key={g.label} aria-label={g.label} className="min-w-0">
+            <h4 className="label mb-4">{g.label}</h4>
+            <ul className="flex flex-wrap gap-x-3 gap-y-6">
+              {g.items.map((item) => {
                 const icon = getStackIcon(item);
                 return (
-                  <li key={item} className="group flex flex-col items-center text-center">
+                  <li key={item} className="group flex w-[72px] flex-col items-center text-center">
                     <span
                       aria-hidden="true"
                       className={`flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors group-hover:border-ink ${
@@ -56,6 +61,9 @@ export default function Stack() {
                 );
               })}
             </ul>
+            </section>
+            ))}
+            </div>
           </div>
         ))}
       </div>

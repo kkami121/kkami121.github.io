@@ -64,9 +64,17 @@ export default function Featured() {
 
                 {/* 설명 카드 */}
                 <div className="flex flex-col rounded-[var(--radius-card)] bg-card p-3 md:p-5">
-                  <div className="rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
-                    <p className="leading-relaxed">{p.problem}</p>
-                  </div>
+                  {/* 문제 → 해결 (긴 배경 설명은 상세보기에) */}
+                  <dl className="space-y-5 rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+                    <div>
+                      <dt className="label">{t.ui.detail.challenge}</dt>
+                      <dd className="mt-1.5 leading-relaxed text-muted">{p.challenge}</dd>
+                    </div>
+                    <div>
+                      <dt className="label text-accent">{t.ui.detail.solution}</dt>
+                      <dd className="mt-1.5 font-medium leading-relaxed">{p.solution}</dd>
+                    </div>
+                  </dl>
                   <div className="flex flex-1 flex-col justify-end px-3 pb-2 pt-3">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-muted">
                       <dt>{t.ui.detail.role}</dt>

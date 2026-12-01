@@ -91,6 +91,44 @@ export const SKETCH_NOTES: Partial<Record<ScreenKey, SketchNote[]>> = {
     { marks: [ring(426, 8, 46, 16), arrow(312, 30, 420, 28, 10)], x: 194, y: 22, ko: '올리면 자동 인코딩', en: 'auto-encode' },
     { marks: [ring(163, 86, 14, 14), arrow(200, 46, 182, 82, 8)], x: 204, y: 50, ko: '자막·챕터 지원', en: 'subtitles · chapters' },
   ],
+
+  /* ── 회의실 예약 ── */
+  // 주간 캘린더: 공장›구역›회의실 · 예약 유형 · 반복 예약 + 충돌 검사
+  meeting: [
+    { marks: [ring(6, 26, 88, 48), arrow(124, 14, 98, 30, 8)], x: 128, y: 16, ko: '공장 › 구역 › 회의실', en: 'factory › zone › room' },
+    { marks: [ring(331, 63, 63, 28), arrow(300, 42, 326, 62, -8)], x: 196, y: 44, ko: '바이어·반복 예약', en: 'buyer · recurring' },
+    { marks: [ring(447, 271, 22, 22), arrow(436, 262, 448, 272, 4)], x: 300, y: 262, ko: '저장 전 충돌 검사', en: 'conflict check' },
+  ],
+  // 포털 홈: SSO · 15분 전 알림 · 캘린더 연동
+  sphere: [
+    { marks: [ring(8, 30, 53, 30), arrow(70, 13, 46, 28, 8)], x: 74, y: 17, ko: 'SSO로 바로 진입', en: 'one SSO login' },
+    { marks: [ring(296, 89, 22, 9), arrow(344, 80, 322, 92, 6)], x: 348, y: 82, ko: '회의 15분 전 알림', en: 'T-15 reminder' },
+    { marks: [ring(420, 252, 42, 6), arrow(408, 202, 436, 246, 8)], x: 340, y: 201, ko: '캘린더 연동', en: 'calendar sync' },
+  ],
+
+  /* ── 데이터 플랫폼 ── */
+  // C&S: 만료 임박 · 공장별 현황
+  cns: [
+    { marks: [ring(378, 58, 44, 52), arrow(344, 40, 380, 56, -8)], x: 250, y: 44, ko: '만료 임박 알림', en: 'expiry alerts' },
+    { marks: [ring(228, 148, 30, 13), arrow(302, 134, 260, 150, 8)], x: 250, y: 132, ko: '공장별 현황 한눈에', en: 'per-factory status' },
+  ],
+  // People: SAP 인사 매시간 동기화 · 변동 이력
+  people: [
+    { marks: [ring(402, 5, 72, 14), arrow(340, 13, 398, 12, -4)], x: 268, y: 17, ko: '매시간 동기화', en: 'hourly sync' },
+    { marks: [ring(216, 246, 32, 8), arrow(286, 232, 254, 248, 6)], x: 290, y: 230, ko: '발령·변동 이력 자동 기록', en: 'HR moves logged' },
+  ],
+  // 조직도: SAP 인사 데이터로 자동 생성
+  orgchart: [{ marks: [ring(200, 60, 80, 12), arrow(110, 92, 196, 68, -12)], x: 20, y: 104, ko: '인사 데이터로 자동 생성', en: 'built from HR data' }],
+  // 경영계획: 회차별 워크플로우 · 조직 × 단계 현황
+  plan: [
+    { marks: [ring(104, 84, 66, 10), arrow(234, 46, 172, 84, 10)], x: 236, y: 50, ko: '배포 → 작성 → 제출 → 검토', en: 'issue → submit → review' },
+    { marks: [ring(284, 146, 30, 10), arrow(284, 122, 294, 142, 6)], x: 180, y: 119, ko: '조직 × 단계 현황', en: 'team × stage' },
+  ],
+  // AI: 활용 사례 공유 · 투자 대비 효과
+  ai: [
+    { marks: [ring(16, 148, 112, 55), arrow(250, 76, 126, 150, 14)], x: 252, y: 80, ko: '활용 사례 · 좋아요 · 댓글', en: 'use cases · likes' },
+    { marks: [ring(358, 198, 44, 18), arrow(402, 184, 386, 196, 6)], x: 360, y: 180, ko: '투자 대비 효과', en: 'ROI' },
+  ],
 };
 
 export const HAND_FONT = "'Nanum Pen Script', cursive";
