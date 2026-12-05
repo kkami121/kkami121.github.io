@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
  */
 
 export const SCREEN_CAPTIONS: Record<ScreenKey, Record<Lang, string>> = {
-  sphere: { ko: 'IT 통합 포털 · 업무 알림 · 캘린더', en: 'Integrated IT portal · notifications · calendar' },
+  sphere: { ko: 'IT 통합 포털 · 통합 업무 알림 · 전사 캘린더', en: 'Integrated IT portal · work alerts · shared calendar' },
   itsm: { ko: 'ITSM · 문의 상세', en: 'ITSM · request detail' },
   manual: { ko: '매뉴얼 · PDF 뷰어', en: 'Manuals · PDF viewer' },
   faq: { ko: 'FAQ · 카테고리별 질문', en: 'FAQ · by category' },
@@ -65,11 +65,13 @@ const T = (x: number, y: number, s: string, size = 7, fill: string = S.faint, an
     {s}
   </text>
 );
+/** 화면 라벨(메뉴·버튼 이름) — 데이터는 계속 막대로 */
+const L = (lang: Lang, ko: string, en: string) => (lang === 'ko' ? ko : en);
 /** 고정 패턴의 "자연스러운" 길이 */
 const len = (i: number, base: number, spread: number) => base + ((i * 37 + 11) % spread);
 
 /** 왼쪽 아이콘 레일 + 메뉴 사이드바 (ITSM·매뉴얼·FAQ·교육영상 공통) */
-function SideNav({ active, items, width = 100 }: { active: number; items: number; width?: number }) {
+function SideNav({ active, items, width = 100, title, labels = [] }: { active: number; items: number; width?: number; title?: string; labels?: string[] }) {
   return (
     <g>
       <R x={0} y={0} w={20} h={300} r={0} fill={S.card} />
@@ -78,14 +80,14 @@ function SideNav({ active, items, width = 100 }: { active: number; items: number
       ))}
       <R x={20} y={0} w={width} h={300} r={0} fill={S.surface} />
       <line x1={20 + width} x2={20 + width} y1={0} y2={300} stroke={S.line} />
-      {B(30, 14, 34, S.ink, 6)}
-      {B(30, 25, 50)}
+      {title ? T(30, 20, title, 7.5, S.ink) : B(30, 14, 34, S.ink, 6)}
+      {!title && B(30, 25, 50)}
       <line x1={28} x2={12 + width} y1={36} y2={36} stroke={S.line} />
       {Array.from({ length: items }).map((_, i) => (
         <g key={i}>
           {i === 0 && <R x={26} y={42} w={width - 12} h={14} r={4} fill={S.soft} />}
           <circle cx={34} cy={49 + i * 18} r={2.2} fill={i === 0 ? S.accent : S.strong} />
-          {B(40, 47 + i * 18, len(i, 26, 30), i === 0 ? S.ink : S.strong)}
+          {labels[i] ? T(40, 51.5 + i * 18, labels[i], 6, i === 0 ? S.ink : S.faint) : B(40, 47 + i * 18, len(i, 26, 30), i === 0 ? S.ink : S.strong)}
         </g>
       ))}
       <R x={26} y={276} w={width - 12} h={16} r={5} fill={S.card} />
@@ -96,12 +98,12 @@ function SideNav({ active, items, width = 100 }: { active: number; items: number
 
 /* ── 화면별 목업 ───────────────────────────────────────────── */
 
-function Sphere() {
+function Sphere({ lang }: { lang: Lang }) {
   return (
     <g>
       <R x={0} y={0} w={480} h={24} r={0} fill={S.card} />
       <circle cx={14} cy={12} r={5.5} fill="none" stroke={S.accent} strokeWidth={1.5} />
-      {T(25, 15, 'SPHERE', 7.5, S.ink)}
+      {T(25, 15, L(lang, 'IT 통합 포털', 'IT Portal'), 7.5, S.ink)}
       <R x={390} y={6} w={40} h={12} r={6} fill={S.surface} stroke={S.strong} />
       <circle cx={446} cy={12} r={6} fill={S.strong} />
       {B(455, 10, 18)}
@@ -110,26 +112,26 @@ function Sphere() {
         <g key={i}>
           <R x={8 + i * 59} y={30} w={53} h={30} r={6} fill={S.card} />
           <R x={30 + i * 59} y={35} w={9} h={9} r={2} fill="none" stroke={S.faint} />
-          {B(24 + i * 59, 50, 21, S.ink)}
+          {T(34.5 + i * 59, 55, (lang === 'ko' ? ['SAP', 'PLM', 'SRM', 'MES', 'ITSM', '회의실', '메일', '데이터'] : ['SAP', 'PLM', 'SRM', 'MES', 'ITSM', 'Rooms', 'Mail', 'Data'])[i], 5.5, S.ink, 'middle')}
         </g>
       ))}
       {/* 전자결재 */}
       <R x={8} y={68} w={108} h={108} r={8} fill={S.surface} stroke={S.line} />
-      {B(16, 76, 34, S.ink, 5)}
+      {T(16, 81, L(lang, '전자결재', 'Approvals'), 7, S.ink)}
       <line x1={16} x2={60} y1={98} y2={98} stroke={S.ink} />
-      {B(20, 90, 24)}
-      {B(72, 90, 24)}
+      {T(38, 95, L(lang, '결재 대기', 'Pending'), 5.5, S.ink, 'middle')}
+      {T(84, 95, L(lang, '진행', 'Active'), 5.5, S.faint, 'middle')}
       <R x={16} y={104} w={92} h={16} r={4} fill={S.card} />
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
           <R x={16 + i * 23.5} y={126} w={20} h={30} r={4} fill={S.surface} stroke={S.line} />
           {T(26 + i * 23.5, 141, '0', 8, i === 1 ? S.accent : S.ink, 'middle')}
-          {B(20 + i * 23.5, 148, 12)}
+          {T(26 + i * 23.5, 152, (lang === 'ko' ? ['대기', '진행', '반려', '완료'] : ['Wait', 'Run', 'Back', 'Done'])[i], 4.5, S.faint, 'middle')}
         </g>
       ))}
       {/* 공지 */}
       <R x={122} y={68} w={160} h={108} r={8} fill={S.surface} stroke={S.line} />
-      {B(130, 76, 40, S.ink, 5)}
+      {T(130, 81, L(lang, '공지사항', 'Notices'), 7, S.ink)}
       {Array.from({ length: 6 }).map((_, i) => (
         <g key={i}>
           {B(130, 92 + i * 13, len(i, 70, 40))}
@@ -138,24 +140,27 @@ function Sphere() {
       ))}
       {/* 업무 알림 */}
       <R x={288} y={68} w={184} h={108} r={8} fill={S.surface} stroke={S.line} />
-      {B(296, 76, 44, S.ink, 5)}
+      {T(296, 81, L(lang, '업무 알림', 'Alerts'), 7, S.ink)}
+      <R x={327} y={75} w={12} h={8} r={4} fill={S.accent} />
+      {T(333, 81, '6', 5.5, 'var(--on-accent)', 'middle')}
       {Array.from({ length: 6 }).map((_, i) => (
         <g key={i} data-pop>
           <R x={296} y={89 + i * 13.5} w={22} h={9} r={2} fill={S.soft} />
-          {T(307, 95.5 + i * 13.5, 'ITSM', 5, S.accent, 'middle')}
+          {/* 업무 알림: 모든 시스템 알림이 한 목록에 */}
+          {T(307, 95.5 + i * 13.5, ['SAP', 'PLM', 'ITSM', 'MES', 'SRM', 'ROOM'][i], 5, S.accent, 'middle')}
           {B(324, 92 + i * 13.5, len(i, 56, 36), S.ink)}
           {B(436, 92 + i * 13.5, 28)}
         </g>
       ))}
       {/* 빠른 메뉴 */}
       <R x={8} y={182} w={108} h={112} r={8} fill={S.surface} stroke={S.line} />
-      {B(16, 190, 32, S.ink, 5)}
+      {T(16, 195, L(lang, '바로가기', 'Shortcuts'), 7, S.ink)}
       {Array.from({ length: 9 }).map((_, i) => (
         <R key={i} x={16 + (i % 3) * 31} y={202 + Math.floor(i / 3) * 29} w={27} h={25} r={4} fill={S.card} />
       ))}
       {/* 전체 공지 */}
       <R x={122} y={182} w={160} h={112} r={8} fill={S.surface} stroke={S.line} />
-      {B(130, 190, 40, S.ink, 5)}
+      {T(130, 195, L(lang, '전사 공지', 'Company news'), 7, S.ink)}
       {Array.from({ length: 7 }).map((_, i) => (
         <g key={i}>
           {B(130, 206 + i * 12.5, len(i + 3, 64, 46))}
@@ -164,10 +169,16 @@ function Sphere() {
       ))}
       {/* 캘린더 */}
       <R x={288} y={182} w={184} h={112} r={8} fill={S.surface} stroke={S.line} />
-      {B(296, 190, 36, S.ink, 5)}
+      {T(296, 195, L(lang, '전사 캘린더', 'Company calendar'), 7, S.ink)}
       <R x={418} y={187} w={46} h={11} r={4} fill={S.card} />
       <R x={419} y={188} w={15} h={9} r={3} fill={S.accent} />
-      {B(358, 204, 40, S.ink, 5)}
+      {(lang === 'ko' ? ['월', '주', '일'] : ['M', 'W', 'D']).map((v, i) =>
+        T(426.5 + i * 15, 195, v, 5.5, i === 0 ? 'var(--on-accent)' : S.faint, 'middle'),
+      )}
+      {T(381, 210, '‹  2026.12  ›', 6, S.ink, 'middle')}
+      {(lang === 'ko' ? ['일', '월', '화', '수', '목', '금', '토'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S']).map((v, i) =>
+        T(308 + i * 24.3, 220, v, 5, i === 0 ? S.accent : S.faint, 'middle'),
+      )}
       {[0, 1, 2].map((r) => (
         <line key={r} x1={296} x2={466} y1={222 + r * 24} y2={222 + r * 24} stroke={S.line} />
       ))}
@@ -183,10 +194,10 @@ function Sphere() {
   );
 }
 
-function Itsm() {
+function Itsm({ lang }: { lang: Lang }) {
   return (
     <g>
-      <SideNav active={0} items={6} />
+      <SideNav active={0} items={6} title="ITSM" labels={lang === 'ko' ? ['전체 문의', '내 문의', '처리 대기', '진행 중', '완료', '통계'] : ['All requests', 'My requests', 'Waiting', 'In progress', 'Done', 'Stats']} />
       {/* 헤더 카드 */}
       <R x={128} y={8} w={232} h={44} r={8} fill={S.surface} stroke={S.line} />
       <R x={136} y={16} w={24} h={12} r={4} fill={S.soft} stroke={S.accent} />
@@ -198,7 +209,7 @@ function Itsm() {
       {[0, 1, 2, 3].map((i) => B(218 + i * 34, 38, 28))}
       {/* 문의 내용 */}
       <R x={128} y={58} w={232} h={164} r={8} fill={S.surface} stroke={S.line} />
-      {B(136, 66, 34, S.ink, 5)}
+      {T(136, 71, L(lang, '문의 내용', 'Request'), 7, S.ink)}
       {[0, 1, 2, 3].map((i) => B(144, 82 + i * 9, len(i, 70, 70), S.ink))}
       <R x={144} y={122} w={150} h={92} r={4} fill={S.inner} stroke={S.line} />
       {B(150, 128, 20, S.accent)}
@@ -208,14 +219,14 @@ function Itsm() {
       {[0, 1, 2, 3, 4].map((i) => B(184, 164 + i * 9, len(i, 40, 50)))}
       {/* 관리자 답변 */}
       <R x={128} y={228} w={232} h={66} r={8} fill={S.surface} stroke={S.line} pop />
-      {B(136, 236, 38, S.ink, 5)}
+      {T(136, 241, L(lang, '관리자 답변', 'Reply'), 7, S.ink)}
       <R x={136} y={248} w={150} h={14} r={4} fill={S.card} stroke={S.line} />
-      <R x={292} y={248} w={30} h={14} r={7} fill={S.accent} />
-      <R x={326} y={248} w={28} h={14} r={7} fill="none" stroke={S.accent} />
+      <R x={292} y={248} w={62} h={14} r={7} fill={S.accent} />
+      {T(323, 257, L(lang, '답변하기', 'Reply'), 6, 'var(--on-accent)', 'middle')}
       {[0, 1].map((i) => B(136, 272 + i * 9, len(i, 120, 60)))}
       {/* 추가 의견 */}
       <R x={366} y={8} w={108} h={286} r={8} fill={S.surface} stroke={S.line} />
-      {B(374, 16, 34, S.ink, 5)}
+      {T(374, 21, L(lang, '추가 의견', 'Follow-ups'), 7, S.ink)}
       {B(374, 28, 54)}
       {B(374, 238, 80)}
       <R x={374} y={246} w={70} h={12} r={4} fill={S.card} stroke={S.line} />
@@ -226,31 +237,39 @@ function Itsm() {
   );
 }
 
-function Manual() {
+function Manual({ lang }: { lang: Lang }) {
   return (
     <g>
       <R x={0} y={0} w={20} h={300} r={0} fill={S.card} />
       <R x={5} y={36} w={10} h={10} r={3} fill={S.soft} stroke={S.accent} />
       <R x={20} y={0} w={100} h={300} r={0} fill={S.surface} />
-      {B(30, 14, 34, S.ink, 6)}
-      <R x={26} y={34} w={88} h={14} r={4} fill={S.card} />
-      {B(40, 39, 50, S.ink)}
-      <R x={26} y={52} w={88} h={14} r={4} fill={S.soft} />
-      <line x1={26} x2={26} y1={52} y2={66} stroke={S.accent} strokeWidth={2} />
-      {B(32, 57, 18, S.ink)}
-      {[0, 1, 2].map((i) => B(44, 72 + i * 10, len(i, 24, 24)))}
-      {Array.from({ length: 7 }).map((_, i) => (
-        <g key={i}>
-          {B(32, 106 + i * 13, len(i, 18, 20), S.ink)}
-          {i % 2 === 0 && <path d={`M108 ${104 + i * 13} l3 3 -3 3`} fill="none" stroke={S.faint} />}
+      {T(30, 20, L(lang, '매뉴얼', 'Manuals'), 7.5, S.ink)}
+      {/* 시스템별 매뉴얼 영역 */}
+      {(
+        [
+          ['SAP', 4, 30],
+          ['PLM', 2, 100],
+          ['SRM', 2, 146],
+          ['MES', 2, 192],
+          ['ITSM', 2, 238],
+        ] as [string, number, number][]
+      ).map(([name, n, y], g) => (
+        <g key={name}>
+          <R x={26} y={y} w={88} h={14} r={4} fill={g === 0 ? S.soft : S.card} />
+          {g === 0 && <line x1={26} x2={26} y1={y} y2={y + 14} stroke={S.accent} strokeWidth={2} />}
+          {T(32, y + 9.5, name, 6, g === 0 ? S.accent : S.ink)}
+          <path d={g === 0 ? `M104 ${y + 5} l3 3 3 -3` : `M105 ${y + 4} l3 3 -3 3`} fill="none" stroke={S.faint} />
+          {Array.from({ length: n }).map((_, i) => (
+            <g key={i}>
+              {g === 0 && i === 1 && <R x={30} y={y + 17 + i * 12} w={80} h={11} r={3} fill={S.card} />}
+              {B(36, y + 21 + i * 12, len(i + g, 34, 30), g === 0 && i === 1 ? S.ink : S.strong, 3.5)}
+            </g>
+          ))}
         </g>
       ))}
-      <R x={26} y={200} w={88} h={14} r={4} fill={S.card} />
-      {B(40, 205, 50, S.ink)}
-      {[0, 1, 2].map((i) => B(32, 222 + i * 12, 22, S.ink))}
       {/* 썸네일 */}
       <R x={120} y={0} w={60} h={300} r={0} fill={S.card} />
-      {B(126, 8, 40, S.ink)}
+      {T(150, 12, L(lang, '페이지', 'Pages'), 5.5, S.ink, 'middle')}
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i} data-pop>
           <R x={128} y={18 + i * 56} w={44} h={44} r={2} fill={S.surface} stroke={i === 0 ? S.accent : S.line} />
@@ -261,12 +280,16 @@ function Manual() {
       ))}
       {/* PDF 페이지 */}
       <R x={186} y={0} w={294} h={300} r={0} fill={S.inner} />
-      {B(196, 8, 70)}
-      <R x={420} y={4} w={52} h={12} r={4} fill={S.accent} />
+      {T(196, 14.5, L(lang, 'SAP 매뉴얼 뷰어', 'SAP manual viewer'), 7, S.ink)}
+      {/* 매뉴얼 본문 검색 */}
+      <R x={398} y={4} w={74} h={13} r={4} fill={S.surface} stroke={S.strong} />
+      <circle cx={406} cy={10.5} r={2.6} fill="none" stroke={S.faint} />
+      {T(412, 13, L(lang, '본문 검색', 'Search'), 5.5, S.faint)}
       <R x={196} y={22} w={276} h={266} r={2} fill={S.surface} />
-      <R x={206} y={32} w={44} h={10} r={5} fill={S.soft} />
+      {/* 위쪽 여백 없이 페이지 내용을 올려 배치 */}
+      <g transform="translate(0 -14)">
       <R x={206} y={48} w={2.5} h={16} r={1} fill={S.accent} />
-      {B(214, 50, 90, S.ink, 12)}
+      {T(214, 61, L(lang, '프로세스 맵', 'Process map'), 11, S.ink)}
       <line x1={206} x2={462} y1={72} y2={72} stroke={S.line} />
       <R x={206} y={82} w={70} h={48} r={3} fill={S.surface} stroke={S.line} />
       {B(212, 88, 30, S.ink)}
@@ -295,25 +318,27 @@ function Manual() {
         </g>
       ))}
       <line x1={206} x2={462} y1={246} y2={246} stroke={S.line} />
+      </g>
       <R x={404} y={270} w={66} h={16} r={6} fill={S.card} stroke={S.strong} />
       {T(437, 280.5, '1 / 128', 6, S.ink, 'middle')}
     </g>
   );
 }
 
-function Faq() {
+function Faq({ lang }: { lang: Lang }) {
   return (
     <g>
-      <SideNav active={2} items={13} />
-      {B(130, 14, 60, S.ink)}
+      <SideNav active={2} items={13} title="FAQ" />
+      {T(130, 20, L(lang, '자주 묻는 질문', 'FAQ'), 8, S.ink)}
       <R x={322} y={8} w={98} h={16} r={5} fill={S.surface} stroke={S.strong} />
       <circle cx={331} cy={16} r={3} fill="none" stroke={S.faint} />
+      {T(338, 18.5, L(lang, '검색', 'Search'), 5.5, S.faint)}
       <R x={426} y={8} w={46} h={16} r={5} fill={S.accent} />
       {T(449, 18.5, '+ FAQ', 6, 'var(--on-accent)', 'middle')}
       <line x1={120} x2={480} y1={32} y2={32} stroke={S.line} />
       <R x={130} y={40} w={58} h={16} r={6} fill={S.surface} stroke={S.line} />
       <circle cx={138} cy={48} r={2.2} fill={S.accent} />
-      {B(143, 46, 18)}
+      {T(143, 50.5, L(lang, '전체', 'All'), 6, S.ink)}
       {T(176, 51, '140', 7, S.ink, 'middle')}
       {Array.from({ length: 7 }).map((_, i) => (
         <g key={i} data-pop>
@@ -328,15 +353,18 @@ function Faq() {
   );
 }
 
-function Video() {
+function Video({ lang }: { lang: Lang }) {
   return (
     <g>
-      <SideNav active={3} items={7} />
-      {B(130, 14, 50, S.ink)}
+      <SideNav active={3} items={7} title={L(lang, '교육영상', 'Videos')} labels={lang === 'ko' ? ['전체', 'SAP', 'PLM', 'SRM', 'MES', 'ITSM', '기타'] : ['All', 'SAP', 'PLM', 'SRM', 'MES', 'ITSM', 'Other']} />
+      {T(130, 20, L(lang, '교육영상', 'Videos'), 8, S.ink)}
       <R x={322} y={8} w={98} h={16} r={5} fill={S.surface} stroke={S.strong} />
+      {T(330, 18.5, L(lang, '검색', 'Search'), 5.5, S.faint)}
       <R x={426} y={8} w={46} h={16} r={5} fill={S.accent} />
+      {T(449, 18.5, L(lang, '+ 업로드', '+ Upload'), 5.5, 'var(--on-accent)', 'middle')}
       <R x={130} y={36} w={52} h={16} r={6} fill={S.surface} stroke={S.line} />
       <circle cx={138} cy={44} r={2.2} fill={S.accent} />
+      {T(143, 46.5, L(lang, '전체', 'All'), 6, S.ink)}
       {T(172, 47, '38', 7, S.ink, 'middle')}
       {Array.from({ length: 8 }).map((_, i) => {
         const x = 130 + (i % 4) * 86;
@@ -347,8 +375,26 @@ function Video() {
             <R x={x} y={y} w={80} h={50} r={7} fill={i % 3 === 0 ? S.card : S.inner} />
             {B(x + 6, y + 10, 36, i % 3 === 0 ? S.ink : S.accent, 5)}
             {B(x + 6, y + 19, 50, S.strong, 4)}
-            <circle cx={x + 40} cy={y + 33} r={7} fill={S.surface} />
-            <path d={`M${x + 38} ${y + 30} v6 l5 -3 z`} fill={S.ink} />
+            {i === 3 ? (
+              // 업로드 직후: 백그라운드 인코딩 진행 중
+              <>
+                {T(x + 40, y + 33, L(lang, '인코딩 중 62%', 'Encoding 62%'), 5.5, S.accent, 'middle')}
+                <R x={x + 10} y={y + 38} w={60} h={3} r={1.5} fill={S.card} />
+                <R x={x + 10} y={y + 38} w={37} h={3} r={1.5} fill={S.accent} />
+              </>
+            ) : (
+              <>
+                <circle cx={x + 40} cy={y + 31} r={7} fill={S.surface} />
+                <path d={`M${x + 38} ${y + 28} v6 l5 -3 z`} fill={S.ink} />
+                {/* 챕터 마커가 있는 재생 바 + 자막(CC) 표시 */}
+                <line x1={x + 6} x2={x + 54} y1={y + 44} y2={y + 44} stroke={S.strong} strokeWidth={1.5} />
+                {[16, 30, 42].map((t) => (
+                  <line key={t} x1={x + 6 + t} x2={x + 6 + t} y1={y + 42} y2={y + 46} stroke={S.ink} strokeWidth={0.8} />
+                ))}
+                <R x={x + 58} y={y + 40} w={16} h={8} r={2} fill={S.ink} op={0.75} />
+                {T(x + 66, y + 46, 'CC', 4.5, S.bg, 'middle')}
+              </>
+            )}
             <R x={x + 6} y={y + 57} w={30} h={8} r={3} fill={S.soft} />
             {B(x + 6, y + 72, len(i, 46, 22), S.ink)}
             {B(x + 6, y + 81, len(i + 2, 30, 30), S.ink)}
@@ -361,7 +407,7 @@ function Video() {
   );
 }
 
-function Meeting() {
+function Meeting({ lang }: { lang: Lang }) {
   const blocks: [number, number, number, boolean][] = [
     // [day, startRow, rows, highlight]
     [0, 2, 2, false], [0, 6, 1, false], [0, 7, 2, false], [0, 9, 2, false], [0, 12, 2, false],
@@ -373,7 +419,7 @@ function Meeting() {
   return (
     <g>
       <R x={0} y={0} w={480} h={20} r={0} fill={S.card} />
-      {B(10, 7, 50, S.ink, 6)}
+      {T(10, 13.5, L(lang, '회의실 예약', 'Room booking'), 8, S.ink)}
       {B(400, 8, 70)}
       {/* 건물·회의실 */}
       <R x={0} y={20} w={100} h={280} r={0} fill={S.surface} />
@@ -405,22 +451,26 @@ function Meeting() {
         </g>
       ))}
       {/* 주간 캘린더 */}
-      {B(112, 30, 70, S.ink, 7)}
+      {T(112, 37, L(lang, '주간 예약 현황', 'Weekly bookings'), 8, S.ink)}
       {B(270, 31, 60)}
       <R x={378} y={26} w={30} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {T(393, 35.5, L(lang, '오늘', 'Today'), 5.5, S.ink, 'middle')}
       <R x={412} y={26} w={28} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {T(426, 35.5, '‹  ›', 6, S.ink, 'middle')}
       <R x={444} y={26} w={28} h={14} r={4} fill={S.card} />
       <R x={445} y={27} w={13} h={12} r={3} fill={S.accent} />
-      {[0, 1, 2, 3, 4].map((d) => (
+      {T(451.5, 35.5, L(lang, '주', 'W'), 5.5, 'var(--on-accent)', 'middle')}
+      {T(465, 35.5, L(lang, '월', 'M'), 5.5, S.faint, 'middle')}
+      {(lang === 'ko' ? ['월', '화', '수', '목', '금'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']).map((v, d) => (
         <g key={d}>
-          {B(144 + d * 67, 52, 22)}
+          {T(161.5 + d * 67, 57, v, 6, S.ink, 'middle')}
           <line x1={128 + d * 67} x2={128 + d * 67} y1={46} y2={296} stroke={S.line} />
         </g>
       ))}
       {Array.from({ length: 16 }).map((_, r) => (
         <g key={r}>
           <line x1={104} x2={472} y1={62 + r * 15} y2={62 + r * 15} stroke={S.line} strokeDasharray={r % 2 ? '2 3' : undefined} />
-          {r % 2 === 0 && B(108, 64 + r * 15, 14)}
+          {r % 2 === 0 && T(108, 69 + r * 15, String(9 + r / 2).padStart(2, '0'), 5, S.faint)}
         </g>
       ))}
       {blocks.map(([d, s, n, hl], i) => (
@@ -428,6 +478,10 @@ function Meeting() {
           <R x={130 + d * 67} y={63 + s * 15} w={63} h={n * 15 - 2} r={4} fill={hl ? S.soft : S.card} stroke={hl ? S.accent : undefined} />
           {B(135 + d * 67, 67 + s * 15, len(i, 22, 26), hl ? S.accent : S.ink, 3)}
           {n > 1 && B(135 + d * 67, 73 + s * 15, 22, S.strong, 3)}
+          {/* 참여자(부서·사람) 표시 */}
+          {hl &&
+            [0, 1, 2].map((k) => <circle key={k} cx={137 + d * 67 + k * 6} cy={s * 15 + 83} r={2.6} fill={S.surface} stroke={S.accent} strokeWidth={0.8} />)}
+          {hl && T(156 + d * 67, s * 15 + 85, '+2', 5, S.accent)}
         </g>
       ))}
       <circle cx={458} cy={282} r={11} fill={S.accent} />
@@ -436,7 +490,7 @@ function Meeting() {
   );
 }
 
-function Ai() {
+function Ai({ lang }: { lang: Lang }) {
   return (
     <g>
       {/* 원본처럼 테마와 무관하게 검은 상단 바 */}
@@ -445,18 +499,21 @@ function Ai() {
       <R x={10} y={5} w={12} h={12} r={3} fill="none" stroke="#f2f2f2" />
       {T(28, 14.5, 'AI PLATFORM', 7, '#f2f2f2')}
       {B(420, 9, 48, '#f2f2f2')}
-      {[0, 1, 2].map((i) => B(10 + i * 50, 30, len(i, 28, 20), S.ink))}
-      {[0, 1, 2, 3].map((i) => B(260 + i * 54, 30, len(i, 30, 20), i === 3 ? S.ink : S.strong))}
+      {(lang === 'ko' ? ['대시보드', '공지', '가이드'] : ['Home', 'News', 'Guide']).map((v, i) => T(10 + i * 50, 35, v, 6.5, S.ink))}
+      {(lang === 'ko' ? ['ChatGPT', '구독 AI', '투자 효과', '활용 사례'] : ['ChatGPT', 'AI subs', 'ROI', 'Use cases']).map((v, i) =>
+        T(446 - (3 - i) * 54, 35, v, 6.5, i === 3 ? S.ink : S.faint, 'middle'),
+      )}
       <line x1={422} x2={470} y1={40} y2={40} stroke={S.ink} strokeWidth={1.5} />
       <R x={0} y={42} w={480} h={52} r={0} fill={S.card} />
-      {B(16, 54, 120, S.ink, 14)}
+      {T(16, 67, L(lang, 'AI 활용 사례', 'AI use cases'), 14, S.ink)}
       {B(16, 76, 200)}
       <R x={16} y={104} w={52} h={16} r={5} fill={S.surface} stroke={S.strong} />
-      {B(22, 110, 38, S.ink)}
-      {B(78, 110, 46)}
-      {B(134, 110, 40)}
+      {T(42, 114.5, L(lang, '전체', 'All'), 6, S.ink, 'middle')}
+      {T(78, 114.5, L(lang, '업무 자동화', 'Automation'), 6, S.faint)}
+      {T(134, 114.5, L(lang, '문서 작성', 'Writing'), 6, S.faint)}
       <R x={340} y={104} w={124} h={16} r={5} fill={S.surface} stroke={S.strong} />
-      {B(16, 132, 50, S.ink, 5)}
+      {T(348, 114.5, L(lang, '사례 검색', 'Search'), 6, S.faint)}
+      {T(16, 137, L(lang, '인기 사례', 'Popular'), 7, S.ink)}
       <R x={300} y={128} w={164} h={14} r={5} fill={S.card} />
       <R x={302} y={130} w={56} h={10} r={4} fill={S.surface} />
       <R x={16} y={148} w={448} h={110} r={8} fill={S.surface} stroke={S.line} />
@@ -468,6 +525,7 @@ function Ai() {
             {B(x + 10, y + 10, 40)}
             {B(x + 10, y + 21, len(i, 44, 34), S.ink, 11)}
             {B(x + 10, y + 39, 60)}
+            {T(x + 10, y + 50, `♡ ${12 + i * 7}   ◌ ${3 + i}`, 5, S.faint)}
           </g>
         );
       })}
@@ -476,42 +534,42 @@ function Ai() {
         <line key={c} x1={16 + c * 112} x2={16 + c * 112} y1={148} y2={258} stroke={S.line} />
       ))}
       <g data-pop>
-        {B(362, 192, 40)}
+        {T(362, 196, 'ROI', 5.5, S.faint)}
         {B(362, 203, 34, S.accent, 12)}
         {B(362, 222, 50)}
       </g>
       <R x={16} y={266} w={448} h={34} r={8} fill={S.surface} stroke={S.line} />
-      {B(26, 275, 36, S.ink, 5)}
+      {T(26, 280, L(lang, '활용 통계', 'Usage stats'), 7, S.ink)}
       {[0, 1, 2, 3].map((i) => B(26 + i * 110, 289, 40))}
     </g>
   );
 }
 
-function PeopleTabs({ active }: { active: number }) {
+function PeopleTabs({ active, lang }: { active: number; lang: Lang }) {
   return (
     <g>
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           {i === active && <R x={6 + i * 52} y={4} w={46} h={16} r={5} fill={S.soft} />}
-          {B(12 + i * 52, 10, 34, i === active ? S.accent : S.strong)}
+          {T(29 + i * 52, 14.5, (lang === 'ko' ? ['임직원', '조직도', '인사 발령', '전사 일정', '인사 변동'] : ['People', 'Org chart', 'Orders', 'Calendar', 'Changes'])[i], 6, i === active ? S.accent : S.faint, 'middle')}
         </g>
       ))}
       <circle cx={340} cy={12} r={4} fill="none" stroke={S.faint} />
       {B(352, 10, 40, S.ink)}
       <R x={402} y={5} w={72} h={14} r={4} fill={S.card} />
-      {B(408, 10, 58, S.accent)}
+      {T(438, 14.5, L(lang, 'SAP 동기화', 'SAP sync'), 6, S.accent, 'middle')}
       <line x1={0} x2={480} y1={24} y2={24} stroke={S.line} />
     </g>
   );
 }
 
-function People() {
+function People({ lang }: { lang: Lang }) {
   const tree = [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
   return (
     <g>
-      <PeopleTabs active={0} />
+      <PeopleTabs active={0} lang={lang} />
       <R x={8} y={30} w={136} h={264} r={8} fill={S.surface} stroke={S.line} />
-      {B(16, 40, 36, S.ink, 7)}
+      {T(16, 46, L(lang, '조직', 'Org'), 8, S.ink)}
       <R x={60} y={36} w={78} h={14} r={4} fill={S.surface} stroke={S.strong} />
       <R x={16} y={58} w={34} h={12} r={4} fill={S.surface} stroke={S.strong} />
       <R x={54} y={58} w={30} h={12} r={4} fill={S.surface} stroke={S.strong} />
@@ -525,7 +583,7 @@ function People() {
       ))}
       <line x1={22} x2={22} y1={90} y2={280} stroke={S.line} />
       <R x={150} y={30} w={322} h={264} r={8} fill={S.surface} stroke={S.line} />
-      {B(160, 42, 40, S.ink, 8)}
+      {T(160, 49, L(lang, '임직원', 'People'), 8, S.ink)}
       {B(206, 44, 60)}
       <R x={272} y={40} w={34} h={12} r={4} fill={S.surface} stroke={S.strong} />
       <R x={316} y={38} w={64} h={16} r={5} fill={S.card} />
@@ -566,7 +624,7 @@ function People() {
   );
 }
 
-function OrgChart() {
+function OrgChart({ lang }: { lang: Lang }) {
   // [x, y, w, level]
   const nodes: [number, number, number, number][] = [
     [200, 60, 80, 0],
@@ -586,11 +644,11 @@ function OrgChart() {
   const head = (lvl: number) => (lvl === 0 ? S.ink : lvl === 2 ? S.accent : lvl === 3 ? S.faint : S.strong);
   return (
     <g>
-      <PeopleTabs active={1} />
+      <PeopleTabs active={1} lang={lang} />
       <R x={8} y={30} w={464} h={22} r={7} fill={S.surface} stroke={S.line} />
-      {B(16, 39, 16)}
+      {T(16, 43.5, L(lang, '회사', 'Co.'), 6, S.faint)}
       <R x={36} y={34} w={110} h={14} r={4} fill={S.surface} stroke={S.strong} />
-      {B(156, 39, 22)}
+      {T(156, 43.5, L(lang, '기준일', 'Date'), 6, S.faint)}
       <R x={182} y={34} w={96} h={14} r={4} fill={S.surface} stroke={S.strong} />
       <R x={8} y={56} w={464} h={240} r={7} fill={S.surface} stroke={S.line} />
       <R x={410} y={62} w={56} h={14} r={4} fill={S.surface} stroke={S.strong} />
@@ -619,7 +677,7 @@ function OrgChart() {
   );
 }
 
-function Plan() {
+function Plan({ lang }: { lang: Lang }) {
   const status = [
     [1, 1, 2, 3, 0, 0],
     [3, 3, 0, 0, 0, 0],
@@ -633,19 +691,19 @@ function Plan() {
     <g>
       <R x={0} y={0} w={92} h={300} r={0} fill={S.card} />
       <R x={8} y={8} w={14} h={14} r={4} fill={S.surface} />
-      {B(28, 13, 44, S.ink, 5)}
+      {T(28, 18, L(lang, '경영계획', 'Biz plan'), 7, S.ink)}
       <R x={8} y={32} w={76} h={30} r={6} fill={S.surface} stroke={S.line} />
-      {B(14, 39, 30)}
+      {T(14, 43, L(lang, '진행 회차', 'Round'), 5, S.faint)}
       {B(14, 49, 56, S.ink, 6)}
-      {B(10, 74, 34)}
+      {T(10, 78, L(lang, '메뉴', 'Menu'), 5.5, S.faint)}
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           {i === 0 && <R x={6} y={84} w={80} h={15} r={4} fill={S.soft} />}
           <R x={12} y={88 + i * 18} w={7} h={7} r={2} fill="none" stroke={i === 0 ? S.accent : S.faint} />
-          {B(24, 90 + i * 18, len(i, 30, 22), i === 0 ? S.ink : S.strong)}
+          {T(24, 94 + i * 18, (lang === 'ko' ? ['대시보드', '이익계획', '중점전략', '경비계획', '공통비 배부'] : ['Dashboard', 'Profit plan', 'Strategy', 'Expenses', 'Cost split'])[i], 6, i === 0 ? S.ink : S.faint)}
         </g>
       ))}
-      {B(102, 10, 40, S.ink, 6)}
+      {T(102, 16, L(lang, '대시보드', 'Dashboard'), 7.5, S.ink)}
       <R x={392} y={6} w={14} h={14} r={4} fill={S.surface} stroke={S.strong} />
       <R x={410} y={6} w={62} h={14} r={4} fill={S.surface} stroke={S.strong} />
       <line x1={92} x2={480} y1={26} y2={26} stroke={S.line} />
@@ -655,7 +713,7 @@ function Plan() {
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           <R x={102 + i * 74} y={58} w={70} h={40} r={6} fill={S.surface} stroke={S.line} />
-          {B(108 + i * 74, 64, 26)}
+          {T(108 + i * 74, 68, (lang === 'ko' ? ['진행률', '배포', '제출', '승인', '보완 요청'] : ['Progress', 'Issued', 'Submitted', 'Approved', 'Revise'])[i], 5.5, S.faint)}
           {B(108 + i * 74, 73, len(i, 18, 16), S.ink, 9)}
           {i === 0 ? (
             <>
@@ -669,14 +727,13 @@ function Plan() {
       ))}
       {/* 조직 × 단계 */}
       <R x={102} y={104} w={370} h={110} r={6} fill={S.surface} stroke={S.line} />
-      {B(110, 111, 60, S.ink, 5)}
+      {T(110, 116, L(lang, '진행 현황', 'Progress'), 7, S.ink)}
       <R x={360} y={109} w={106} h={11} r={4} fill={S.card} />
       <R x={361} y={110} w={22} h={9} r={3} fill={S.ink} />
       <line x1={102} x2={472} y1={126} y2={126} stroke={S.line} />
       {[0, 1, 2, 3, 4, 5].map((c) => (
         <g key={c}>
-          {B(196 + c * 46, 131, 30, S.ink, 3)}
-          {B(196 + c * 46, 137, 24, S.strong, 3)}
+          {T(196 + c * 46, 138, (lang === 'ko' ? ['배포', '작성', '제출', '검토', '승인', '확정'] : ['Issue', 'Draft', 'Submit', 'Review', 'Approve', 'Final'])[c], 5.5, S.ink)}
         </g>
       ))}
       {status.map((row, r) => (
@@ -693,7 +750,7 @@ function Plan() {
       ))}
       {/* 하단 3카드 */}
       <R x={102} y={220} w={180} h={76} r={6} fill={S.surface} stroke={S.line} />
-      {B(110, 227, 44, S.ink, 5)}
+      {T(110, 232, L(lang, '항목별 진척', 'By item'), 6.5, S.ink)}
       {[0, 1, 2].map((i) => (
         <g key={i}>
           {B(110, 243 + i * 17, 30, S.ink, 4)}
@@ -703,7 +760,7 @@ function Plan() {
         </g>
       ))}
       <R x={288} y={220} w={90} h={76} r={6} fill={S.surface} stroke={S.line} />
-      {B(296, 227, 30, S.ink, 5)}
+      {T(296, 232, L(lang, '보완 요청', 'Revisions'), 6.5, S.ink)}
       {[0, 1].map((i) => (
         <g key={i}>
           {B(296, 246 + i * 22, 30, S.ink, 4)}
@@ -712,7 +769,7 @@ function Plan() {
         </g>
       ))}
       <R x={384} y={220} w={88} h={76} r={6} fill={S.surface} stroke={S.line} />
-      {B(392, 227, 30, S.ink, 5)}
+      {T(392, 232, L(lang, '최근 활동', 'Activity'), 6.5, S.ink)}
       {[0, 1, 2].map((i) => (
         <g key={i}>
           <circle cx={395} cy={246 + i * 17} r={2} fill={i === 0 ? S.accent : S.faint} />
@@ -724,7 +781,7 @@ function Plan() {
   );
 }
 
-function Cns() {
+function Cns({ lang }: { lang: Lang }) {
   // 행별 상태: 0 완료, 1 미완료/마감 초과, 2 진행 중
   const rows = [
     [0, 1, 1, 2],
@@ -755,20 +812,20 @@ function Cns() {
       {Array.from({ length: 7 }).map((_, i) => (
         <g key={i}>
           <R x={10} y={38 + i * 20} w={7} h={7} r={2} fill="none" stroke={S.faint} />
-          {B(22, 40 + i * 20, len(i, 32, 26), S.ink)}
+          {T(22, 44.5 + i * 20, (lang === 'ko' ? ['대시보드', 'Factory Profile', '문서 보관함', 'Audit', '환경', '체크리스트', '설정'] : ['Dashboard', 'Factory Profile', 'Documents', 'Audit', 'Environment', 'Checklists', 'Settings'])[i], 5.5, i === 0 ? S.ink : S.faint)}
         </g>
       ))}
       <circle cx={404} cy={13} r={4} fill="none" stroke={S.faint} />
       {B(416, 11, 54)}
       {/* 제목 */}
-      {B(102, 34, 34, S.ink, 8)}
+      {T(102, 42, L(lang, '대시보드', 'Dashboard'), 8, S.ink)}
       {B(102, 48, 80)}
       {/* KPI 카드 */}
       {[0, 1, 2].map((i) => (
         <g key={i} data-pop>
           <R x={102 + i * 92} y={58} w={86} h={52} r={7} fill={S.surface} stroke={S.line} />
           <path d={`M${106 + i * 92} 58.4 h78`} stroke={S.ink} strokeWidth={2} />
-          {B(110 + i * 92, 68, 40)}
+          {T(110 + i * 92, 72, (lang === 'ko' ? ['등록 공장', '보관 문서', 'Audit 진행'] : ['Factories', 'Documents', 'Audits'])[i], 5.5, S.faint)}
           {B(110 + i * 92, 78, len(i, 40, 20), S.ink, 9)}
           {B(110 + i * 92, 96, 50)}
         </g>
@@ -776,18 +833,19 @@ function Cns() {
       {[0, 1].map((i) => (
         <g key={i} data-pop>
           <R x={378 + i * 48} y={58} w={44} h={52} r={7} fill={S.surface} stroke={S.line} />
-          {B(384 + i * 48, 70, 30)}
+          {T(384 + i * 48, 74, (lang === 'ko' ? ['만료 임박', '미제출'] : ['Expiring', 'Missing'])[i], 5.5, S.faint)}
           {B(384 + i * 48, 82, 14, i === 0 ? S.accent : S.ink, 9)}
         </g>
       ))}
       {/* 공장별 현황 표 */}
       <R x={102} y={116} w={370} h={130} r={8} fill={S.surface} stroke={S.line} />
-      {B(110, 124, 30, S.ink, 5)}
+      {T(110, 129, L(lang, '공장별 현황', 'By factory'), 6.5, S.ink)}
       {B(146, 124, 26)}
       <R x={178} y={121} w={30} h={10} r={5} fill={S.soft} />
       {B(214, 124, 26)}
       <R x={436} y={121} w={30} h={10} r={5} fill={S.soft} />
-      {[0, 1, 2, 3, 4].map((c) => B([208, 262, 312, 360, 418][c], 138, [30, 36, 34, 34, 34][c], S.ink, 3))}
+      {(lang === 'ko' ? ['Profile', '문서', 'Audit', '환경', '체크'] : ['Profile', 'Docs', 'Audit', 'Env.', 'Check'])
+        .map((v, c) => T([208, 262, 312, 360, 418][c], 142, v, 5.5, S.ink))}
       <line x1={102} x2={472} y1={146} y2={146} stroke={S.line} />
       {[200, 252, 304, 352, 408].map((x) => (
         <line key={x} x1={x} x2={x} y1={134} y2={246} stroke={S.line} />
@@ -817,7 +875,7 @@ function Cns() {
       })}
       {/* 하단 카드 */}
       <R x={102} y={252} w={226} h={44} r={8} fill={S.surface} stroke={S.line} />
-      {B(110, 260, 50, S.ink, 5)}
+      {T(110, 265, L(lang, '최근 알림', 'Recent alerts'), 6.5, S.ink)}
       {[0, 1, 2, 3, 4].map((i) => (
         <R key={i} x={210 + i * 23} y={258} w={20} h={9} r={4.5} fill={i === 0 ? S.soft : S.card} />
       ))}
@@ -825,12 +883,12 @@ function Cns() {
       {B(166, 279, 80, S.ink)}
       <R x={300} y={276} w={22} h={9} r={3} fill="none" stroke={S.ink} />
       <R x={334} y={252} w={138} h={44} r={8} fill={S.surface} stroke={S.line} />
-      {B(342, 260, 56, S.ink, 5)}
+      {T(342, 265, L(lang, '만료 예정 문서', 'Expiring docs'), 6.5, S.ink)}
     </g>
   );
 }
 
-const SCREENS: Record<ScreenKey, () => ReactNode> = {
+const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   cns: Cns,
   sphere: Sphere,
   itsm: Itsm,
@@ -858,17 +916,19 @@ interface Props {
   sketch?: boolean;
   /** 스케치 시작 지연(ms). 여러 목업을 차례로 재생할 때 사용 */
   sketchDelay?: number;
+  /** 스케치 과정 없이 실제 화면 위에 메모만 그려 넣음 (카드 캐러셀용) */
+  annotate?: boolean;
   className?: string;
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-export default function ScreenMockup({ kind, lang, active = true, decorative = false, sketch = false, sketchDelay = 0, className = '' }: Props) {
+export default function ScreenMockup({ kind, lang, active = true, decorative = false, sketch = false, sketchDelay = 0, annotate = false, className = '' }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   const uid = useId().replace(/:/g, '');
   const clipId = `clip-${uid}`;
   const Screen = SCREENS[kind];
-  const notes = sketch ? (SKETCH_NOTES[kind] ?? []) : [];
+  const notes = sketch || annotate ? (SKETCH_NOTES[kind] ?? []) : [];
 
   // 스케치 모드 (그리기 전 화면이 잠깐 보이지 않도록 layout effect)
   useLayoutEffect(() => {
@@ -925,6 +985,33 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
     };
   }, [active, kind, sketch, sketchDelay]);
 
+  // 메모만 모드: 슬라이드가 보일 때마다 동그라미·화살표 → 글씨 → 체크 순으로 그림
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (sketch || !annotate || !root || !active) return;
+    const wipes = [...root.querySelectorAll<SVGRectElement>('[data-wipe]')];
+    if (prefersReducedMotion()) {
+      wipes.forEach((w) => w.setAttribute('width', w.dataset.w!));
+      return;
+    }
+    const marks = [...root.querySelectorAll<SVGPathElement>('[data-mark]')];
+    const noteMarks = wipes.map((_, i) => svg.createDrawable(marks.filter((m) => m.dataset.note === String(i))));
+    const drawChecks = svg.createDrawable([...root.querySelectorAll<SVGPathElement>('[data-check]')]);
+    utils.set([...noteMarks.flat(), ...drawChecks], { draw: '0 0' });
+    const tl = createTimeline({ defaults: { ease: 'inOutSine' }, delay: 500 });
+    wipes.forEach((w, i) => {
+      tl.add(noteMarks[i], { draw: ['0 0', '0 1'], duration: 380, delay: stagger(100) }, i === 0 ? 0 : '+=80').add(
+        w,
+        { width: [0, Number(w.dataset.w)], duration: 550, ease: 'linear' },
+        '-=220',
+      );
+    });
+    tl.add(drawChecks, { draw: ['0 0', '0 1'], duration: 240, ease: 'outQuad', delay: stagger(150) }, '+=100');
+    return () => {
+      tl.revert();
+    };
+  }, [active, kind, annotate, sketch, lang]);
+
   // 기본: [data-pop] 요소가 차례로 나타남 (스케치 모드에서는 화면 전체가 한 번에 채워지므로 생략)
   useEffect(() => {
     const root = ref.current;
@@ -965,12 +1052,12 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
       <g clipPath={`url(#${clipId})`}>
         <rect x={0} y={0} width={480} height={300} fill={S.bg} />
         <g data-real>
-          <Screen />
+          <Screen lang={lang} />
         </g>
-        {sketch && (
+        {notes.length > 0 && (
           <>
             {/* 펜 스케치 (선은 effect 에서 목업 박스를 읽어 생성) */}
-            <g data-sketch fill="none" stroke="var(--muted)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.15} />
+            {sketch && <g data-sketch fill="none" stroke="var(--muted)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.15} />}
             {/* 손글씨 메모 */}
             <g fill="none" stroke={S.accent} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               {notes.map((n, i) => (

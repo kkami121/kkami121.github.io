@@ -430,9 +430,9 @@ function Legend({ y, loop, note }: { y: number; loop: string; note?: string }) {
 function MeetingDetailed() {
   const mods = [
     { title: 'Room hierarchy', lines: ['Factory › Zone › Room', 'tree navigation', 'web · mobile layout'] },
-    { title: 'Booking', lines: ['regular · buyer', 'recurring (day/week)', 'participation'], accent: true },
+    { title: 'Booking', lines: ['buyer · recurring','attendees: team · person', '→ mail · calendar · alert'], accent: true },
     { title: 'Conflict check', lines: ['recurring → occurrences', 'overlap per occurrence', 'reject before save'] },
-    { title: 'Calendar', lines: ['weekly room view', 'portal dashboard feed', 'holiday overlay'] },
+    { title: 'Shared calendar', lines: ['company · team schedules', 'desk calendar → online', 'holiday overlay'] },
   ];
   const colX = (i: number) => 90 + i * 144;
   const colC = (i: number) => colX(i) + 64;
@@ -458,7 +458,7 @@ function MeetingDetailed() {
       <Box x={274} y={30} w={170} h={48} label="Web" sub="JSP · weekly calendar" />
       <Box x={458} y={30} w={192} h={48} label="Mobile web" sub="book · join on the go" />
       <Box x={NX} y={30} w={CW} h={48} label="Holiday source" sub="9 countries" dashed />
-      <Box x={KX} y={30} w={CW} h={48} label="Portal alert + Mail" sub="T-15 min · once" accent />
+      <Box x={KX} y={30} w={CW} h={48} label="Work alerts + Mail" sub="Sphere inbox · T-15" accent />
 
       {[230, 359, 554].map((x) => (
         <Arrow key={x} d={`M${x},78 L${x},120`} />
@@ -493,7 +493,7 @@ function MeetingDetailed() {
       {/* 15분 전 알림: 모든 서버에서 돌지만 한 번만 발송 */}
       <rect x={KX + 4} y={132} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
       <rect x={KX + 2} y={128} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
-      <Node x={KX} y={124} w={CW} h={84} title="Reminder @ T-15" lines={['runs on every server', 'DB lock → send once', 'alert + mail']} accent />
+      <Node x={KX} y={124} w={CW} h={84} title="Reminder @ T-15" lines={['runs on every server', 'DB lock → send once', 'work alert + mail']} accent />
       <text x={KX + CW - 4} y={226} textAnchor="end" fontSize="7" fill="var(--faint)">× N servers</text>
 
       <FlowLine x={KC} y1={BUS} y2={232} />
@@ -509,17 +509,18 @@ function MeetingDetailed() {
       <Arrow d={`M420,${BUS} L420,356`} accent />
 
       <rect x={84} y={340} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={96} y={353}>SHARED DATA — ROOMS · BOOKINGS · HOLIDAYS</GroupLabel>
+      <GroupLabel x={96} y={353}>SHARED DATA — ROOMS · BOOKINGS · CALENDAR · ALERTS</GroupLabel>
       <Node
         x={96}
         y={360}
         w={560}
         h={56}
         title="PostgreSQL"
-        lines={['factory · zone · room · bookings · recurring occurrences', 'holidays · reminder send log (lock)']}
+        lines={['rooms · bookings · occurrences · attendees (team · person)', 'calendar events · holidays · work alerts · send log (lock)']}
         accent
       />
-      <Node x={672} y={360} w={320} h={56} title="Legacy bookings" lines={['one-off migration', '→ new room hierarchy']} dashed />
+      <Node x={672} y={360} w={150} h={56} title="Legacy bookings" lines={['one-off migration', '→ room hierarchy']} dashed />
+      <Node x={842} y={360} w={150} h={56} title="Other systems" lines={['PLM · SAP · SRM · MES', '→ same work-alert inbox']} dashed />
       <Arrow d="M672,388 L660,388" dashed />
 
       <Legend y={443} loop="reminder loop" />
@@ -706,7 +707,7 @@ function Meeting() {
 const TITLES: Record<DiagramKey, string> = {
   itsm: 'ITSM architecture: portal SSO and Nginx in front of a Spring Boot app with inquiry, manual, FAQ and video modules; PostgreSQL, asynchronous mail notifications after commit, background file cache.',
   platform: 'Data platform architecture: five React apps on a shared FastAPI core (auth, common codes, notification rules, i18n), backed by PostgreSQL with trigger-based history, AWS S3 with signed URLs and the ChatGPT Enterprise API.',
-  meeting: 'Meeting room booking architecture: groupware SSO into a Spring MVC module with room hierarchy, booking types, conflict check and a 15-minute reminder scheduler; PostgreSQL, holiday calendar and single-send alerts.',
+  meeting: 'Room booking, shared calendar and work alerts: groupware SSO into a Spring MVC module with room hierarchy, booking with attending teams and people, conflict check and shared calendar; a 15-minute reminder sent once across servers; PostgreSQL holds bookings, calendar events and work alerts, which also collect alerts from PLM, SAP, SRM and MES.',
 };
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {

@@ -7,7 +7,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
  * Hero 가운데 그래픽: 흩어진 업무 → IT 포털 안의 세 시스템 → SSO 한 번.
  *  · 문의(메일·전화·메신저)        → ITSM
  *  · 부서 요구사항(경영관리·인사·C&S) → 데이터 플랫폼
- *  · 일정(회의실·포털 캘린더·MS 캘린더) → 캘린더 연동
+ *  · 회의실·캘린더·업무 알림         → IT 통합 포털
  * 레인별로 점이 흘러가 시스템이 켜지고, 마지막에 SSO 로 하나로 묶임 (루프).
  * 레인에 마우스를 올리면 루프가 멈추고 그 레인만 강조. 떠나면 처음부터 다시.
  * 모션 최소화 설정에서는 모두 켜진 완성 상태로 정지.
@@ -44,14 +44,14 @@ const LANES: Lane[] = [
   {
     sources: [
       { key: 'room', ko: '회의실', en: 'Rooms' },
-      { key: 'calendar', ko: '포털 캘린더', en: 'Portal' },
-      { key: 'calClock', ko: 'MS 캘린더', en: 'MS Cal' },
+      { key: 'calendar', ko: '캘린더', en: 'Calendar' },
+      { key: 'bell', ko: '업무 알림', en: 'Alerts' },
     ],
-    ko: '캘린더 연동',
-    en: 'Calendar sync',
-    subKo: '회의실 예약 · 일정 동기화',
-    subEn: 'room booking · sync',
-    glyph: 'sync',
+    ko: 'IT 통합 포털',
+    en: 'IT portal',
+    subKo: '회의실 · 캘린더 · 업무 알림',
+    subEn: 'rooms · calendar · alerts',
+    glyph: 'portal',
   },
 ];
 
@@ -108,6 +108,21 @@ function Glyph({ kind, x, y, size = 16 }: { kind: string; x: number; y: number; 
         <path d="M1 6h14M5 0.5v3M11 0.5v3" {...c} />
         <circle cx={12} cy={12} r={3.5} {...c} />
         <path d="M12 10.3V12l1.1 0.8" {...c} />
+      </>
+    ),
+    bell: (
+      <>
+        <path d="M3.5 11.5V7a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H2Z" {...c} />
+        <path d="M6.5 15h3" {...c} />
+      </>
+    ),
+    // 여러 기능을 담은 포털 (2×2 타일)
+    portal: (
+      <>
+        <rect x={1} y={1} width={6} height={6} rx={1.5} {...c} />
+        <rect x={9} y={1} width={6} height={6} rx={1.5} {...c} />
+        <rect x={1} y={9} width={6} height={6} rx={1.5} {...c} />
+        <rect x={9} y={9} width={6} height={6} rx={1.5} {...c} />
       </>
     ),
     inquiry: (
@@ -208,8 +223,8 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
 
   const ko = lang === 'ko';
   const label = ko
-    ? '메일·전화·메신저 문의는 ITSM으로, 부서별 요구사항은 데이터 플랫폼으로, 회의실·포털 캘린더·MS 캘린더는 캘린더 연동으로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
-    : 'Requests from email, calls and chat flow into ITSM, team needs into data platforms, and rooms, portal and MS calendars into calendar sync — all three behind one SSO login in the IT portal';
+    ? '메일·전화·메신저 문의는 ITSM으로, 부서별 요구사항은 데이터 플랫폼으로, 회의실·캘린더·업무 알림은 IT 통합 포털로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
+    : 'Requests from email, calls and chat flow into ITSM, team needs into data platforms, and rooms, calendar and work alerts into the integrated IT portal — all three behind one SSO login';
 
   return (
     <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={label} className="h-auto w-full max-w-[420px]">

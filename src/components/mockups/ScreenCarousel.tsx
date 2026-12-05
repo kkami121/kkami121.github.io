@@ -14,7 +14,7 @@ interface Props {
  * 화면 목업을 겹쳐 두고 크로스페이드로 넘김.
  * 마우스를 올리거나 포커스가 있으면 멈추고, 모션 최소화 설정이면 자동 넘김 없음.
  */
-export default function ScreenCarousel({ screens, lang, interval = 4800 }: Props) {
+export default function ScreenCarousel({ screens, lang, interval = 7000 }: Props) {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -38,7 +38,7 @@ export default function ScreenCarousel({ screens, lang, interval = 4800 }: Props
             className={`transition-opacity duration-700 ${i === 0 ? 'relative' : 'absolute inset-0'} ${i === idx ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden={i !== idx}
           >
-            <ScreenMockup kind={s} lang={lang} active={i === idx} decorative={i !== idx} />
+            <ScreenMockup kind={s} lang={lang} active={i === idx} decorative={i !== idx} annotate />
           </div>
         ))}
       </div>
