@@ -6,6 +6,8 @@ import ScreenMockup, { SCREEN_CAPTIONS } from './ScreenMockup';
 interface Props {
   screens: ScreenKey[];
   lang: Lang;
+  /** screens[i] 아래에 함께 보여줄 두 번째 화면 (같은 순서) */
+  below?: ScreenKey[];
   /** 자동 넘김 간격(ms) */
   interval?: number;
 }
@@ -14,7 +16,11 @@ interface Props {
  * 화면 목업을 겹쳐 두고 크로스페이드로 넘김.
  * 마우스를 올리거나 포커스가 있으면 멈추고, 모션 최소화 설정이면 자동 넘김 없음.
  */
-export default function ScreenCarousel({ screens, lang, interval = 7000 }: Props) {
+export default function ScreenCarousel({ screens, lang, below, interval = 7000 }: Props) {
+  const caption = (i: number) => {
+    const b = below?.[i];
+    return b ? `${SCREEN_CAPTIONS[screens[i]][lang]} / ${SCREEN_CAPTIONS[b][lang]}` : SCREEN_CAPTIONS[screens[i]][lang];
+  };
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -39,6 +45,9 @@ export default function ScreenCarousel({ screens, lang, interval = 7000 }: Props
             aria-hidden={i !== idx}
           >
             <ScreenMockup kind={s} lang={lang} active={i === idx} decorative={i !== idx} annotate />
+            {below?.[i] && (
+              <ScreenMockup kind={below[i]} lang={lang} active={i === idx} decorative={i !== idx} annotate className="mt-3" />
+            )}
           </div>
         ))}
       </div>
@@ -46,7 +55,7 @@ export default function ScreenCarousel({ screens, lang, interval = 7000 }: Props
       {screens.length > 1 && (
         <div className="mt-3 flex items-center justify-between gap-3">
           <p className="truncate text-xs text-muted" aria-live="polite">
-            {SCREEN_CAPTIONS[screens[idx]][lang]}
+            {caption(idx)}
           </p>
           <div className="flex shrink-0 gap-1.5">
             {screens.map((s, i) => (
@@ -54,7 +63,7 @@ export default function ScreenCarousel({ screens, lang, interval = 7000 }: Props
                 key={s}
                 type="button"
                 onClick={() => setIdx(i)}
-                aria-label={SCREEN_CAPTIONS[s][lang]}
+                aria-label={caption(i)}
                 aria-pressed={i === idx}
                 className="flex h-6 min-w-6 items-center justify-center"
               >

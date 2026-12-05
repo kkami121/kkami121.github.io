@@ -45,7 +45,7 @@ export default function Featured() {
                 <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card p-3 md:p-5">
                   {p.screens?.length ? (
                     // 실제 화면을 단순화한 목업이 자동으로 넘어감
-                    <ScreenCarousel screens={p.screens} lang={lang} />
+                    <ScreenCarousel screens={p.screens} below={p.screensBelow} lang={lang} />
                   ) : (
                     <div className="rounded-[var(--radius-inner)] bg-card-inner/95 p-3 md:p-5">
                       {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
@@ -65,6 +65,25 @@ export default function Featured() {
                 {/* 설명 카드 */}
                 <div className="flex flex-col rounded-[var(--radius-card)] bg-card p-3 md:p-5">
                   {/* 문제 → 해결 (긴 배경 설명은 상세보기에) */}
+                  {p.platforms ? (
+                    // 여러 플랫폼: 플랫폼마다 문제 → 해결 한 줄씩
+                    <dl className="space-y-4 rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+                      {p.platforms.map((pl) => (
+                        <div key={pl.name}>
+                          <dt className="label text-accent">{pl.name}</dt>
+                          <dd className="mt-1 text-sm leading-relaxed text-muted">
+                            <span className="sr-only">{t.ui.detail.challenge}: </span>
+                            {pl.problem}
+                          </dd>
+                          <dd className="mt-0.5 text-sm font-medium leading-relaxed">
+                            <span aria-hidden="true">→ </span>
+                            <span className="sr-only">{t.ui.detail.solution}: </span>
+                            {pl.solution}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
                   <dl className="space-y-5 rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
                     <div>
                       <dt className="label">{t.ui.detail.challenge}</dt>
@@ -75,6 +94,7 @@ export default function Featured() {
                       <dd className="mt-1.5 font-medium leading-relaxed">{p.solution}</dd>
                     </div>
                   </dl>
+                  )}
                   <div className="flex flex-1 flex-col justify-end px-3 pb-2 pt-3">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-muted">
                       <dt>{t.ui.detail.role}</dt>

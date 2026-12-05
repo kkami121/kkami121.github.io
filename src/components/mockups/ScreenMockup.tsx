@@ -18,11 +18,15 @@ export const SCREEN_CAPTIONS: Record<ScreenKey, Record<Lang, string>> = {
   faq: { ko: 'FAQ · 카테고리별 질문', en: 'FAQ · by category' },
   video: { ko: '교육영상 · 카드 목록', en: 'Training videos' },
   meeting: { ko: '회의실 예약 · 주간 캘린더', en: 'Room booking · weekly view' },
-  ai: { ko: 'AI 플랫폼 · 투자 대비 효과', en: 'AI platform · ROI overview' },
-  people: { ko: 'People · 조직·임직원', en: 'People · org & employees' },
+  ai: { ko: 'AI 플랫폼 · 활용 사례 · 투자 효과', en: 'AI platform · use cases & savings' },
+  people: { ko: 'People · 인사 정보', en: 'People · HR information' },
   orgchart: { ko: 'People · 조직도', en: 'People · org chart' },
   plan: { ko: '경영계획 · 통합 대시보드', en: 'Business planning · dashboard' },
   cns: { ko: 'C&S · 공장별 컴플라이언스 대시보드', en: 'C&S · factory compliance dashboard' },
+  cnsCheck: { ko: 'C&S · 체크리스트 점검', en: 'C&S · checklist inspection' },
+  peopleOrders: { ko: 'People · 인사 발령', en: 'People · personnel orders' },
+  planDist: { ko: '경영계획 · 자료 배포 관리', en: 'Business planning · distribution' },
+  aiEnterprise: { ko: 'AI 플랫폼 · ChatGPT Enterprise 현황', en: 'AI platform · ChatGPT Enterprise' },
 };
 
 /* ── 그리기 도우미 ─────────────────────────────────────────── */
@@ -490,30 +494,58 @@ function Meeting({ lang }: { lang: Lang }) {
   );
 }
 
-function Ai({ lang }: { lang: Lang }) {
+/** AI 플랫폼 상단: 검은 바 + 메뉴 (활용 사례·Enterprise 현황 공통) */
+function AiTop({ lang, active }: { lang: Lang; active: number }) {
+  const left = lang === 'ko' ? ['활용 사례', '내 사례', '팀 구독 AI'] : ['Use cases', 'Mine', 'Team AI'];
+  const right = lang === 'ko' ? ['GPT 사례', '구독 AI', 'ChatGPT Ent.', '투자 효과'] : ['GPT cases', 'AI subs', 'ChatGPT Ent.', 'ROI'];
+  const rx = [270, 320, 380, 446];
   return (
     <g>
-      {/* 원본처럼 테마와 무관하게 검은 상단 바 */}
       <R x={0} y={0} w={480} h={22} r={0} fill="#050505" />
-      <line x1={0} x2={480} y1={22} y2={22} stroke={S.line} />
       <R x={10} y={5} w={12} h={12} r={3} fill="none" stroke="#f2f2f2" />
       {T(28, 14.5, 'AI PLATFORM', 7, '#f2f2f2')}
       {B(420, 9, 48, '#f2f2f2')}
-      {(lang === 'ko' ? ['대시보드', '공지', '가이드'] : ['Home', 'News', 'Guide']).map((v, i) => T(10 + i * 50, 35, v, 6.5, S.ink))}
-      {(lang === 'ko' ? ['ChatGPT', '구독 AI', '투자 효과', '활용 사례'] : ['ChatGPT', 'AI subs', 'ROI', 'Use cases']).map((v, i) =>
-        T(446 - (3 - i) * 54, 35, v, 6.5, i === 3 ? S.ink : S.faint, 'middle'),
+      {left.map((v, i) => (
+        <g key={v}>{T(10 + i * 46, 35, v, 6, i === active ? S.ink : S.faint)}</g>
+      ))}
+      <line x1={152} x2={152} y1={29} y2={37} stroke={S.line} />
+      {right.map((v, i) => (
+        <g key={v}>{T(rx[i], 35, v, 6, i + 3 === active ? S.ink : S.faint, 'middle')}</g>
+      ))}
+      {active < 3 ? (
+        <line x1={10 + active * 46} x2={10 + active * 46 + [30, 22, 34][active]} y1={40} y2={40} stroke={S.ink} strokeWidth={1.5} />
+      ) : (
+        <line x1={rx[active - 3] - 24} x2={rx[active - 3] + 24} y1={40} y2={40} stroke={S.ink} strokeWidth={1.5} />
       )}
-      <line x1={422} x2={470} y1={40} y2={40} stroke={S.ink} strokeWidth={1.5} />
+      <line x1={0} x2={480} y1={41} y2={41} stroke={S.line} />
+    </g>
+  );
+}
+
+/** AI 플랫폼 · 활용 사례 */
+function Ai({ lang }: { lang: Lang }) {
+  return (
+    <g>
+      <AiTop lang={lang} active={0} />
       <R x={0} y={42} w={480} h={52} r={0} fill={S.card} />
-      {T(16, 67, L(lang, 'AI 활용 사례', 'AI use cases'), 14, S.ink)}
-      {B(16, 76, 200)}
+      {T(16, 66, L(lang, 'AI 활용 사례', 'AI use cases'), 13, S.ink)}
+      {B(16, 76, 96)}
+      {/* 투자 효과 요약 */}
+      {(lang === 'ko' ? ['절감 시간', '절감 비용'] : ['Hours saved', 'Cost saved']).map((v, i) => (
+        <g key={v} data-pop>
+          <R x={330 + i * 70} y={50} w={64} h={36} r={6} fill={S.surface} stroke={S.line} />
+          {T(337 + i * 70, 61, v, 5.5, S.faint)}
+          {B(337 + i * 70, 67, len(i, 22, 14), S.accent, 9)}
+          {B(337 + i * 70, 79, 34)}
+        </g>
+      ))}
       <R x={16} y={104} w={52} h={16} r={5} fill={S.surface} stroke={S.strong} />
       {T(42, 114.5, L(lang, '전체', 'All'), 6, S.ink, 'middle')}
       {T(78, 114.5, L(lang, '업무 자동화', 'Automation'), 6, S.faint)}
       {T(134, 114.5, L(lang, '문서 작성', 'Writing'), 6, S.faint)}
       <R x={340} y={104} w={124} h={16} r={5} fill={S.surface} stroke={S.strong} />
       {T(348, 114.5, L(lang, '사례 검색', 'Search'), 6, S.faint)}
-      {T(16, 137, L(lang, '인기 사례', 'Popular'), 7, S.ink)}
+      {T(16, 137, L(lang, '우수 사례', 'Best cases'), 7, S.ink)}
       <R x={300} y={128} w={164} h={14} r={5} fill={S.card} />
       <R x={302} y={130} w={56} h={10} r={4} fill={S.surface} />
       <R x={16} y={148} w={448} h={110} r={8} fill={S.surface} stroke={S.line} />
@@ -534,13 +566,20 @@ function Ai({ lang }: { lang: Lang }) {
         <line key={c} x1={16 + c * 112} x2={16 + c * 112} y1={148} y2={258} stroke={S.line} />
       ))}
       <g data-pop>
-        {T(362, 196, 'ROI', 5.5, S.faint)}
-        {B(362, 203, 34, S.accent, 12)}
-        {B(362, 222, 50)}
+        {T(362, 166, L(lang, '사례별 절감', 'Saved / case'), 5.5, S.faint)}
+        {[0, 1, 2, 3].map((k) => (
+          <g key={k}>
+            {B(362, 176 + k * 18, 30, S.ink, 3.5)}
+            <R x={362} y={183 + k * 18} w={90} h={3} r={1.5} fill={S.strong} />
+            <R x={362} y={183 + k * 18} w={[70, 52, 38, 24][k]} h={3} r={1.5} fill={S.accent} />
+          </g>
+        ))}
       </g>
       <R x={16} y={266} w={448} h={34} r={8} fill={S.surface} stroke={S.line} />
       {T(26, 280, L(lang, '활용 통계', 'Usage stats'), 7, S.ink)}
-      {[0, 1, 2, 3].map((i) => B(26 + i * 110, 289, 40))}
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>{B(26 + i * 110, 289, 40)}</g>
+      ))}
     </g>
   );
 }
@@ -551,11 +590,9 @@ function PeopleTabs({ active, lang }: { active: number; lang: Lang }) {
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           {i === active && <R x={6 + i * 52} y={4} w={46} h={16} r={5} fill={S.soft} />}
-          {T(29 + i * 52, 14.5, (lang === 'ko' ? ['임직원', '조직도', '인사 발령', '전사 일정', '인사 변동'] : ['People', 'Org chart', 'Orders', 'Calendar', 'Changes'])[i], 6, i === active ? S.accent : S.faint, 'middle')}
+          {T(29 + i * 52, 14.5, (lang === 'ko' ? ['임직원', '조직도', '인사 발령', '조직 변동', '전사 일정'] : ['People', 'Org chart', 'Orders', 'Org changes', 'Calendar'])[i], 6, i === active ? S.accent : S.faint, 'middle')}
         </g>
       ))}
-      <circle cx={340} cy={12} r={4} fill="none" stroke={S.faint} />
-      {B(352, 10, 40, S.ink)}
       <R x={402} y={5} w={72} h={14} r={4} fill={S.card} />
       {T(438, 14.5, L(lang, 'SAP 동기화', 'SAP sync'), 6, S.accent, 'middle')}
       <line x1={0} x2={480} y1={24} y2={24} stroke={S.line} />
@@ -888,6 +925,249 @@ function Cns({ lang }: { lang: Lang }) {
   );
 }
 
+/** C&S · 체크리스트 점검 (원본 화면이 영문 UI라 메뉴는 영문 유지) */
+function CnsCheck(_: { lang: Lang }) {
+  // 0 Compliant 선택, 1 Not Compliant 선택, 2 미선택
+  const result = [0, 0, 1, 0, 2, 0, 2];
+  const clauses = ['Transparency', 'Child Labor', 'Forced Labor', 'Harassment', 'Discipline', 'Discrimination', 'Subcontractors'];
+  return (
+    <g>
+      <R x={0} y={0} w={92} h={300} r={0} fill={S.surface} />
+      <line x1={92} x2={92} y1={0} y2={300} stroke={S.line} />
+      <path d="M12 7 h12 v7 a6 6 0 0 1 -12 0 Z" fill={S.accent} opacity={0.85} />
+      {T(29, 15, 'C&S', 7.5, S.ink)}
+      {T(46, 15, 'PLATFORM', 4.5, S.faint)}
+      <line x1={0} x2={480} y1={26} y2={26} stroke={S.line} />
+      {['Factory Profile', 'Document Archive', 'Audit', 'Environment', 'Check List', 'Monitoring', 'Calendar'].map((v, i) => (
+        <g key={v}>
+          {i === 4 && <R x={5} y={33 + i * 20} w={82} h={15} r={4} fill={S.soft} />}
+          <R x={10} y={37 + i * 20} w={7} h={7} r={2} fill="none" stroke={i === 4 ? S.accent : S.faint} />
+          {T(22, 43.5 + i * 20, v, 5.5, i === 4 ? S.ink : S.faint)}
+        </g>
+      ))}
+      <circle cx={404} cy={13} r={4} fill="none" stroke={S.faint} />
+      {B(416, 11, 54)}
+      {/* 탭 */}
+      {['ZT & Critical Issue', 'Fire Safety Inspection', 'Status'].map((v, i) => <g key={v}>{T([104, 190, 290][i], 41, v, 6, i === 0 ? S.ink : S.faint)}</g>)}
+      <line x1={102} x2={176} y1={46} y2={46} stroke={S.accent} strokeWidth={1.6} />
+      <line x1={92} x2={480} y1={47} y2={47} stroke={S.line} />
+      {T(102, 64, 'ZT & Critical Issue', 8.5, S.ink)}
+      {T(102, 75, 'Monthly, 10th of each month', 5.5, S.faint)}
+      {/* 필터 */}
+      <R x={102} y={84} w={250} h={22} r={6} fill={S.surface} stroke={S.line} />
+      {T(110, 97.5, 'Inspection Month', 5.5, S.faint)}
+      <R x={162} y={89} w={56} h={12} r={4} fill={S.surface} stroke={S.strong} />
+      {B(168, 93, 30, S.ink, 3.5)}
+      {T(226, 97.5, 'Factory', 5.5, S.faint)}
+      <R x={252} y={89} w={60} h={12} r={4} fill={S.surface} stroke={S.strong} />
+      {B(258, 93, 34, S.ink, 3.5)}
+      <path d="M302 94 l2.5 2.5 2.5 -2.5" fill="none" stroke={S.faint} />
+      <R x={318} y={89} w={28} h={12} r={4} fill={S.accent} />
+      {T(332, 97.3, 'Save', 5.5, 'var(--bg)', 'middle')}
+      {/* 점검 표 */}
+      <R x={102} y={112} w={370} h={184} r={8} fill={S.surface} stroke={S.line} />
+      <R x={103} y={113} w={368} h={15} r={7} fill={S.card} />
+      {['NO.', 'CLAUSE', 'ISSUE', 'RESULT'].map((v, i) => <g key={v}>{T([110, 130, 204, 372][i], 123, v, 5.5, S.ink)}</g>)}
+      <line x1={102} x2={472} y1={128} y2={128} stroke={S.line} />
+      {result.map((s, r) => {
+        const y = 130 + r * 23.5;
+        return (
+          <g key={r} data-pop>
+            {r > 0 && <line x1={108} x2={466} y1={y} y2={y} stroke={S.line} />}
+            {T(112, y + 13, String(r + 1), 5.5, S.faint)}
+            {T(130, y + 13, clauses[r], 5.5, S.ink)}
+            {B(204, y + 7, len(r, 110, 50), S.strong, 3.5)}
+            {B(204, y + 14, len(r + 3, 60, 70), S.strong, 3.5)}
+            <R x={370} y={y + 6} w={42} h={11} r={5.5} fill={s === 0 ? S.soft : S.surface} stroke={s === 0 ? S.accent : S.strong} />
+            {T(391, y + 13.5, 'Compliant', 4.8, s === 0 ? S.accent : S.faint, 'middle')}
+            <R x={416} y={y + 6} w={50} h={11} r={5.5} fill={S.surface} stroke={s === 1 ? S.ink : S.strong} />
+            {T(441, y + 13.5, 'Not Compliant', 4.8, s === 1 ? S.ink : S.faint, 'middle')}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** People · 인사 발령 */
+function PeopleOrders({ lang }: { lang: Lang }) {
+  // 0 신규 입사, 1 부서 이동, 2 직책 변경, 3 퇴사, 4 연동 누락
+  const types = [1, 1, 2, 0, 1, 3, 2, 4];
+  const typeLabel = lang === 'ko' ? ['신규 입사', '부서 이동', '직책 변경', '퇴사', '연동 누락'] : ['New hire', 'Transfer', 'Title', 'Leaver', 'Sync gap'];
+  return (
+    <g>
+      <PeopleTabs active={2} lang={lang} />
+      <R x={8} y={30} w={464} h={264} r={8} fill={S.surface} stroke={S.line} />
+      {(lang === 'ko' ? ['전체', '신규 입사', '부서 이동', '직책 변경', '직급 변경', '퇴사', '연동 누락'] : ['All', 'New hires', 'Transfers', 'Titles', 'Grades', 'Leavers', 'Sync gaps']).map((v, i) => (
+        <g key={v}>
+          <R x={16 + i * 47} y={36} w={44} h={14} r={5} fill={i === 0 ? S.soft : S.surface} stroke={i === 0 ? undefined : S.line} />
+          {T(38 + i * 47, 45.5, v, 5.5, i === 0 ? S.accent : i === 6 ? S.ink : S.faint, 'middle')}
+        </g>
+      ))}
+      <line x1={8} x2={472} y1={56} y2={56} stroke={S.line} />
+      {/* 필터 */}
+      {T(16, 71.5, L(lang, '법인', 'Entity'), 5.5, S.faint)}
+      <R x={38} y={62} w={56} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {B(44, 67, 30, S.ink, 3.5)}
+      {T(102, 71.5, L(lang, '기간', 'Period'), 5.5, S.faint)}
+      <R x={124} y={62} w={50} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {T(178, 71.5, '~', 6, S.faint)}
+      <R x={186} y={62} w={50} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {B(130, 67, 34, S.ink, 3.5)}
+      {B(192, 67, 34, S.ink, 3.5)}
+      {(lang === 'ko' ? ['7일', '30일', '90일'] : ['7d', '30d', '90d']).map((v, i) => (
+        <g key={v}>
+          <R x={244 + i * 26} y={62} w={23} h={14} r={4} fill={i === 0 ? S.ink : S.surface} stroke={i === 0 ? undefined : S.strong} op={i === 0 ? 0.85 : undefined} />
+          {T(255.5 + i * 26, 71.5, v, 5.5, i === 0 ? 'var(--bg)' : S.faint, 'middle')}
+        </g>
+      ))}
+      <R x={330} y={62} w={90} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      <circle cx={338} cy={69} r={2.6} fill="none" stroke={S.faint} />
+      {T(344, 71.5, L(lang, '이름·사번 검색', 'Name / ID'), 5.5, S.faint)}
+      <R x={426} y={62} w={40} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {T(446, 71.5, L(lang, '엑셀', 'Excel'), 5.5, S.ink, 'middle')}
+      {/* 표 */}
+      <R x={14} y={82} w={452} h={14} r={4} fill={S.card} />
+      {(lang === 'ko' ? ['변경일', '유형', '사번', '이름', '직책', '현재 부서', '이전 → 이후'] : ['Date', 'Type', 'ID', 'Name', 'Title', 'Dept.', 'Before → After']).map((v, i) => (
+        <g key={v}>{T([20, 70, 124, 166, 208, 254, 340][i], 91.5, v, 5.5, S.ink)}</g>
+      ))}
+      {types.map((tp, r) => {
+        const y = 98 + r * 19;
+        return (
+          <g key={r} data-pop>
+            {r > 0 && <line x1={14} x2={466} y1={y} y2={y} stroke={S.line} />}
+            {B(20, y + 8, 36, S.strong, 3.5)}
+            <R x={66} y={y + 4.5} w={42} h={10} r={5} fill={tp === 1 ? S.soft : tp === 2 ? S.card : S.surface} stroke={tp === 3 ? S.ink : tp === 4 ? S.accent : tp === 0 ? S.strong : undefined} dash={tp === 4} />
+            {T(87, y + 11.5, typeLabel[tp], 5, tp === 1 || tp === 4 ? S.accent : S.ink, 'middle')}
+            {B(124, y + 8, 30, S.strong, 3.5)}
+            {B(166, y + 8, len(r, 18, 14), S.ink, 3.5)}
+            {B(208, y + 8, len(r, 20, 14), S.strong, 3.5)}
+            {B(254, y + 8, len(r, 40, 30), S.ink, 3.5)}
+            {B(340, y + 8, len(r, 30, 24), S.strong, 3.5)}
+            {T(400, y + 11, '→', 6, S.faint)}
+            {B(412, y + 8, len(r + 2, 28, 24), tp === 3 ? S.strong : S.ink, 3.5)}
+          </g>
+        );
+      })}
+      <line x1={14} x2={466} y1={250} y2={250} stroke={S.line} />
+    </g>
+  );
+}
+
+/** 경영계획 · 자료 배포 관리 */
+function PlanDist({ lang }: { lang: Lang }) {
+  const steps = lang === 'ko' ? ['이익계획', '중점추진전략', '경비계획', '공통비 배부안', '직간접비', '손익계산서'] : ['Profit plan', 'Key strategy', 'Expenses', 'Cost split', 'Direct/indirect', 'P&L'];
+  // 0 배포 완료, 1 일부 배포, 2 배포 전
+  const status = [0, 0, 1, 2, 2, 2];
+  const pill = lang === 'ko' ? ['배포 완료', '일부 배포', '배포 전'] : ['Issued', 'Partial', 'Draft'];
+  const kv = lang === 'ko' ? ['기준 양식', '제출 파일', '제출기한', '배포 / 승인'] : ['Form', 'Files', 'Due', 'Issued / OK'];
+  return (
+    <g>
+      <R x={0} y={0} w={92} h={300} r={0} fill={S.card} />
+      <R x={8} y={8} w={14} h={14} r={4} fill={S.surface} />
+      {T(28, 18, L(lang, '경영계획', 'Biz plan'), 7, S.ink)}
+      <R x={8} y={32} w={76} h={30} r={6} fill={S.surface} stroke={S.line} />
+      {T(14, 43, L(lang, '현재 계획 회차', 'Current round'), 5, S.faint)}
+      {B(14, 49, 56, S.ink, 6)}
+      {T(10, 78, 'WORKSPACE', 5, S.faint)}
+      {(lang === 'ko' ? ['통합 대시보드', '자료 배포 관리', '제출·검토 관리', '조직·사용자', '기준정보'] : ['Dashboard', 'Distribution', 'Review', 'Org & users', 'Master data']).map((v, i) => (
+        <g key={v}>
+          {i === 1 && <R x={6} y={102} w={80} h={15} r={4} fill={S.soft} />}
+          <R x={12} y={88 + i * 18} w={7} h={7} r={2} fill="none" stroke={i === 1 ? S.accent : S.faint} />
+          {T(24, 94 + i * 18, v, 6, i === 1 ? S.ink : S.faint)}
+        </g>
+      ))}
+      {T(102, 16, L(lang, '자료 배포 관리', 'Distribution'), 7.5, S.ink)}
+      <line x1={92} x2={480} y1={26} y2={26} stroke={S.line} />
+      {T(102, 43, L(lang, '단계별 자료 배포', 'Stage distribution'), 9, S.ink)}
+      {B(102, 48, 120)}
+      <R x={392} y={33} w={80} h={16} r={5} fill={S.surface} stroke={S.strong} />
+      {T(432, 43.5, L(lang, '회차·단계 설정', 'Rounds & stages'), 5.5, S.ink, 'middle')}
+      {/* KPI */}
+      {(lang === 'ko' ? ['대상 조직', '배포 진행', '제출 완료', '승인 완료', '보완 요청'] : ['Teams', 'Issued', 'Submitted', 'Approved', 'Revise']).map((v, i) => (
+        <g key={v}>
+          <R x={102 + i * 74} y={58} w={70} h={26} r={6} fill={S.surface} stroke={S.line} />
+          {T(108 + i * 74, 68, v, 5.5, S.faint)}
+          {B(108 + i * 74, 73, len(i, 16, 16), i === 3 ? S.accent : S.ink, 6)}
+        </g>
+      ))}
+      {/* 단계 카드 */}
+      {steps.map((name, i) => {
+        const x = 102 + (i % 3) * 124;
+        const y = 90 + Math.floor(i / 3) * 98;
+        const s = status[i];
+        return (
+          <g key={name} data-pop>
+            <R x={x} y={y} w={118} h={92} r={7} fill={S.surface} stroke={S.line} />
+            <circle cx={x + 11} cy={y + 12} r={5.5} fill={s === 2 ? S.card : S.soft} />
+            {T(x + 11, y + 14.2, String(i + 1), 5.5, s === 2 ? S.faint : S.accent, 'middle')}
+            {T(x + 20, y + 14.5, name, 6.2, S.ink)}
+            <R x={x + 80} y={y + 7} w={32} h={10} r={5} fill={s === 0 ? S.soft : s === 1 ? S.card : S.surface} stroke={s === 2 ? S.strong : undefined} />
+            {T(x + 96, y + 13.6, pill[s], 4.6, s === 0 ? S.accent : S.faint, 'middle')}
+            <line x1={x + 6} x2={x + 112} y1={y + 23} y2={y + 23} stroke={S.line} />
+            {kv.map((k, j) => (
+              <g key={k}>
+                {T(x + 8, y + 33 + j * 10, k, 4.8, S.faint)}
+                {B(x + 52, y + 30 + j * 10, j === 3 ? 24 : len(i + j, 30, 26), j === 3 && s !== 2 ? S.accent : S.strong, 3.2)}
+              </g>
+            ))}
+            {[0, 1, 2].map((c) => (
+              <R key={c} x={x + 8 + c * 26} y={y + 66} w={23} h={8} r={4} fill={s === 2 || (s === 1 && c === 2) ? S.surface : S.soft} stroke={s === 2 || (s === 1 && c === 2) ? S.strong : undefined} />
+            ))}
+            <R x={x + 6} y={y + 78} w={51} h={10} r={4} fill={S.surface} stroke={S.strong} />
+            {T(x + 31.5, y + 84.8, L(lang, '양식 관리', 'Forms'), 4.8, S.ink, 'middle')}
+            <R x={x + 61} y={y + 78} w={51} h={10} r={4} fill={s === 2 ? S.surface : S.ink} stroke={s === 2 ? S.strong : undefined} op={s === 2 ? undefined : 0.85} />
+            {T(x + 86.5, y + 84.8, L(lang, '배포 관리', 'Distribute'), 4.8, s === 2 ? S.ink : 'var(--bg)', 'middle')}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** AI 플랫폼 · ChatGPT Enterprise 현황 */
+function AiEnterprise({ lang }: { lang: Lang }) {
+  const grid = (y: number, title: string, labels: string[], accentIdx: number) => (
+    <g>
+      <R x={16} y={y} w={448} h={86} r={8} fill={S.surface} stroke={S.line} />
+      {T(26, y + 15, title, 7, S.ink)}
+      {labels.map((v, i) => (
+        <g key={v} data-pop>
+          <R x={24 + i * 110} y={y + 22} w={104} h={56} r={6} fill={S.card} />
+          {T(32 + i * 110, y + 34, v, 5.5, S.faint)}
+          {B(32 + i * 110, y + 40, len(i, 26, 22), i === accentIdx ? S.accent : S.ink, 11)}
+          {B(32 + i * 110, y + 58, len(i + 2, 40, 30))}
+          <R x={32 + i * 110} y={y + 67} w={88} h={3} r={1.5} fill={S.strong} />
+          <R x={32 + i * 110} y={y + 67} w={len(i, 20, 60)} h={3} r={1.5} fill={i === accentIdx ? S.accent : S.faint} />
+        </g>
+      ))}
+    </g>
+  );
+  return (
+    <g>
+      <AiTop lang={lang} active={5} />
+      <R x={0} y={42} w={480} h={40} r={0} fill={S.card} />
+      {T(16, 63, L(lang, 'ChatGPT Enterprise 현황', 'ChatGPT Enterprise'), 12, S.ink)}
+      {B(16, 71, 170)}
+      {(lang === 'ko' ? ['요약', '사용량', '보안', '플러그인·에이전트', 'ChatGPT', 'Codex'] : ['Summary', 'Usage', 'Security', 'Plugins·agents', 'ChatGPT', 'Codex']).map((v, i) => {
+        const x = [16, 56, 96, 136, 214, 260][i];
+        return (
+          <g key={v}>
+            {i === 0 && <R x={x} y={88} w={34} h={14} r={5} fill={S.surface} stroke={S.strong} />}
+            {T(i === 0 ? x + 17 : x + 4, 97.5, v, 5.8, i === 0 ? S.ink : S.faint, i === 0 ? 'middle' : 'start')}
+          </g>
+        );
+      })}
+      <R x={400} y={88} w={64} h={14} r={4} fill={S.surface} stroke={S.strong} />
+      {T(406, 97.5, L(lang, '최근 30일', 'Last 30d'), 5.5, S.ink)}
+      <path d="M454 94 l2.5 2.5 2.5 -2.5" fill="none" stroke={S.faint} />
+      {grid(200, L(lang, '라이선스 활용', 'License use'), lang === 'ko' ? ['활성 라이선스', '실사용자', '아직 사용 없음', '사용 저조'] : ['Active seats', 'Active users', 'Not used yet', 'Low usage'], 1)}
+      {grid(108, L(lang, '사용량 · 비용', 'Usage & cost'), lang === 'ko' ? ['크레딧', '메시지', '토큰', 'Codex 코드'] : ['Credits', 'Messages', 'Tokens', 'Codex code'], 0)}
+      <R x={16} y={292} w={448} h={20} r={8} fill={S.surface} stroke={S.line} />
+    </g>
+  );
+}
+
 const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   cns: Cns,
   sphere: Sphere,
@@ -900,6 +1180,10 @@ const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   people: People,
   orgchart: OrgChart,
   plan: Plan,
+  cnsCheck: CnsCheck,
+  peopleOrders: PeopleOrders,
+  planDist: PlanDist,
+  aiEnterprise: AiEnterprise,
 };
 
 interface Props {

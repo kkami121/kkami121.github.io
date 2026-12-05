@@ -24,7 +24,11 @@ export type ScreenKey =
   | 'people'
   | 'orgchart'
   | 'plan'
-  | 'cns';
+  | 'cns'
+  | 'cnsCheck'
+  | 'peopleOrders'
+  | 'planDist'
+  | 'aiEnterprise';
 
 export interface Metric {
   /** 카운트업 대상 숫자 */
@@ -51,11 +55,15 @@ export interface FeaturedProject {
   diagram: DiagramKey;
   /** 카드·모달에 보여줄 화면 목업 (첫 번째가 대표) */
   screens?: ScreenKey[];
+  /** screens 와 짝을 이뤄 각 화면 아래에 함께 보여줄 두 번째 화면 */
+  screensBelow?: ScreenKey[];
   /** 나중에 실제 캡처를 넣을 경우 public/images/projects/ 경로 */
   image?: string;
   /** 카드용 한 줄 요약: 문제 · 해결 (긴 배경은 problem 에) */
   challenge: string;
   solution: string;
+  /** 여러 플랫폼을 묶은 프로젝트: 플랫폼별 문제 → 해결 (카드·상세보기에서 나눠 표시) */
+  platforms?: { name: string; problem: string; solution: string; detail: string }[];
   problem: string;
   roleDetail: string;
   features: string[];

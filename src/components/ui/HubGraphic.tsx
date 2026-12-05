@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
 /*
  * Hero 가운데 그래픽: 흩어진 업무 → IT 포털 안의 세 시스템 → SSO 한 번.
  *  · 문의(메일·전화·메신저)        → ITSM
- *  · 부서 요구사항(경영관리·인사·C&S) → 데이터 플랫폼
+ *  · 부서 요구사항(경영관리·인사·C&S·AI) → 데이터 플랫폼
  *  · 회의실·캘린더·업무 알림         → IT 통합 포털
  * 레인별로 점이 흘러가 시스템이 켜지고, 마지막에 SSO 로 하나로 묶임 (루프).
  * 레인에 마우스를 올리면 루프가 멈추고 그 레인만 강조. 떠나면 처음부터 다시.
@@ -31,9 +31,10 @@ const LANES: Lane[] = [
   },
   {
     sources: [
-      { key: 'sheet', ko: '경영관리', en: 'Finance' },
-      { key: 'sheet', ko: '인사', en: 'HR' },
-      { key: 'sheet', ko: 'C&S', en: 'C&S' },
+      { key: 'pie', ko: '경영관리', en: 'Finance' },
+      { key: 'idCard', ko: '인사', en: 'HR' },
+      { key: 'shield', ko: 'C&S', en: 'C&S' },
+      { key: 'brain', ko: 'AI', en: 'AI' },
     ],
     ko: '데이터 플랫폼',
     en: 'Data platforms',
@@ -62,7 +63,13 @@ const HEAD_H = 34;
 const TILE = { x: PORTAL.x + 14, w: PORTAL.w - 28, h: 100 };
 const tileY = (l: number) => PORTAL.y + HEAD_H + 10 + l * 112;
 const tileCY = (l: number) => tileY(l) + TILE.h / 2;
-const chipY = (l: number, s: number) => tileCY(l) - 47 + s * 34;
+/** 칩이 4개인 레인은 간격·높이를 줄여 같은 높이 안에 배치 */
+const chipH = (l: number) => (LANES[l].sources.length > 3 ? 23 : CHIP.h);
+const chipY = (l: number, s: number) => {
+  const n = LANES[l].sources.length;
+  const gap = n > 3 ? 27 : 34;
+  return tileCY(l) - (gap * (n - 1) + chipH(l)) / 2 + s * gap;
+};
 
 /* 작은 선 아이콘 (16×16, x/y 는 왼쪽 위) */
 function Glyph({ kind, x, y, size = 16 }: { kind: string; x: number; y: number; size?: number }) {
@@ -145,7 +152,38 @@ function Glyph({ kind, x, y, size = 16 }: { kind: string; x: number; y: number; 
       </>
     ),
   };
-  return <g transform={`translate(${x} ${y})${k === 1 ? '' : ` scale(${k})`}`}>{g[kind]}</g>;
+  // Lucide 아이콘(24×24 격자, ISC License © Lucide Contributors) — 16 격자로 줄이고 선 굵기는 맞춤
+  const l = { ...c, strokeWidth: c.strokeWidth * 1.5 };
+  const lucide: Record<string, ReactNode> = {
+    pie: (
+      <>
+        <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" {...l} />
+        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" {...l} />
+      </>
+    ),
+    idCard: (
+      <>
+        <path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0" {...l} />
+        <circle cx={9} cy={11} r={2} {...l} />
+        <rect x={2} y={5} width={20} height={14} rx={2} {...l} />
+      </>
+    ),
+    shield: (
+      <>
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" {...l} />
+        <path d="m9 12 2 2 4-4" {...l} />
+      </>
+    ),
+    brain: (
+      <>
+        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" {...l} />
+        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" {...l} />
+        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" {...l} />
+      </>
+    ),
+  };
+  const body = kind in lucide ? <g transform="scale(0.6667)">{lucide[kind]}</g> : g[kind];
+  return <g transform={`translate(${x} ${y})${k === 1 ? '' : ` scale(${k})`}`}>{body}</g>;
 }
 
 export default function HubGraphic({ lang }: { lang: Lang }) {
@@ -223,8 +261,8 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
 
   const ko = lang === 'ko';
   const label = ko
-    ? '메일·전화·메신저 문의는 ITSM으로, 부서별 요구사항은 데이터 플랫폼으로, 회의실·캘린더·업무 알림은 IT 통합 포털로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
-    : 'Requests from email, calls and chat flow into ITSM, team needs into data platforms, and rooms, calendar and work alerts into the integrated IT portal — all three behind one SSO login';
+    ? '메일·전화·메신저 문의는 ITSM으로, 경영관리·인사·C&S·AI 요구사항은 데이터 플랫폼으로, 회의실·캘린더·업무 알림은 IT 통합 포털로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
+    : 'Requests from email, calls and chat flow into ITSM, finance, HR, C&S and AI needs into data platforms, and rooms, calendar and work alerts into the integrated IT portal — all three behind one SSO login';
 
   return (
     <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={label} className="h-auto w-full max-w-[420px]">
@@ -265,7 +303,7 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
                 <path
                   key={`f${i}`}
                   data-flow={l}
-                  d={`M${CHIP.x + CHIP.w} ${y + CHIP.h / 2} C${CHIP.x + CHIP.w + 40} ${y + CHIP.h / 2} ${TILE.x - 50} ${cy} ${TILE.x - 1} ${cy}`}
+                  d={`M${CHIP.x + CHIP.w} ${y + chipH(l) / 2} C${CHIP.x + CHIP.w + 40} ${y + chipH(l) / 2} ${TILE.x - 50} ${cy} ${TILE.x - 1} ${cy}`}
                   fill="none"
                   stroke="var(--line-strong)"
                   strokeDasharray="3 4"
@@ -277,9 +315,9 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
               const y = chipY(l, i);
               return (
                 <g key={`s${i}`} data-src={l} opacity={0.5} style={{ color: 'var(--muted)' }}>
-                  <rect x={CHIP.x} y={y} width={CHIP.w} height={CHIP.h} rx={9} fill="var(--card)" stroke="var(--line-strong)" />
-                  <Glyph kind={s.key} x={CHIP.x + 9} y={y + 5} />
-                  <text x={CHIP.x + 31} y={y + 17} fontSize="9" fill="var(--muted)">
+                  <rect x={CHIP.x} y={y} width={CHIP.w} height={chipH(l)} rx={9} fill="var(--card)" stroke="var(--line-strong)" />
+                  <Glyph kind={s.key} x={CHIP.x + 9} y={y + (chipH(l) - 16) / 2} />
+                  <text x={CHIP.x + 31} y={y + chipH(l) / 2 + 4} fontSize="9" fill="var(--muted)">
                     {s[lang]}
                   </text>
                 </g>

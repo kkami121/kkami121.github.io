@@ -269,19 +269,50 @@ const en: Content = {
         role: 'Solo dev & ops',
         operation: 'Platforms live; run and extended solo',
         diagram: 'platform',
-        screens: ['cns', 'people', 'orgchart', 'plan', 'ai'],
-        challenge: 'Department data scattered across spreadsheets and email, no change history, HR master data that differed between systems',
+        screens: ['cns', 'people', 'plan', 'ai'],
+        screensBelow: ['cnsCheck', 'peopleOrders', 'planDist', 'aiEnterprise'],
+        challenge: 'Department data scattered across spreadsheets and email, including compliance records from own and subcontract factories; no change history; HR information that was inconsistent and kept in spreadsheets',
         solution: 'Four department platforms on one shared core, hourly SAP HR sync, and change history recorded automatically by DB triggers',
+        platforms: [
+          {
+            name: 'C&S',
+            problem: 'Compliance records from own and subcontract factories arrived as image attachments and spreadsheets, checked one by one',
+            solution: 'Factories enter data directly; alerts run automatically from that data; AI compliance checks planned next',
+            detail:
+              'Compliance records from own and subcontract factories came in as separate attachments such as images, and as spreadsheets, and items like expiries and missing submissions had to be chased one by one. Factories now log in and enter the data themselves, and expiry and missing-submission alerts go out automatically based on what they enter. The next step, already in preparation, is automating compliance checks with AI.',
+          },
+          {
+            name: 'People',
+            problem: 'Personnel orders, org chart and HR data kept in spreadsheets; every hire, exit and change updated by hand in each system',
+            solution: 'Linked to SAP HR so data and history update automatically; each user’s SAP, PLM and SRM accounts and permissions shown with ERP data on one screen',
+            detail:
+              'Personnel orders, the org chart and HR data were kept in spreadsheets, so every hire, exit or change had to be sorted out by hand and applied to each system manually. Linking to SAP HR data now keeps HR information up to date automatically, and system data follows the history of hires, exits and changes. With the new ERP, each user’s SAP, PLM and SRM IDs and permissions are shown alongside ERP data on one screen, so errors and gaps can be spotted right away.',
+          },
+          {
+            name: 'Business planning',
+            problem: 'Templates, versions, reviews and extra requests all went by email, so the team could not manage them together',
+            solution: 'Distribution to review in one system, with the data kept in a DB for analysis',
+            detail:
+              'Plan templates such as profit plans, key strategies and expense plans were emailed out by the person in charge and tracked separately, which made it hard for the team to see and manage the same material together. Finding the latest version, asking for a review or requesting additional material all meant another round of email. The work now runs in the system: templates are distributed per round and stage, submissions and reviews are kept in one place, and the team handles version checks, review requests and extra-material requests inside the system. The plan data that builds up is stored in a database, with the goal of using it for analysis and statistics.',
+          },
+          {
+            name: 'AI',
+            problem: 'The Enterprise admin console hid use cases, cost, security and logs, and requested AI was tracked separately',
+            solution: 'Compliance API data plus monthly reports from requested AI in one view: a company-wide AI control tower',
+            detail:
+              'The admin console that comes with ChatGPT Enterprise only supports admin work such as adjusting credits and setting up groups. It does not show the data executives and users can actually use: use cases, investment and savings, security and logs. I connected the Compliance API to collect that data and built a web app that puts it to use across the company. Special-purpose AI for developers and R&D, such as the Claude Team plan and image- or video-focused tools, is not part of Enterprise; it is approved through internal requests, so the platform cannot control its security or usage directly. Those tools are registered with their approval and report monthly, and their numbers are combined with the Enterprise data, so the platform works as a control tower for all AI use in the company.',
+          },
+        ],
         problem:
-          'Compliance, business-planning and HR data were managed in spreadsheets and email, with scattered versions and no change history. HR master data differed between systems, so leavers kept access longer than they should, and AI usage stayed at the individual level.',
+          'Department data lived in spreadsheets, email and attachments, with scattered versions and no change history, and people had to chase every item and apply changes to systems by hand. Each platform solved its own part of that:',
         roleDetail:
           'Designing, building and running a shared foundation and five department platforms alone. Five React apps each use their own FastAPI module, and every module shares a core of authentication, permissions, common codes, notification rules and i18n, plus PostgreSQL and S3. SAP HR sync and alerts run as hourly jobs outside the user request path. About 21k lines of Python and 67k lines of TypeScript.',
         features: [
           'Four department platforms (C&S / Business Planning / People / AI) plus system admin, on a shared login, permission and common-code base',
-          'C&S: compliance and audit management per overseas factory — factory profiles, document vault with expiry alerts, environment and checklists, dashboards scoped by permission',
-          'Business planning: profit plans, key strategies, expense plans and shared-cost allocation per sales group, run as a 9-step workflow (distribute → fill in and submit → review) with an organization × stage dashboard',
-          'People: org, employees, org chart, personnel orders and company calendar from SAP HR data; hires, transfers and exits computed every hour',
-          'AI: ChatGPT Enterprise API management, management of AI subscriptions approved through internal requests, ROI tracking, and use-case sharing (likes, comments, stats)',
+          'C&S: own and subcontract factories enter compliance data directly — factory profiles, document vault with expiry alerts, environment, checklists and audits, a per-factory status dashboard scoped by permission; AI compliance checks planned',
+          'Business planning: plan templates once exchanged by email (profit plans, key strategies, expense plans, shared-cost allocation) distributed per round and stage, with submission and review in one place — version checks, review requests and extra-material requests in the system, an organization × stage dashboard, and the data stored for analysis and statistics',
+          'People: personnel orders, org chart and HR data moved from spreadsheets to a system linked to SAP HR — org, employees, org chart, orders and company calendar; hires, exits and changes applied automatically; each user’s SAP, PLM and SRM accounts and permissions shown with ERP data on one screen',
+          'AI: a company-wide AI control tower — usage, cost, security and logs collected through the ChatGPT Enterprise Compliance API, use-case sharing (likes, comments) with per-case savings and ROI, and requested AI such as the Claude Team plan and image/video tools registered and reported monthly into the same statistics',
           'Hourly automatic alerts for deadlines, document expiry and missing submissions; rule-based notification bell; Korean/English UI',
         ],
         techPoints: [
@@ -290,9 +321,9 @@ const en: Content = {
           'DB triggers record change history automatically, so history never depends on application code',
           'One SSO login reaches every platform; role-based menus and permissions are managed in the shared core',
           'Zero-downtime migration of attachments to AWS S3, with signed URLs for access control',
-          'The AI module calls the ChatGPT Enterprise API only from the server, so the key never reaches the browser',
+          'The AI module calls the ChatGPT Enterprise Compliance API only from the server to collect data, so the key never reaches the browser',
         ],
-        results: ['4 platforms in 4.5 months', '4 platforms, one login', 'Hourly HR data sync', 'Automatic change history'],
+        results: ['4 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
       }
     ],
@@ -376,7 +407,7 @@ const en: Content = {
         caption: 'Tools I reach for when needed',
         groups: [
           { label: 'Docs · media', items: ['PDFBox', 'Apache POI', 'FFmpeg', 'Tesseract OCR'] },
-          { label: 'AI', items: ['Claude Agent SDK', 'ChatGPT Enterprise API'] },
+          { label: 'AI', items: ['Claude Agent SDK', 'ChatGPT Enterprise Compliance API'] },
           { label: 'Web graphics', items: ['anime.js', 'Three.js'] },
           { label: 'Design · collab', items: ['Figma', 'Notion'] },
           { label: 'Database', items: ['MSSQL'] },

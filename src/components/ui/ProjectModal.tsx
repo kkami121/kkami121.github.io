@@ -96,7 +96,19 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             <div className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-[180px_1fr] md:gap-y-10">
               <h3 className="label pt-1 max-md:mt-7">01 — {d.problem}</h3>
-              <p className="leading-relaxed">{project.problem}</p>
+              <div>
+                <p className="leading-relaxed">{project.problem}</p>
+                {project.platforms && (
+                  <dl className="mt-5 space-y-4">
+                    {project.platforms.map((pl) => (
+                      <div key={pl.name} className="border-l-2 border-accent/40 pl-4">
+                        <dt className="font-semibold">{pl.name}</dt>
+                        <dd className="mt-1 leading-relaxed text-muted">{pl.detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
 
               <h3 className="label pt-1 max-md:mt-7">02 — {d.role}</h3>
               <p className="leading-relaxed">{project.roleDetail}</p>

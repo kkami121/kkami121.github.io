@@ -47,6 +47,11 @@ export function roughRect(x: number, y: number, w: number, h: number, seed: numb
 const ring = (x: number, y: number, w: number, h: number) =>
   `M${x - 5} ${y + 4} C${x - 8} ${y - 9} ${x + w + 12} ${y - 9} ${x + w + 6} ${y + h / 2 + 3} C${x + w + 2} ${y + h + 11} ${x - 10} ${y + h + 9} ${x - 4} ${y + 6}`;
 
+/** 넓은 영역을 손으로 두른 둥근 사각형 (동그라미는 넓으면 찌그러지므로) */
+const box = (x: number, y: number, w: number, h: number) =>
+  `M${x - 4} ${y + 3} Q${x - 5} ${y - 5} ${x + 5} ${y - 4} L${w + x - 3} ${y - 5} Q${x + w + 5} ${y - 4} ${x + w + 4} ${y + 4} ` +
+  `L${x + w + 5} ${y + h - 3} Q${x + w + 4} ${y + h + 5} ${x + w - 5} ${y + h + 4} L${x + 3} ${y + h + 5} Q${x - 5} ${y + h + 4} ${x - 4} ${y + h - 5} L${x - 5} ${y + 8}`;
+
 /** 살짝 휜 화살표 (끝에 화살촉) */
 function arrow(x1: number, y1: number, x2: number, y2: number, bend = 18) {
   const dx = x2 - x1;
@@ -106,25 +111,44 @@ export const SKETCH_NOTES: Partial<Record<ScreenKey, SketchNote[]>> = {
   /* ── 데이터 플랫폼 ── */
   // C&S: 만료 임박 · 공장별 현황
   cns: [
-    { marks: [ring(378, 58, 44, 52), arrow(344, 40, 380, 56, -8)], x: 250, y: 44, ko: '만료 임박 알림', en: 'expiry alerts' },
-    { marks: [ring(228, 148, 30, 13), arrow(302, 134, 260, 150, 8)], x: 250, y: 132, ko: '공장별 현황 한눈에', en: 'per-factory status' },
+    { marks: [ring(378, 58, 44, 52), arrow(344, 40, 380, 56, -8)], x: 261, y: 44, ko: '만료 임박 알림', en: 'expiry alerts' },
+    { marks: [box(104, 118, 364, 126), arrow(272, 281, 288, 253, -6)], x: 180, y: 288, ko: '공장별 현황 한눈에', en: 'all factories' },
   ],
-  // People: SAP 인사 매시간 동기화 · 변동 이력
+  // C&S 체크리스트: 월별 정기 점검 · 공장이 직접 입력
+  cnsCheck: [
+    { marks: [ring(102, 70, 92, 7), arrow(221, 74, 203, 74, -3)], x: 236, y: 77, ko: '월별 정기 점검', en: 'monthly check' },
+    { marks: [box(370, 134, 96, 158), arrow(358, 103, 372, 126, -4)], x: 372, y: 99, ko: '공장 직접 입력', en: 'self-entry' },
+  ],
+  // 인사 발령: 유형별 자동 반영 · 연동 누락 탭
+  peopleOrders: [
+    { marks: [box(66, 100, 42, 148), arrow(107, 268, 92, 256, -4)], x: 122, y: 272, ko: '입사·퇴사·변경 자동 반영', en: 'auto-applied changes' },
+    { marks: [ring(298, 36, 44, 14), arrow(368, 42, 352, 42, -3)], x: 384, y: 47, ko: '누락 즉시 확인', en: 'gaps flagged' },
+  ],
+  // 자료 배포 관리: 배포·승인 현황 · 단계별 양식 배포
+  planDist: [
+    { marks: [box(102, 58, 366, 26), arrow(235, 20, 240, 51, -4)], x: 250, y: 17, ko: '배포·승인 현황', en: 'issue · approvals' },
+    { marks: [ring(108, 266, 106, 10), arrow(235, 290, 220, 278, -4)], x: 250, y: 295, ko: '단계별 양식 배포', en: 'forms per stage' },
+  ],
+  // ChatGPT Enterprise: 사용량·비용 · 보안 관리
+  aiEnterprise: [
+    { marks: [box(16, 108, 448, 86), arrow(315, 66, 320, 102, -4)], x: 330, y: 64, ko: '사용량·비용 한눈에', en: 'usage & cost' },
+    { marks: [ring(96, 88, 30, 14), arrow(195, 80, 132, 92, 6)], x: 210, y: 82, ko: '보안 관리', en: 'security' },
+  ],
+  // People 인사 정보: 조직도·인사 발령 등 탭 · SAP 인사 매시간 동기화
   people: [
-    { marks: [ring(402, 5, 72, 14), arrow(340, 13, 398, 12, -4)], x: 268, y: 17, ko: '매시간 동기화', en: 'hourly sync' },
-    { marks: [ring(216, 246, 32, 8), arrow(286, 232, 254, 248, 6)], x: 290, y: 230, ko: '발령·변동 이력 자동 기록', en: 'HR moves logged' },
+    { marks: [ring(402, 5, 72, 14), arrow(350, 13, 394, 12, -3)], x: 283, y: 17, ko: '매시간 동기화', en: 'hourly sync' },
+    { marks: [box(6, 6, 254, 14), arrow(186, 40, 166, 27, -6)], x: 200, y: 50, ko: '조직도 · 인사 발령 · 전사 일정', en: 'org chart · orders · calendar' },
   ],
   // 조직도: SAP 인사 데이터로 자동 생성
   orgchart: [{ marks: [ring(200, 60, 80, 12), arrow(110, 92, 196, 68, -12)], x: 20, y: 104, ko: '인사 데이터로 자동 생성', en: 'built from HR data' }],
-  // 경영계획: 회차별 워크플로우 · 조직 × 단계 현황
+  // 경영계획: 조직 × 단계 현황
   plan: [
-    { marks: [ring(8, 32, 76, 30), arrow(118, 60, 94, 56, 5)], x: 116, y: 50, ko: '회차별 배포 → 제출 → 검토', en: 'round: issue → review' },
     { marks: [ring(192, 132, 264, 8), arrow(296, 113, 314, 124, -4)], x: 196, y: 118, ko: '조직 × 단계 현황', en: 'team × stage' },
   ],
-  // AI: 활용 사례 공유 · 투자 대비 효과
+  // AI 활용 사례: 사례로 절감 효과 집계 · 우수 사례 전파
   ai: [
-    { marks: [ring(16, 148, 112, 55), arrow(250, 76, 126, 150, 14)], x: 252, y: 80, ko: '활용 사례 · 좋아요 · 댓글', en: 'use cases · likes' },
-    { marks: [ring(358, 198, 44, 18), arrow(402, 184, 386, 196, 6)], x: 360, y: 180, ko: '투자 대비 효과', en: 'ROI tracking' },
+    { marks: [box(330, 50, 134, 36), arrow(292, 62, 318, 66, -3)], x: 140, y: 66, ko: '활용 사례로 절감 효과 집계', en: 'savings tracked' },
+    { marks: [ring(16, 130, 40, 9), arrow(84, 136, 66, 135, -3)], x: 100, y: 139, ko: '우수 사례 전파로 활성화', en: 'best cases shared' },
   ],
 };
 
