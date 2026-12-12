@@ -8,7 +8,7 @@ export default function About() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="about" aria-labelledby="about-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="about" aria-labelledby="about-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="about" index="01" label={a.label} title={a.title} />
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div className="space-y-5 text-lg leading-relaxed">

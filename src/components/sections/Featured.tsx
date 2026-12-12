@@ -20,7 +20,7 @@ export default function Featured() {
   const close = useCallback(() => setActiveId(null), []);
 
   return (
-    <section ref={ref} id="featured" aria-labelledby="featured-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="featured" aria-labelledby="featured-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="featured" index="04" label={f.label} title={f.title} intro={f.intro} />
 
       <ol className="space-y-20 md:space-y-28">

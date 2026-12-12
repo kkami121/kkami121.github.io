@@ -31,7 +31,7 @@ export default function Archive() {
 
   return (
     <section ref={ref} id="archive" aria-labelledby="archive-title">
-      <div className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
         <SectionHeader id="archive" index="05" label={a.label} title={a.title} intro={a.intro} />
 
         <div role="group" aria-label="Filter" className="mb-8 flex flex-wrap gap-2">

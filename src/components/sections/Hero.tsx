@@ -4,7 +4,7 @@ import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion } from '../../hooks/motion';
 import { profile } from '../../data/profile';
 import HubGraphic from '../ui/HubGraphic';
-import { IconArrowUpRight, IconBoard, IconDownload, IconGithub, IconPen } from '../ui/Icons';
+import { IconArrowUpRight, IconDownload, IconGithub, IconPen } from '../ui/Icons';
 
 /** headline 의 한 줄에서 highlight 단어만 형광펜 처리 */
 function Highlighted({ line, word }: { line: string; word: string }) {
@@ -72,9 +72,6 @@ export default function Hero() {
               </a>
               <a href="#featured" className="btn-pill btn-pill-strong">
                 {h.cta.work} <IconArrowUpRight width={15} height={15} />
-              </a>
-              <a href="/board/" className="btn-pill">
-                <IconBoard width={16} height={16} /> {t.ui.boardMode}
               </a>
             </div>
           </div>

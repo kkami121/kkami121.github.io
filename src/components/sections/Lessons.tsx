@@ -10,7 +10,7 @@ export default function Lessons() {
   const items = l.groups.flatMap((g) => g.items);
 
   return (
-    <section ref={ref} id="lessons" aria-labelledby="lessons-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="lessons" aria-labelledby="lessons-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="lessons" index="02" label={l.label} title={l.title} intro={l.intro} />
       <ol className="grid gap-4 md:grid-cols-2">
         {items.map((item, i) => (

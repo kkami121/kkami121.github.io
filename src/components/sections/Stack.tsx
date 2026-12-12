@@ -9,7 +9,7 @@ export default function Stack() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="stack" aria-labelledby="stack-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="stack" aria-labelledby="stack-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="stack" index="07" label={s.label} title={s.title} />
       <div className="space-y-14">
         {s.tiers.map((tier, i) => (

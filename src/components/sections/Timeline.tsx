@@ -10,7 +10,7 @@ export default function Timeline() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="timeline" aria-labelledby="timeline-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="timeline" aria-labelledby="timeline-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="timeline" index="08" label={tl.label} title={tl.title} />
       <ol className="relative ml-1.5 border-l border-line-strong">
         {tl.items.map((item) => {
@@ -29,7 +29,7 @@ export default function Timeline() {
                 </p>
                 <div>
                   <h3 className={`${major ? 'text-lg font-semibold md:text-xl' : 'text-base font-medium'} tracking-tight`}>{item.title}</h3>
-                  {item.body && <p className="mt-1.5 leading-relaxed text-muted">{item.body}</p>}
+                  {item.body && <p className="mt-1.5 whitespace-pre-line leading-relaxed text-muted">{item.body}</p>}
                 </div>
               </div>
             </li>

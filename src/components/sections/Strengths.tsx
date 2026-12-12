@@ -8,7 +8,7 @@ export default function Strengths() {
   const ref = useReveal<HTMLElement>([lang]);
 
   return (
-    <section ref={ref} id="strengths" aria-labelledby="strengths-title" className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28">
+    <section ref={ref} id="strengths" aria-labelledby="strengths-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="strengths" index="03" label={s.label} title={s.title} />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {s.items.map((item, i) => (
