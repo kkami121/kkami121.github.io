@@ -27,7 +27,9 @@ export function getStackIcon(name: string): StackIcon | null {
   if (STACK_LOGOS[name]) return { kind: 'logo', logo: STACK_LOGOS[name] };
   if (IMAGES[name]) return { kind: 'image', ...IMAGES[name] };
   if (MONO[name]) return { kind: 'mono', path: MONO[name].path };
-  return null;
+  // 'AWS (S3 · EC2)'처럼 괄호로 세부 항목을 붙인 이름은 괄호 앞 이름의 아이콘을 씀
+  const base = name.replace(/\s*\(.*\)$/, '');
+  return base !== name ? getStackIcon(base) : null;
 }
 
 /** 아이콘이 없을 때 쓸 2글자 모노그램 */
