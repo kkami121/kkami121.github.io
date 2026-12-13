@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
  */
 
 export const SCREEN_CAPTIONS: Record<ScreenKey, Record<Lang, string>> = {
-  sphere: { ko: 'IT 통합 포털 · 통합 업무 알림 · 전사 캘린더', en: 'Integrated IT portal · work alerts · shared calendar' },
+  portal: { ko: 'IT 통합 포털 · 통합 업무 알림 · 전사 캘린더', en: 'Integrated IT portal · work alerts · shared calendar' },
   itsm: { ko: 'ITSM · 문의 상세', en: 'ITSM · request detail' },
   manual: { ko: '매뉴얼 · PDF 뷰어', en: 'Manuals · PDF viewer' },
   faq: { ko: 'FAQ · 카테고리별 질문', en: 'FAQ · by category' },
@@ -102,7 +102,7 @@ function SideNav({ active, items, width = 100, title, labels = [] }: { active: n
 
 /* ── 화면별 목업 ───────────────────────────────────────────── */
 
-function Sphere({ lang }: { lang: Lang }) {
+function Portal({ lang }: { lang: Lang }) {
   return (
     <g>
       <R x={0} y={0} w={480} h={24} r={0} fill={S.card} />
@@ -1170,7 +1170,7 @@ function AiEnterprise({ lang }: { lang: Lang }) {
 
 const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   cns: Cns,
-  sphere: Sphere,
+  portal: Portal,
   itsm: Itsm,
   manual: Manual,
   faq: Faq,

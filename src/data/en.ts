@@ -81,7 +81,7 @@ const en: Content = {
     title: 'I look for the friction first',
     paragraphs: [
       'I am a full-stack developer who finds what slows business teams down, proposes a system, defines it with them, and then carries it through development, deployment, operations and handover on my own.',
-      'At SHINWON, an apparel manufacturing and export company, I single-handedly build and run the ITSM, FAQ, training-video and manual portal, as well as a department data platform. In the company-wide SAP migration, I contributed to the integrated portal Sphere (meeting rooms, notifications, calendar), AWS infrastructure, and data migration.',
+      'At SHINWON, an apparel manufacturing and export company, I single-handedly build and run the ITSM, FAQ, training-video and manual portal, as well as a department data platform. In the company-wide SAP migration, I contributed to the integrated IT portal (meeting rooms, notifications, calendar), AWS infrastructure, and data migration.',
       'I started on Java/Spring and now work across Python, React, Docker, and AWS. What I do best is bringing requests, documents, schedules and data scattered across email, spreadsheets and phone calls into one system.',
     ],
     facts: [
@@ -156,7 +156,7 @@ const en: Content = {
       },
       {
         title: 'Connect scattered systems',
-        body: 'With SSO from the Sphere portal, people get into the in-house ERP, ITSM and data platforms without logging in separately.',
+        body: 'With SSO from the integrated IT portal, people get into the in-house ERP, ITSM and data platforms without logging in separately.',
         proof: ['SSO', 'OneLogin'],
       },
       {
@@ -193,16 +193,16 @@ const en: Content = {
         problem:
           'IT questions used to come in through email, chat and phone, so the same questions kept coming back and nothing was recorded. Manuals, FAQ and training videos were scattered too, which made self-service hard. In step with the SAP migration, I brought every request into one ITSM, gathered the self-service material in the same place, and carried it through to a Copilot agent as its knowledge source.',
         roleDetail:
-          'Owned everything from requirements to design, development, deployment and operations. I designed four modules — requests, manuals, FAQ and training videos — on one Spring Boot app sharing PostgreSQL and S3, and kept background work such as notifications and batch jobs out of the user request path. I also set up the Docker · Nginx deployment and deploy script.',
+          'Owned everything from requirements to design, development, deployment and operations. I designed four modules — requests, manuals, FAQ and training videos — on one Spring Boot app, storing data in PostgreSQL and attachments in S3, and kept background work such as notifications and batch jobs out of the user request path. I also set up the Docker · Nginx deployment and deploy script.',
         features: [
-          'Requests: status flow from submit → accept → answer → follow-up, multiple CCs, status statistics',
+          'Portal SSO (JWT) — no separate login',
+          'ITSM requests: status flow from submit → accept → answer → follow-up, multiple CCs, status statistics',
           'Mail alerts: to the owner when a request is filed, and to the requester and CCs on answers',
           'Mail deep links: a signed token in the link logs the user straight into that request',
           'Manuals: grouped by system and business area, a process map that jumps straight to the right manual page, full-text search, automatic versioning on revision',
           'FAQ: search-first list, rich-text editor, public viewer used as a Copilot knowledge source',
           'Training videos: automatic background encoding on upload, multilingual subtitles (.vtt), chapter markers',
-          'Portal SSO (JWT) — no separate login',
-          'Daily jobs: latest requests, manuals and FAQ exported to PDF and uploaded to SharePoint (Copilot knowledge source); leavers’ permissions cleaned up',
+          'ITSM requests, manuals and FAQ exported to PDF and uploaded to SharePoint (Copilot knowledge source)',
         ],
         techPoints: [
           'All four modules share one data layer (PostgreSQL + AWS S3), so users, permissions and attachments are built once and each module focuses on its own feature',
@@ -230,22 +230,22 @@ const en: Content = {
         period: '2026.08–11',
         org: 'SHINWON · SAP migration · IT portal',
         role: 'Sole developer',
-        operation: 'In operation inside the integrated IT portal (Sphere)',
+        operation: 'In operation inside the integrated IT portal',
         diagram: 'meeting',
-        screens: ['meeting', 'sphere'],
-        challenge: 'Booking that only reserved a room, meeting notices chased by hand over email, paper desk calendars kept separately by each team, and alerts scattered across systems',
-        solution: 'Name attending teams and people and the booking reaches them by mail, Sphere calendar and work alerts; desk calendars moved online into one shared company calendar; every alert, from PLM, SAP, SRM, MES to ITSM, in one place',
+        screens: ['meeting', 'portal'],
+        challenge: 'Booking that only reserved a room, meeting notices chased by hand over email, paper desk calendars bought every year and kept separately by each team, and alerts scattered across systems',
+        solution: 'Name attending teams and people and the booking reaches them by mail, the IT portal calendar and work alerts; desk calendars replaced by an online calendar with personal events shared to teams and colleagues, the company schedule, entity closures and other countries’ holidays; every alert, from PLM, SAP, SRM, MES to ITSM, in one place',
         problem:
-          'The old room system could only reserve an empty room, so whoever booked it had to tell each attendee by email. Company schedules lived on paper desk calendars that each team kept separately, and alerts from PLM, SAP, SRM and MES stayed inside each system, so people had to log in to each one to check. When the SAP migration brought a new integrated IT portal (Sphere), I used the move of room booking to redesign it so schedules and alerts could be seen in one place.',
+          'The old room system could only reserve an empty room, so whoever booked it had to tell each attendee by email. Company schedules lived on paper desk calendars bought every year and kept separately by each team, and entity closures and overseas holidays had to be tracked by hand. Alerts from PLM, SAP, SRM and MES stayed inside each system, so people had to log in to each one to check. When the SAP migration brought a new integrated IT portal, I used the move of room booking to redesign it so schedules and alerts could be seen in one place.',
         roleDetail:
-          'Designed and built room booking, the shared calendar and work alerts inside the integrated IT portal on my own. Room hierarchy, booking, conflict check and calendar are separate Spring MVC modules, and attending teams and people are attached to a booking so it flows on to mail, the Sphere calendar and work alerts. Scheduled work such as the 15-minute reminder and holiday sync runs outside the user request path, and I migrated booking data from the previous system into the new room hierarchy.',
+          'Designed and built room booking, the shared calendar and work alerts inside the integrated IT portal on my own. Room hierarchy, booking, conflict check and calendar are separate Spring MVC modules, and attending teams and people are attached to a booking so it flows on to mail, the IT portal calendar and work alerts. Scheduled work such as the 15-minute reminder and holiday sync runs outside the user request path, and I migrated booking data from the previous system into the new room hierarchy.',
         features: [
-          'Attending teams and people: a booking sends mail and is added to the Sphere calendar and work alerts automatically',
-          'Shared company calendar: paper desk calendars moved online so company-wide and team schedules are seen and managed together',
+          'Attending teams and people: a booking sends mail and a work alert 15 minutes before and is added to the calendar automatically',
+          'Calendar: register personal events and share them with teams or colleagues so they appear on their calendars too; the company schedule, entity closures and other countries’ holidays on the same screen, replacing the desk calendars bought every year',
           'Unified work alerts: alerts from PLM, SAP, SRM, MES and others, plus room booking, ITSM and the data platform, in one place',
           'Room hierarchy: browse a factory › zone › room tree, on web and mobile',
           'Booking types: regular / buyer / recurring (daily·weekly) / participation, with a per-occurrence conflict check before saving',
-          'Work alert and email 15 minutes before each meeting, public-holiday sync for 9 countries, groupware SSO',
+          'Work alert and email 15 minutes before each meeting, public-holiday sync for 9 countries, access only through integrated IT portal SSO',
         ],
         techPoints: [
           'Attending teams and people are linked to the booking itself, so saving it creates the mail, calendar entry and work alert together and the organizer has nothing to announce',
@@ -255,7 +255,7 @@ const en: Content = {
           'Reminders and holiday sync run as scheduled jobs outside the request path, so they never slow the booking screens',
           'One-off migration of the previous system’s bookings into the factory · zone · room hierarchy',
         ],
-        results: ['Meeting notices automated (mail · calendar · alerts)', 'Desk calendars → shared calendar', 'Every system’s alerts in one place', 'Zero duplicate sends'],
+        results: ['Meeting notices automated (mail · calendar · alerts)', 'Yearly desk-calendar purchase ended', 'Every system’s alerts in one place', 'Zero duplicate sends'],
         stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'SSO'],
       },
       {
@@ -305,7 +305,7 @@ const en: Content = {
         problem:
           'Department data lived in spreadsheets, email and attachments, with scattered versions and no change history, and people had to chase every item and apply changes to systems by hand. Each platform solved its own part of that:',
         roleDetail:
-          'Designing, building and running a shared foundation and five department platforms alone. Five React apps each use their own FastAPI module, and every module shares a core of authentication, permissions, common codes, notification rules and i18n, plus PostgreSQL and S3. SAP HR sync and alerts run as hourly jobs outside the user request path. About 21k lines of Python and 67k lines of TypeScript.',
+          'Designing, building and running a shared foundation and five department platforms alone. Five React apps each use their own FastAPI module, and every module shares a core of authentication, permissions, common codes, notification rules and i18n, plus PostgreSQL and S3. SAP HR sync and alerts run as hourly jobs outside the user request path.',
         features: [
           'Four department platforms (C&S / Business Planning / People / AI) plus system admin, on a shared login, permission and common-code base',
           'C&S: own and subcontract factories enter compliance data directly — factory profiles, document vault with expiry alerts, environment, checklists and audits, a per-factory status dashboard scoped by permission; AI compliance checks planned',
@@ -342,7 +342,7 @@ const en: Content = {
     items: [
       { id: 'reverse-billing', category: 'work', status: 'done', title: 'Reverse-invoicing automation', summary: 'Designed and built the reverse-billing workflow', org: 'SHINWON · SAP migration', stack: ['Bill Mate API'], result: 'Manual work automated' },
       { id: 'sso-portal', category: 'work', status: 'done', title: 'Teams auth · SSO access', summary: 'One login via Teams authentication and SSO for internal systems', org: 'SHINWON · SAP migration', stack: ['SSO', 'JWT', 'MS Teams'], result: 'One login for internal systems' },
-      { id: 'sap-support', category: 'work', status: 'done', title: 'SAP migration support', summary: 'AWS infrastructure, data migration (incl. S3), five SAP/Sphere user manuals', org: 'SHINWON · SAP migration', stack: ['AWS', 'S3', 'SAP integration'], result: 'Data migration · AWS infrastructure' },
+      { id: 'sap-support', category: 'work', status: 'done', title: 'SAP migration support', summary: 'AWS infrastructure, data migration (incl. S3), five SAP/IT portal user manuals', org: 'SHINWON · SAP migration', stack: ['AWS', 'S3', 'SAP integration'], result: 'Data migration · AWS infrastructure' },
       { id: 'copilot', category: 'work', status: 'done', title: 'Copilot agent for internal Q&A', summary: 'Latest ITSM, manual and FAQ content exported as PDFs as the knowledge source', org: 'SHINWON · AI', stack: ['MS Copilot', 'SharePoint'], result: 'AI self-service answers in place' },
       { id: 'sso-approval', category: 'work', status: 'done', title: 'SSO mobile e-approval', summary: 'Approvals in Teams and on mobile, built with the RPA team', org: 'SHINWON · Legacy ERP', stack: ['SSO', 'MS Teams', 'WebSquare'], result: '50%↓ approval delay' },
       { id: 'order-status', category: 'work', status: 'done', title: 'Order & sales status', summary: 'Turned finance team spreadsheets into ERP inquiry menus', org: 'SHINWON · Legacy ERP', stack: ['WebSquare', 'Oracle'], result: '90% less spreadsheet work' },
@@ -360,13 +360,16 @@ const en: Content = {
       { id: 'sample-excel', category: 'outsource', status: 'planned', title: 'Excel upload & validation', summary: 'Upload Excel → save to DB → show validation results', org: 'Client sample', stack: ['Apache POI', 'PostgreSQL'] },
       { id: 'sample-approval', category: 'outsource', status: 'planned', title: 'Approval workflow', summary: 'Request → review → approve/reject with status emails', org: 'Client sample', stack: ['Spring Boot'] },
       { id: 'sample-booking', category: 'outsource', status: 'planned', title: 'Booking & inventory mini system', summary: 'Booking status, stock in/out, history', org: 'Client sample', stack: [] },
-      { id: 'sample-ai', category: 'outsource', status: 'planned', title: 'AI document summarizer', summary: 'Upload a file → summarize → download the result', org: 'Client sample', stack: ['FastAPI', 'LLM API'] },
+      { id: 'sample-homepage', category: 'outsource', status: 'planned', title: 'Company website & admin CMS', summary: 'Responsive company site, notice & board management, inquiry email alerts', org: 'Client sample', stack: ['Spring Boot', 'React'] },
+      { id: 'sample-shop', category: 'outsource', status: 'planned', title: 'Online store ordering & payment', summary: 'Product list → cart → PG payment, admin order & shipping management', org: 'Client sample', stack: ['Spring Boot', 'PostgreSQL'] },
 
       { id: 'roulette', category: 'personal', status: 'done', title: 'Physics roulette', summary: 'An interactive roulette whose result is decided by physics simulation', org: 'Personal', stack: ['JavaScript', 'Physics Engine'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
       { id: 'invitation', category: 'personal', status: 'done', title: 'Card invitation', summary: 'A swipeable web card invitation for mobile', org: 'Personal', stack: ['HTML/CSS', 'JavaScript'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
       { id: 'photobooth', category: 'personal', status: 'done', title: 'Web photo booth', summary: 'Take photos with the browser camera, add frames, save', org: 'Personal', stack: ['JavaScript', 'MediaDevices API', 'Canvas'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
 
       { id: 'code-analyzer', category: 'oss', status: 'done', title: 'Code Analyzer', summary: 'Static analysis library/CLI for Java and Python: hand-written lexer and recursive-descent parser, 14 quality rules, 15 security rules (CWE), clone detection', org: 'Open source · JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
+      { id: 'notify-api', category: 'oss', status: 'planned', title: 'Unified notification API', summary: 'Send email, Teams and Slack webhooks in one request, with retries and delivery history', org: 'Open source', stack: ['Spring Boot', 'PostgreSQL'] },
+      { id: 'business-day-api', category: 'oss', status: 'planned', title: 'Korean holiday & business-day API', summary: 'Handles substitute and temporary holidays; computes the date N business days ahead and business days in a range', org: 'Open source', stack: ['Spring Boot'] },
     ],
   },
 
@@ -417,7 +420,7 @@ const en: Content = {
     label: 'Career',
     title: 'Career timeline',
     items: [
-      { period: '2023.02 — Present', title: 'SHINWON · System Innovation', body: 'Legacy ERP (WebSquare) development & operations, on-site MES development at overseas plants,\nSAP migration (Sphere, AWS, data migration), solo development & operation of ITSM and the data platform', kind: 'work' },
+      { period: '2023.02 — Present', title: 'SHINWON · System Innovation', body: 'Legacy ERP (WebSquare) development & operations, on-site MES development at overseas plants,\nSAP migration (integrated IT portal, AWS, data migration), solo development & operation of ITSM and the data platform', kind: 'work' },
       { period: '2022.08 — 2022.12', title: 'hy · Platform Development intern', body: 'Planned and built a YOLOv5/OpenCV video-based inventory solution, 87% recognition', kind: 'intern' },
       { period: '2022.06', title: 'Engineer Information Processing (KR)', body: '', kind: 'cert' },
       { period: '2022.05 — 2022.06', title: 'Mirae Asset Life · Data Analytics intern', body: 'Customer classification model, F1-score 0.98', kind: 'intern' },

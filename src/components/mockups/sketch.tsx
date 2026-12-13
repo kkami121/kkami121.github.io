@@ -102,7 +102,7 @@ export const SKETCH_NOTES: Partial<Record<ScreenKey, SketchNote[]>> = {
     { marks: [ring(331, 63, 63, 28), arrow(316, 46, 330, 62, -6)], x: 218, y: 44, ko: '참여 부서·참여자 지정', en: 'teams · people' },
   ],
   // 포털 홈: SSO · 통합 업무 알림 · 전사 공유 캘린더
-  sphere: [
+  portal: [
     { marks: [ring(8, 30, 53, 30), arrow(80, 15, 46, 28, 8)], x: 98, y: 17, ko: 'SSO로 바로 진입', en: 'one SSO login' },
     { marks: [ring(296, 89, 22, 9), arrow(346, 84, 322, 92, 6)], x: 360, y: 82, ko: '전 시스템 알림 한곳에', en: 'all alerts here' },
     { marks: [ring(420, 252, 42, 6), arrow(276, 242, 414, 252, -12)], x: 207, y: 247, ko: '전사 공유 캘린더', en: 'shared cal.' },

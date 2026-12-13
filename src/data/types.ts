@@ -14,7 +14,7 @@ export type DiagramKey = 'itsm' | 'platform' | 'meeting';
 
 /** 실제 화면을 단순화한 목업 종류 (src/components/mockups/ScreenMockup.tsx) */
 export type ScreenKey =
-  | 'sphere'
+  | 'portal'
   | 'itsm'
   | 'manual'
   | 'faq'

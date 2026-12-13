@@ -174,9 +174,9 @@ function Dot({ x, y }: { x: number; y: number }) {
 function ItsmDetailed() {
   const id = useContext(IdCtx);
   const mods = [
-    { title: 'ITSM Inquiry', lines: ['submit→accept→answer', 'multi-CC · status stats', 'publishes commit event'], accent: true },
+    { title: 'ITSM', lines: ['submit→accept→answer', 'multi-CC · status stats', 'publishes commit event'] },
     { title: 'Manuals', lines: ['PDFBox merge · bookmark', 'auto version · rev log', 'HTTP 206 Range stream'] },
-    { title: 'FAQ', lines: ['rich-text editor', 'HTML sanitize (XSS)', 'public viewer (Copilot)'] },
+    { title: 'FAQ', lines: ['rich-text editor', 'HTML sanitize (XSS)'] },
     { title: 'Training Video', lines: ['FFmpeg re-encode (bg)', 'WebVTT multi-lang subs', 'chapter markers'] },
   ];
   const colX = (i: number) => 90 + i * 144; // w128 + gap16
@@ -214,13 +214,13 @@ function ItsmDetailed() {
   return (
     <>
       {/* 계층 구분선 */}
-      {[96, 164, 352].map((y) => (
+      {[96, 164, 386].map((y) => (
         <line key={y} x1={14} x2={996} y1={y} y2={y} stroke="var(--line)" strokeDasharray="1 4" />
       ))}
       <TierLabel y={58}>CLIENT</TierLabel>
       <TierLabel y={138}>EDGE</TierLabel>
       <TierLabel y={258}>APP</TierLabel>
-      <TierLabel y={420}>DATA</TierLabel>
+      <TierLabel y={440}>DATA</TierLabel>
 
       {/* 오른쪽 레인: 사용자 요청과 무관하게 도는 것들 */}
       <rect x={664} y={12} width={336} height={332} rx={8} fill="var(--line)" opacity={0.45} />
@@ -232,48 +232,56 @@ function ItsmDetailed() {
       </text>
 
       {/* ── CLIENT ── */}
-      <Box x={90} y={30} w={170} h={48} label="Web · Mobile" sub="Vanilla JS · fetch / JSON" />
-      <Box x={274} y={30} w={170} h={48} label="Sphere Portal SSO" sub="JWT issue → redirect" />
-      <Box x={458} y={30} w={192} h={48} label="Mail deep link" sub="signed token → auto login" />
+      <Box x={90} y={30} w={270} h={48} label="IT 통합 Portal SSO" sub="JWT issue → redirect" />
+      <Box x={380} y={30} w={270} h={48} label="Mail deep link" sub="signed token → auto login" />
+      <Box x={NX} y={30} w={CW} h={48} label="Recipients" sub="requester · assignee · CC" />
       <Box x={KX} y={30} w={CW} h={48} label="Copilot Agent" sub="M365 · natural-language Q&A" accent />
 
-      <Arrow d="M175,78 L175,108" />
-      <Arrow d="M359,78 L359,108" />
-      <text x={365} y={96} fontSize="7.5" fill="var(--faint)">JWT</text>
-      <Arrow d="M554,78 L554,108" />
-      <text x={560} y={96} fontSize="7.5" fill="var(--faint)">token</text>
+      <Arrow d="M225,78 L225,108" />
+      <text x={231} y={96} fontSize="7.5" fill="var(--faint)">JWT</text>
+      <Arrow d="M515,78 L515,108" />
+      <text x={521} y={96} fontSize="7.5" fill="var(--faint)">token</text>
 
       {/* ── EDGE ── */}
       <Box x={90} y={112} w={560} h={44} label="Nginx · reverse proxy" sub="static assets · /api proxy · Range (206) pass-through" />
-      <Box x={NX} y={112} w={CW} h={44} label="Mail" sub="SMTP" />
-      <Box x={KX} y={112} w={CW} h={44} label="SharePoint" sub="knowledge PDF" accent />
+      <Box x={NX} y={112} w={70} h={44} label="Mail" sub="SMTP" />
+      <Box x={NX + 80} y={112} w={70} h={44} label="Work alert" sub="IT portal" />
+      <Box x={KX} y={112} w={CW} h={44} label="SharePoint" sub="ITSM · manual · FAQ PDF" accent />
 
       {/* ── APP: Spring Boot ── */}
       <rect x={84} y={172} width={572} height={166} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
       <GroupLabel x={96} y={189}>SPRING BOOT · JAVA 17 · MYBATIS</GroupLabel>
       <rect x={672} y={172} width={322} height={166} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
-      <GroupLabel x={682} y={189}>SAME JVM · BACKGROUND</GroupLabel>
+      <GroupLabel x={682} y={332}>BACKGROUND JOBS</GroupLabel>
 
       <Arrow d="M370,156 L370,194" />
 
-      {/* 모듈 → 공유 데이터 버스 */}
+      {/* 모듈 4개 → 공유 데이터 계층 (동기 요청: 회색 실선) */}
       {mods.map((_, i) => (
-        <line key={i} x1={colC(i)} x2={colC(i)} y1={324} y2={366} stroke="var(--accent)" strokeWidth={1.2} />
+        <Arrow key={i} d={`M${colC(i)},324 L${colC(i)},394`} />
       ))}
+      <text x={colC(3) + 6} y={384} fontSize="7.5" fill="var(--faint)">
+        MyBatis / JDBC · AWS SDK (S3)
+      </text>
 
       <Box x={90} y={198} w={560} h={30} label="Security filter · JWT verify · signed-link token · role check" />
       {mods.map((_, i) => (
         <Arrow key={i} d={`M${colC(i)},228 L${colC(i)},236`} />
       ))}
       {mods.map((m, i) => (
-        <Node key={m.title} x={colX(i)} y={240} w={128} h={84} title={m.title} lines={m.lines} accent={m.accent} />
+        <Node key={m.title} x={colX(i)} y={240} w={128} h={84} title={m.title} lines={m.lines} />
       ))}
 
-      {/* 비동기 알림: 커밋 이벤트 → Notifier → Mail */}
-      <Node x={NX} y={200} w={CW} h={84} title="Notifier" lines={['after-commit event', '@Async · mail only', 'failure ≠ rollback']} dashed />
-      <Arrow d="M650,282 L676,282" accent dashed />
-      {/* 그룹 라벨을 피해 오른쪽으로 */}
-      <Arrow d={`M${NX + CW - 18},200 L${NX + CW - 18},160`} accent dashed />
+      {/* 비동기 알림: ITSM 커밋 이벤트만 → Notifier → 메일 + IT 통합 포털 업무 알림 → 문의자·답변자·참조자 */}
+      <Node x={NX} y={200} w={CW} h={84} title="Notifier" lines={['ITSM only · after-commit', '@Async · mail + portal alert', 'failure ≠ rollback']} dashed />
+      <Arrow d={`M110,324 L110,346 L${NX + 125},346 L${NX + 125},288`} accent dashed />
+      <text x={NX + 131} y={318} fontSize="7.5" fill="var(--accent-strong)">
+        ITSM commit
+      </text>
+      <Arrow d={`M${NX + 35},200 L${NX + 35},160`} accent dashed />
+      <Arrow d={`M${NX + 115},200 L${NX + 115},160`} accent dashed />
+      <Arrow d={`M${NX + 35},112 L${NX + 35},82`} accent dashed />
+      <Arrow d={`M${NX + 115},112 L${NX + 115},82`} accent dashed />
 
       {/* 지식 루프: DATA → Scheduler → SharePoint → Copilot */}
       <Node
@@ -282,32 +290,42 @@ function ItsmDetailed() {
         w={CW}
         h={84}
         title="@Scheduled · daily"
-        lines={['ITSM·manual·FAQ → PDF', 'leaver perm. cleanup', 'cache · FFmpeg (bg)']}
+        lines={['ITSM · manual · FAQ', '→ latest PDF each', 'also: leaver perm. · cache']}
         accent
       />
-      {loop(366, 288)}
+      {/* ITSM · 매뉴얼 · FAQ → @Scheduled (지식 루프: 굵은 초록 점선) */}
+      <path
+        d={`M${colX(0) + 112},324 L${colX(0) + 112},362 L${KC},362 L${KC},288`}
+        className="flow-up"
+        fill="none"
+        stroke="var(--accent-strong)"
+        strokeWidth={2.2}
+        strokeDasharray="6 4"
+        markerEnd={`url(#${id}-arr-accent)`}
+      />
+      {[1, 2].map((i) => (
+        <g key={i}>
+          <path
+            d={`M${colX(i) + 112},324 L${colX(i) + 112},362`}
+            fill="none"
+            stroke="var(--accent-strong)"
+            strokeWidth={2.2}
+            strokeDasharray="6 4"
+          />
+          <Dot x={colX(i) + 112} y={362} />
+        </g>
+      ))}
       {loop(200, 160)}
       {loop(112, 82)}
-      {step(330, 1, 'latest data')}
-      {step(184, 2, 'upload PDF')}
+      {step(330, 1, '3 sources')}
+      {step(184, 2, '3 PDFs')}
       {step(100, 3, 'knowledge source')}
 
-      {/* ── 공유 데이터 버스 ── */}
-      <line x1={colC(0)} x2={KC} y1={366} y2={366} stroke="var(--accent)" strokeWidth={1.6} />
-      {[...mods.map((_, i) => colC(i)), KC].map((x) => (
-        <Dot key={x} x={x} y={366} />
-      ))}
-      <text x={226} y={361} textAnchor="middle" fontSize="7.5" fill="var(--faint)">
-        MyBatis / JDBC · AWS SDK (S3)
-      </text>
-      <Arrow d="M420,366 L420,392" accent />
-      <Arrow d="M740,366 L740,392" accent />
-
-      <rect x={84} y={376} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={96} y={389}>SHARED DATA LAYER — ITSM · MANUAL · FAQ · VIDEO</GroupLabel>
+      <rect x={84} y={396} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={96} y={409}>SHARED DATA LAYER — ITSM · MANUAL · FAQ · VIDEO</GroupLabel>
       <Node
         x={96}
-        y={396}
+        y={416}
         w={440}
         h={56}
         title="PostgreSQL"
@@ -316,7 +334,7 @@ function ItsmDetailed() {
       />
       <Node
         x={548}
-        y={396}
+        y={416}
         w={444}
         h={56}
         title="AWS S3"
@@ -325,80 +343,24 @@ function ItsmDetailed() {
       />
 
       {/* 배포 · 범례 */}
-      <text x={14} y={482} fontSize="8" fill="var(--faint)">
+      <text x={14} y={502} fontSize="8" fill="var(--faint)">
         DEPLOY ▸ Docker (nginx + app containers) · shell deploy script
       </text>
       <g fontSize="7.5" fill="var(--faint)">
-        <line x1={560} x2={584} y1={479} y2={479} stroke="var(--line-strong)" strokeWidth={1.2} />
-        <text x={590} y={482}>sync request</text>
-        <line x1={664} x2={688} y1={479} y2={479} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={694} y={482}>async / event</text>
-        <line x1={772} x2={796} y1={479} y2={479} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={802} y={482}>external</text>
-        <line x1={862} x2={886} y1={479} y2={479} stroke="var(--accent-strong)" strokeWidth={2.2} strokeDasharray="6 4" />
-        <text x={892} y={482}>knowledge loop</text>
+        <line x1={560} x2={584} y1={499} y2={499} stroke="var(--line-strong)" strokeWidth={1.2} />
+        <text x={590} y={502}>sync request</text>
+        <line x1={664} x2={688} y1={499} y2={499} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={694} y={502}>async / event</text>
+        <line x1={772} x2={796} y1={499} y2={499} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={802} y={502}>external</text>
+        <line x1={862} x2={886} y1={499} y2={499} stroke="var(--accent-strong)" strokeWidth={2.2} strokeDasharray="6 4" />
+        <text x={892} y={502}>knowledge loop</text>
       </g>
     </>
   );
 }
 
-/* ───────── 상세 다이어그램 공통: 강조 루프 선 · 단계 번호 · 레인 ───────── */
-
-/** 강조 루프 선 (흐르는 점선, y1 → y2 방향으로 흐름) */
-function FlowLine({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
-  const id = useContext(IdCtx);
-  return (
-    <path
-      d={`M${x},${y1} L${x},${y2}`}
-      className="flow-up"
-      fill="none"
-      stroke="var(--accent-strong)"
-      strokeWidth={2.2}
-      strokeDasharray="6 4"
-      markerEnd={`url(#${id}-arr-accent)`}
-    />
-  );
-}
-
-function Step({ x, y, n, left, children }: { x: number; y: number; n: number; left?: boolean; children: string }) {
-  // left: 오른쪽 여백이 좁을 때 번호·라벨을 선 왼쪽에
-  const cx = left ? x + 14 : x - 14;
-  return (
-    <g>
-      <circle cx={cx} cy={y - 3} r={6} fill="var(--accent-strong)" />
-      <text x={cx} y={y} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="var(--bg)">
-        {n}
-      </text>
-      <text x={left ? x - 8 : x + 8} y={y} textAnchor={left ? 'end' : 'start'} fontSize="7.5" fill="var(--accent-strong)">
-        {children}
-      </text>
-    </g>
-  );
-}
-
-/** 왼쪽 계층 라벨 아래 보조 설명 (그룹 라벨 대신 — 연결선과 겹치지 않게) */
-function TierSub({ y, children }: { y: number; children: string }) {
-  return (
-    <text x={14} y={y} fontSize="7" fill="var(--faint)">
-      {children}
-    </text>
-  );
-}
-
-/** 오른쪽 레인 배경 + 상단 라벨 (사용자 요청 경로 / 레인 두 칸) */
-function Lanes({ h, left, mid, right }: { h: number; left: string; mid: string; right: string }) {
-  return (
-    <>
-      <rect x={664} y={12} width={336} height={h} rx={8} fill="var(--line)" opacity={0.45} />
-      <line x1={664} x2={664} y1={12} y2={12 + h} stroke="var(--line-strong)" strokeDasharray="2 4" />
-      <text x={90} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">{left}</text>
-      <text x={680} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">{mid}</text>
-      <text x={842} y={24} fontSize="7.5" letterSpacing="0.1em" fontWeight="600" fill="var(--accent-strong)">
-        {right}
-      </text>
-    </>
-  );
-}
+/* ───────── 상세 다이어그램 공통: 범례 ───────── */
 
 function Legend({ y, loop, note }: { y: number; loop: string; note?: string }) {
   return (
@@ -423,222 +385,226 @@ function Legend({ y, loop, note }: { y: number; loop: string; note?: string }) {
 }
 
 /**
- * 회의실 예약 상세 — 사용자 요청(SSO → Spring MVC 모듈)과
- * 스케줄 작업(15분 전 알림 · 공휴일 동기화)을 레인으로 분리.
- * 알림은 모든 서버에서 돌지만 DB 잠금으로 한 번만 발송되는 것이 핵심.
+ * 회의실 예약 · 캘린더 · 업무 알림 상세 — 흐름도.
+ * 왼쪽: IT 통합 포털 SSO → 회의실 예약 (들어오는 곳).
+ * 가운데: 결국 도착하는 두 곳, 업무 알림과 캘린더 (포털 대시보드에 보임).
+ * 오른쪽: 같은 두 곳으로 들어오는 다른 출처 — 업무 알림은 PLM·SAP·SRM·ITSM 등,
+ * 캘린더는 개인 입력 · 공유 등록 · 전사 일정 · 공휴일.
  */
 function MeetingDetailed() {
-  const mods = [
-    { title: 'Room hierarchy', lines: ['Factory › Zone › Room', 'tree navigation', 'web · mobile layout'] },
-    { title: 'Booking', lines: ['buyer · recurring','attendees: team · person', '→ mail · calendar · alert'], accent: true },
-    { title: 'Conflict check', lines: ['recurring → occurrences', 'overlap per occurrence', 'reject before save'] },
-    { title: 'Shared calendar', lines: ['company · team schedules', 'desk calendar → online', 'holiday overlay'] },
+  const HX = 380; // 허브 x
+  const HW = 300;
+  const SX = 780; // 출처 x
+  const SW = 180;
+  const alertSrc = ['PLM', 'SAP', 'SRM', 'ITSM'];
+  const calSrc = [
+    { label: 'Personal input', sub: 'events I enter myself' },
+    { label: 'Shared events', sub: 'registered as shared · team · dept' },
+    { label: 'Company schedule', sub: 'company-wide events' },
   ];
-  const colX = (i: number) => 90 + i * 144;
-  const colC = (i: number) => colX(i) + 64;
-  const NX = 680;
-  const KX = 842;
-  const CW = 150;
-  const NC = NX + CW / 2;
-  const KC = KX + CW / 2;
-  const BUS = 330;
 
   return (
     <>
-      {[92, 316].map((y) => (
-        <line key={y} x1={14} x2={996} y1={y} y2={y} stroke="var(--line)" strokeDasharray="1 4" />
-      ))}
-      <TierLabel y={58}>CLIENT</TierLabel>
-      <TierLabel y={200}>APP</TierLabel>
-      <TierLabel y={392}>DATA</TierLabel>
-      <Lanes h={296} left="USER REQUEST PATH" mid="OUT-OF-BAND · SYNC" right="REMINDER LOOP" />
+      {/* 열 제목 */}
+      <text x={40} y={26} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">ENTRY</text>
+      <text x={HX} y={26} fontSize="7.5" letterSpacing="0.1em" fontWeight="600" fill="var(--accent-strong)">
+        WHERE IT LANDS · IT 통합 PORTAL DASHBOARD
+      </text>
+      <text x={SX} y={26} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">ALSO FLOWS IN FROM</text>
 
-      {/* ── CLIENT ── */}
-      <Box x={90} y={30} w={170} h={48} label="Groupware SSO" sub="no extra login" />
-      <Box x={274} y={30} w={170} h={48} label="Web" sub="JSP · weekly calendar" />
-      <Box x={458} y={30} w={192} h={48} label="Mobile web" sub="book · join on the go" />
-      <Box x={NX} y={30} w={CW} h={48} label="Holiday source" sub="9 countries" dashed />
-      <Box x={KX} y={30} w={CW} h={48} label="Work alerts + Mail" sub="Sphere inbox · T-15" accent />
-
-      {[230, 359, 554].map((x) => (
-        <Arrow key={x} d={`M${x},78 L${x},120`} />
-      ))}
-
-      {/* ── APP ── */}
-      <rect x={84} y={100} width={572} height={164} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={96} y={117}>SPRING MVC · JSP</GroupLabel>
-      <rect x={672} y={100} width={322} height={164} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
-      <GroupLabel x={682} y={117}>SAME APP · SCHEDULED</GroupLabel>
-
-      {mods.map((_, i) => (
-        <line key={i} x1={colC(i)} x2={colC(i)} y1={250} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
-      ))}
-      <line x1={NC} x2={NC} y1={208} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
-
-      <Box x={90} y={124} w={560} h={30} label="Sphere portal session (SSO) · role check · Controller → Service → PostgreSQL" />
-      {mods.map((_, i) => (
-        <Arrow key={i} d={`M${colC(i)},154 L${colC(i)},162`} />
-      ))}
-      {mods.map((m, i) => (
-        <Node key={m.title} x={colX(i)} y={166} w={128} h={84} title={m.title} lines={m.lines} accent={m.accent} />
-      ))}
-      {/* Booking → Conflict check */}
-      <Arrow d="M362,208 L374,208" accent />
-
-      {/* 공휴일 동기화 */}
-      <Node x={NX} y={124} w={CW} h={84} title="Holiday sync" lines={['scheduled · 9 countries', 'upsert holiday table', '→ calendar overlay']} dashed />
-      {/* 그룹 라벨을 피해 오른쪽으로 */}
-      <Arrow d={`M${NX + CW - 16},78 L${NX + CW - 16},120`} dashed />
-
-      {/* 15분 전 알림: 모든 서버에서 돌지만 한 번만 발송 */}
-      <rect x={KX + 4} y={132} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
-      <rect x={KX + 2} y={128} width={CW} height={84} rx={4} fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="3 3" />
-      <Node x={KX} y={124} w={CW} h={84} title="Reminder @ T-15" lines={['runs on every server', 'DB lock → send once', 'work alert + mail']} accent />
-      <text x={KX + CW - 4} y={226} textAnchor="end" fontSize="7" fill="var(--faint)">× N servers</text>
-
-      <FlowLine x={KC} y1={BUS} y2={232} />
-      <FlowLine x={KC} y1={124} y2={82} />
-      <Step x={KC} y={290} n={1} left>bookings due in 15 min</Step>
-      <Step x={KC} y={108} n={2} left>lock won → send once</Step>
-
-      {/* ── 공유 데이터 ── */}
-      <line x1={colC(0)} x2={KC} y1={BUS} y2={BUS} stroke="var(--accent)" strokeWidth={1.6} />
-      {[...mods.map((_, i) => colC(i)), NC, KC].map((x) => (
-        <Dot key={x} x={x} y={BUS} />
-      ))}
-      <Arrow d={`M420,${BUS} L420,356`} accent />
-
-      <rect x={84} y={340} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={96} y={353}>SHARED DATA — ROOMS · BOOKINGS · CALENDAR · ALERTS</GroupLabel>
+      {/* ── 왼쪽: SSO → 회의실 예약 ── */}
+      <Box x={40} y={44} w={190} h={48} label="IT 통합 Portal SSO" sub="the only way in · no separate login" />
+      <Arrow d="M135,92 L135,138" />
       <Node
-        x={96}
-        y={360}
-        w={560}
-        h={56}
-        title="PostgreSQL"
-        lines={['rooms · bookings · occurrences · attendees (team · person)', 'calendar events · holidays · work alerts · send log (lock)']}
+        x={40}
+        y={142}
+        w={190}
+        h={122}
+        title="Meeting room booking"
+        lines={['Factory › Zone › Room', 'regular · buyer · recurring', 'attendees: team · person', 'conflict check → save']}
+      />
+
+      {/* 예약 → 15분 전 알림 → 업무 알림 + 메일 */}
+      <Arrow d="M230,170 L244,170 L244,95 L254,95" accent dashed />
+      <Node x={258} y={60} w={100} h={70} title="T-15 reminder" lines={['every server', 'DB lock → once']} accent />
+      <Arrow d={`M358,95 L${HX - 4},95`} accent dashed />
+      <Arrow d="M308,130 L308,146" accent dashed />
+      <Box x={258} y={150} w={100} h={34} label="Mail" sub="to attendees" />
+
+      {/* 예약 → 캘린더 자동 표시 */}
+      <Arrow d={`M230,250 L${HX - 4},250`} accent />
+      <text x={303} y={244} textAnchor="middle" fontSize="7.5" fill="var(--accent-strong)">
+        auto event
+      </text>
+
+      {/* ── 가운데: 도착하는 두 곳 ── */}
+      <Node
+        x={HX}
+        y={40}
+        w={HW}
+        h={164}
+        title="Work alerts"
+        lines={[
+          'my alerts from every IT system, in one inbox',
+          'meeting reminders 15 minutes before',
+          'read · unread · deep link back to each system',
+          'shown on the IT 통합 Portal dashboard',
+        ]}
         accent
       />
-      <Node x={672} y={360} w={150} h={56} title="Legacy bookings" lines={['one-off migration', '→ room hierarchy']} dashed />
-      <Node x={842} y={360} w={150} h={56} title="Other systems" lines={['PLM · SAP · SRM · MES', '→ same work-alert inbox']} dashed />
-      <Arrow d="M672,388 L660,388" dashed />
+      <Node
+        x={HX}
+        y={226}
+        w={HW}
+        h={164}
+        title="Calendar"
+        lines={[
+          'personal events entered by each user',
+          'events shared with a team or department',
+          'company schedule · holidays',
+          'meeting bookings appear automatically',
+          'shown on the IT 통합 Portal dashboard',
+        ]}
+        accent
+      />
 
-      <Legend y={443} loop="reminder loop" />
+      {/* ── 오른쪽: 업무 알림으로 들어오는 다른 IT 시스템 ── */}
+      {alertSrc.map((name, k) => {
+        const y = 44 + k * 38;
+        return (
+          <g key={name}>
+            <Box x={SX} y={y} w={SW} h={30} label={name} dashed />
+            <Arrow d={`M${SX},${y + 15} L${HX + HW + 4},${y + 15}`} dashed />
+          </g>
+        );
+      })}
+      <text x={SX + SW / 2} y={204} textAnchor="middle" fontSize="7.5" fill="var(--faint)">
+        + every other IT system
+      </text>
+
+      {/* ── 오른쪽: 캘린더로 들어오는 곳 ── */}
+      {calSrc.map((c, k) => {
+        const y = 230 + k * 42;
+        return (
+          <g key={c.label}>
+            <Box x={SX} y={y} w={SW} h={34} label={c.label} sub={c.sub} />
+            <Arrow d={`M${SX},${y + 17} L${HX + HW + 4},${y + 17}`} />
+          </g>
+        );
+      })}
+      <Box x={SX} y={356} w={SW} h={30} label="Holidays" sub="9 countries · auto sync" dashed />
+      <Arrow d={`M${SX},371 L${HX + HW + 4},371`} dashed />
+
+      {/* 저장 · 범례 */}
+      <text x={40} y={420} fontSize="8" fill="var(--faint)">
+        STORE ▸ PostgreSQL — bookings · calendar events · work alerts (per user) · reminder send log
+      </text>
+      <g fontSize="7.5" fill="var(--faint)">
+        <line x1={640} x2={664} y1={417} y2={417} stroke="var(--line-strong)" strokeWidth={1.2} />
+        <text x={670} y={420}>user action</text>
+        <line x1={730} x2={754} y1={417} y2={417} stroke="var(--accent)" strokeWidth={1.2} />
+        <text x={760} y={420}>automatic</text>
+        <line x1={812} x2={836} y1={417} y2={417} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={842} y={420}>scheduled</text>
+        <line x1={896} x2={920} y1={417} y2={417} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={926} y={420}>other system</text>
+      </g>
     </>
   );
 }
 
 /**
- * 데이터 플랫폼 상세 — React 앱 5개 → FastAPI 모듈 → 공통 기반(인증·권한·공통코드·알림·i18n).
- * 오른쪽 레인: 매시간 SAP 인사 동기화(강조 루프)와 마감·만료 알림.
+ * 데이터 플랫폼 상세.
+ * 임직원은 IT 통합 포털 SSO 로 모든 업무 플랫폼에 바로 접속(아래 버스),
+ * System 은 IT 관리자가 각 플랫폼의 공통코드·메뉴·권한·외부 계정을 관리하는 관리 콘솔(위 띠).
+ * 외부 ID 로그인은 C&S 만, People 은 SAP HR, AI 는 Compliance API 에서 데이터를 가져옴.
  */
 function PlatformDetailed() {
-  const apps = [
-    { label: 'C&S', sub: 'compliance · audit' },
-    { label: 'Planning', sub: '9-step workflow' },
-    { label: 'People', sub: 'org · HR moves' },
-    { label: 'AI', sub: 'subscriptions · ROI' },
-    { label: 'System', sub: 'codes · roles' },
+  const id = useContext(IdCtx);
+  const plats = [
+    { title: 'C&S', lines: ['factory profile', 'doc vault · audit', 'own + outsourced factories'] },
+    { title: 'Planning', lines: ['plan templates', 'round → submit → review', '9-step workflow'] },
+    { title: 'AI', lines: ['subscriptions · ROI', 'cases · likes · stats', 'usage per user'] },
+    { title: 'People', lines: ['org chart · staff', 'HR moves · history', 'SAP · PLM · SRM accounts'] },
   ];
-  const apis = [
-    { title: 'C&S', lines: ['factory profile', 'doc vault · expiry'] },
-    { title: 'Planning', lines: ['round → submit', '→ review'] },
-    { title: 'People', lines: ['org chart · staff', 'HR change log'], accent: true },
-    { title: 'AI', lines: ['ChatGPT API mgmt', 'cases · likes · stats'] },
-    { title: 'System', lines: ['common codes', 'menus · roles'] },
-  ];
-  const core = ['Auth · RBAC', 'Common codes', 'Notify rules', 'i18n ko / en'];
-  const ax = (i: number) => 90 + i * 114; // w104 + gap10
-  const ac = (i: number) => ax(i) + 52;
-  const NX = 680;
-  const KX = 842;
-  const CW = 150;
-  const NC = NX + CW / 2;
-  const KC = KX + CW / 2;
-  const BUS = 340;
+  const px = (i: number) => 240 + i * 132; // w124 + gap8
+  const pc = (i: number) => px(i) + 62;
+  const PY = 150;
+  const PH = 84;
+  const PB = PY + PH; // 234
+  const BUS = 250;
+  const EX = 800;
+  const EW = 190;
 
   return (
     <>
-      {[88, 164, 326].map((y) => (
-        <line key={y} x1={14} x2={996} y1={y} y2={y} stroke="var(--line)" strokeDasharray="1 4" />
-      ))}
-      <TierLabel y={58}>CLIENT</TierLabel>
-      <TierLabel y={130}>REACT</TierLabel>
-      <TierSub y={142}>TypeScript</TierSub>
-      <TierLabel y={240}>FASTAPI</TierLabel>
-      <TierSub y={252}>Python · modules</TierSub>
-      <TierSub y={264}>on a shared core</TierSub>
-      <TierLabel y={400}>DATA</TierLabel>
-      <Lanes h={306} left="USER REQUEST PATH" mid="EXTERNAL · HOURLY ALERT" right="HR SYNC LOOP" />
+      {/* 열 제목 */}
+      <text x={20} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">WHO SIGNS IN</text>
+      <text x={240} y={24} fontSize="7.5" letterSpacing="0.1em" fontWeight="600" fill="var(--accent-strong)">
+        PLATFORMS · REACT + FASTAPI
+      </text>
+      <text x={EX} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">EXTERNAL DATA · HOURLY</text>
 
-      {/* ── CLIENT ── */}
-      <Box x={90} y={30} w={270} h={44} label="Sphere Portal SSO" sub="one login → every platform" />
-      <Box x={380} y={30} w={270} h={44} label="Browser" sub="role-based menus · ko / en" />
-      <Box x={NX} y={30} w={CW} h={44} label="ChatGPT Enterprise" sub="API" dashed />
-      <Box x={KX} y={30} w={CW} h={44} label="SAP HR" sub="HR master data" accent />
-      <Arrow d="M225,74 L225,106" />
-      <Arrow d="M515,74 L515,106" />
-
-      {/* ── WEB: React 앱 5개 ── */}
-      {apps.map((a, i) => (
-        <Box key={a.label} x={ax(i)} y={110} w={104} h={40} label={a.label} sub={a.sub} accent={i === 2} />
-      ))}
-      {apps.map((a, i) => (
-        <Arrow key={a.label} d={`M${ac(i)},150 L${ac(i)},194`} />
-      ))}
-
-      {/* ── API: FastAPI ── */}
-      <rect x={84} y={172} width={572} height={146} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <rect x={672} y={172} width={322} height={146} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
-      <GroupLabel x={682} y={189}>SAME APP · HOURLY JOBS</GroupLabel>
-
-      {apis.map((_, i) => (
-        <line key={i} x1={ac(i)} x2={ac(i)} y1={248} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
-      ))}
-      <line x1={NC} x2={NC} y1={282} y2={BUS} stroke="var(--accent)" strokeWidth={1.2} />
-
-      {apis.map((m, i) => (
-        <Node key={m.title} x={ax(i)} y={198} w={104} h={50} title={m.title} lines={m.lines} accent={m.accent} />
-      ))}
-      {core.map((c, i) => (
-        <Box key={c} x={90 + i * 143} y={262} w={131} h={30} label={c} />
-      ))}
-
-      {/* AI 모듈 → ChatGPT Enterprise API */}
-      <Arrow d={`M520,198 L520,160 L${NC},160 L${NC},78`} dashed />
-
-      {/* 매시간 알림 */}
-      <Node x={NX} y={198} w={CW} h={84} title="Alert job · hourly" lines={['deadlines · doc expiry', 'unsubmitted forms', '→ rule-based bell']} dashed />
-
-      {/* SAP 인사 동기화 루프 */}
-      <Node x={KX} y={198} w={CW} h={84} title="HR sync · hourly" lines={['advisory lock (1 run)', 'join · move · leave log', 'leaver SSO removed']} accent />
-      <FlowLine x={KC} y1={74} y2={194} />
-      <FlowLine x={KC} y1={282} y2={BUS - 4} />
-      <Step x={KC} y={136} n={1}>pull hourly</Step>
-      <Step x={KC} y={306} n={2}>write → history</Step>
-
-      {/* ── 공유 데이터 ── */}
-      <line x1={ac(0)} x2={KC} y1={BUS} y2={BUS} stroke="var(--accent)" strokeWidth={1.6} />
-      {[...apis.map((_, i) => ac(i)), NC, KC].map((x) => (
-        <Dot key={x} x={x} y={BUS} />
-      ))}
-      <Arrow d={`M420,${BUS} L420,366`} accent />
-      <Arrow d={`M760,${BUS} L760,366`} accent />
-
-      <rect x={84} y={350} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={96} y={363}>SHARED DATA LAYER — EVERY PLATFORM</GroupLabel>
+      {/* ── IT 관리자 → System 관리 콘솔 → 각 플랫폼 관리 ── */}
+      <Box x={20} y={46} w={180} h={40} label="IT admin" sub="manages the platforms" />
+      <Arrow d="M200,66 L236,66" accent />
       <Node
-        x={96}
-        y={370}
-        w={560}
-        h={56}
-        title="PostgreSQL"
-        lines={['C&S · plans · people · AI usage · common codes', 'DB triggers → change history, independent of app code']}
+        x={240}
+        y={36}
+        w={520}
+        h={64}
+        title="System — IT admin console"
+        lines={['common codes · menus · roles & access · external user accounts', 'notify rules · i18n ko / en — set per platform']}
         accent
       />
-      <Node x={672} y={370} w={320} h={56} title="AWS S3" lines={['attachments · signed URL', 'migrated with no downtime']} accent />
+      {plats.map((_, i) => (
+        <Arrow key={i} d={`M${pc(i)},100 L${pc(i)},${PY - 4}`} accent dashed />
+      ))}
+      <text x={pc(0) + 6} y={128} fontSize="7.5" fill="var(--accent-strong)">manages</text>
 
-      <Legend y={453} loop="HR sync loop" note="DEPLOY ▸ Docker · ~21k Python · ~67k TypeScript" />
+      {/* ── 업무 플랫폼 4개 ── */}
+      {plats.map((pl, i) => (
+        <Node key={pl.title} x={px(i)} y={PY} w={124} h={PH} title={pl.title} lines={pl.lines} />
+      ))}
+
+      {/* ── 임직원: SSO 로 모든 플랫폼에 ── */}
+      <Box x={20} y={120} w={180} h={40} label="Employees" sub="internal users" />
+      <Arrow d="M110,160 L110,172" />
+      <Box x={20} y={176} w={180} h={44} label="IT 통합 Portal SSO" sub="one login → every platform" />
+      <path d={`M200,198 L220,198 L220,${BUS} L${pc(3)},${BUS}`} fill="none" stroke="var(--line-strong)" strokeWidth={1.2} />
+      {plats.map((_, i) => (
+        <Arrow key={i} d={`M${pc(i)},${BUS} L${pc(i)},${PB + 4}`} />
+      ))}
+
+      {/* ── 외부 ID 로그인: C&S 만 ── */}
+      <Box x={20} y={260} w={180} h={44} label="Browser login" sub="external ID · C&S only" dashed />
+      <Arrow d={`M200,282 L${pc(0) + 38},282 L${pc(0) + 38},${PB + 4}`} dashed />
+      <text x={260} y={278} textAnchor="middle" fontSize="7.5" fill="var(--faint)">
+        C&amp;S only
+      </text>
+
+      {/* ── 외부 데이터 ── */}
+      <Box x={EX} y={170} w={EW} h={44} label="SAP HR" sub="hourly sync · lock · leavers off SSO" accent />
+      <path
+        d={`M${EX},192 L${px(3) + 128},192`}
+        className="flow-up"
+        fill="none"
+        stroke="var(--accent-strong)"
+        strokeWidth={2.2}
+        strokeDasharray="6 4"
+        markerEnd={`url(#${id}-arr-accent)`}
+      />
+      <Box x={EX} y={244} w={EW} h={44} label="Compliance API" sub="ChatGPT Enterprise · usage data" dashed />
+      <Arrow d={`M${EX},266 L${pc(2) + 34},266 L${pc(2) + 34},${PB + 4}`} dashed />
+
+      {/* ── 공유 데이터 ── */}
+      <Arrow d="M450,254 L450,300" />
+      <rect x={230} y={304} width={760} height={64} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={242} y={318}>SHARED DATA — EVERY PLATFORM</GroupLabel>
+      <Node x={470} y={310} w={320} h={52} title="PostgreSQL" lines={['plans · people · AI usage · C&S · codes · users', 'DB triggers → change history']} accent />
+      <Node x={EX} y={310} w={EW - 6} h={52} title="AWS S3" lines={['attachments · signed URL']} accent />
+
+      <Legend y={392} loop="HR sync" note="DEPLOY ▸ Docker" />
     </>
   );
 }
@@ -664,7 +630,7 @@ function Platform() {
 
       <Box x={14} y={214} w={128} h={48} label="PostgreSQL" sub="trigger-based history" accent />
       <Box x={168} y={214} w={128} h={48} label="AWS S3" sub="signed URL" />
-      <Box x={322} y={214} w={142} h={48} label="ChatGPT Enterprise" sub="API" dashed />
+      <Box x={322} y={214} w={142} h={48} label="ChatGPT Enterprise" sub="Compliance API" dashed />
 
       <Arrow d="M78,178 L78,210" />
       <Arrow d="M232,178 L232,210" />
@@ -677,9 +643,9 @@ function Platform() {
 function Meeting() {
   return (
     <>
-      <GroupLabel x={14} y={26}>SPHERE PORTAL</GroupLabel>
-      <Box x={14} y={34} w={96} h={40} label="Groupware SSO" />
-      <Box x={14} y={92} w={96} h={40} label="Web · Mobile" />
+      <GroupLabel x={14} y={26}>IT 통합 PORTAL</GroupLabel>
+      <Box x={14} y={34} w={96} h={40} label="Portal SSO" sub="the only way in" />
+      <Box x={14} y={92} w={96} h={40} label="Dashboard" sub="calendar · alerts" />
 
       <rect x={136} y={22} width={190} height={196} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
       <GroupLabel x={146} y={38}>SPRING MVC · JSP</GroupLabel>
@@ -706,21 +672,21 @@ function Meeting() {
 
 const TITLES: Record<DiagramKey, string> = {
   itsm: 'ITSM architecture: portal SSO and Nginx in front of a Spring Boot app with inquiry, manual, FAQ and video modules; PostgreSQL, asynchronous mail notifications after commit, background file cache.',
-  platform: 'Data platform architecture: five React apps on a shared FastAPI core (auth, common codes, notification rules, i18n), backed by PostgreSQL with trigger-based history, AWS S3 with signed URLs and the ChatGPT Enterprise API.',
-  meeting: 'Room booking, shared calendar and work alerts: groupware SSO into a Spring MVC module with room hierarchy, booking with attending teams and people, conflict check and shared calendar; a 15-minute reminder sent once across servers; PostgreSQL holds bookings, calendar events and work alerts, which also collect alerts from PLM, SAP, SRM and MES.',
+  platform: 'Data platform architecture: employees reach every platform through portal SSO and external IDs reach C&S only; IT admins manage each platform from the System console (codes, access, roles); People pulls from SAP HR and AI from the ChatGPT Enterprise Compliance API; PostgreSQL with trigger-based history and AWS S3.',
+  meeting: 'Room booking, calendar and work alerts inside the integrated IT portal: reached only through portal SSO; bookings appear on the calendar automatically, a reminder sends mail and a work alert 15 minutes before, and the work-alert inbox collects alerts from every IT system such as SRM, PLM, SAP and ITSM.',
 };
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
-  meeting: 'Meeting room booking technical architecture. Users arrive through groupware SSO on web (JSP) or mobile web into the Sphere portal, a Spring MVC application with four modules: room hierarchy (factory, zone, room), booking (regular, buyer, recurring, participation), conflict check that expands recurring bookings into occurrences, and a calendar view feeding the portal dashboard. Outside the request path, a scheduled holiday sync loads holidays for nine countries, and a reminder job running on every server takes a database lock so the portal alert and mail 15 minutes before a meeting is sent only once. All modules share PostgreSQL; legacy bookings were migrated into it once.',
-  platform: 'Data platform technical architecture. Users sign in once through the Sphere portal SSO and use five React and TypeScript apps (C&S, planning, people, AI, system), each backed by an independent FastAPI module on a shared core of authentication and role-based access, common codes, notification rules and Korean/English i18n. The AI module calls the ChatGPT Enterprise API. Outside the request path, an hourly HR sync pulls SAP HR data under an advisory lock, records joins, moves and leavers and removes leavers from SSO, and an hourly alert job raises deadline, document expiry and unsubmitted-form alerts. Every platform shares PostgreSQL, where database triggers record change history, and AWS S3 for attachments behind signed URLs.',
-  itsm: 'ITSM technical architecture. Clients (web/mobile in Vanilla JS, Sphere portal SSO issuing JWT, signed-token mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter verifies JWT and signed-link tokens and checks roles in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier sends mail, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content to PDF, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up leaver permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
+  meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter only through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for 9 countries (synced automatically). Everything is stored in PostgreSQL.',
+  platform: 'Data platform technical architecture. Employees sign in once through integrated IT portal SSO and reach every business platform directly: C&S, Planning, AI and People, each a React and TypeScript app with its own FastAPI module. Users with an external ID sign in from a browser and can reach only C&S. The System platform is the IT admin console: IT administrators use it to manage common codes, menus, roles and access, external user accounts, notification rules and Korean/English i18n for each platform. People pulls HR master data from SAP HR every hour under an advisory lock and removes leavers from SSO; AI pulls usage data from the ChatGPT Enterprise Compliance API. Every platform shares PostgreSQL, where database triggers record change history, and AWS S3 for attachments behind signed URLs.',
+  itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO issuing JWT, signed-token mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter verifies JWT and signed-link tokens and checks roles in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up leaver permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 
 /** 상세 다이어그램이 있는 종류는 모달에서 더 넓은 캔버스로 */
 const DETAILED_VIEWBOX: Partial<Record<DiagramKey, string>> = {
-  itsm: '0 0 1004 494',
-  meeting: '0 0 1004 456',
-  platform: '0 0 1004 466',
+  itsm: '0 0 1004 514',
+  meeting: '0 0 1004 432',
+  platform: '0 0 1004 404',
 };
 
 export function hasDetailedDiagram(kind: DiagramKey) {
