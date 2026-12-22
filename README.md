@@ -24,7 +24,7 @@ Node.js 20 이상 권장.
 | `src/data/en.ts` | 영어 문구 (ko.ts 와 같은 구조) |
 | `src/data/types.ts` | 데이터 구조 정의. 필드가 빠지면 빌드에서 타입 오류로 알려 줍니다 |
 
-- **아카이브 항목 추가**: `archive.items` 에 객체 하나 추가. `category` 는 `work`(실무) / `business`(사업) / `outsource`(외주 샘플) / `personal`(개인) / `oss`(오픈소스), `status` 는 `done` / `wip` / `planned`(준비 중 배지).
+- **아카이브 항목 추가**: `archive.items` 에 객체 하나 추가. `category` 는 `work`(실무, Archive 표) / `personal`(개인 프로젝트, Lab 카드), `status` 는 `done` / `wip` / `planned`(준비 중 배지).
 - **데모·GitHub 링크**: 항목에 `links: [{ label: 'Demo', href: 'https://...' }]`.
 - **이력서 PDF**: `public/resume.pdf` 로 넣으면 Hero·Contact 버튼이 동작합니다.
 - **대표 프로젝트 화면 이미지**: `public/images/projects/` 에 넣고 해당 프로젝트에 `image: '/images/projects/itsm.png'` 를 지정하면 다이어그램 대신 이미지가 표시됩니다.

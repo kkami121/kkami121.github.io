@@ -51,6 +51,25 @@ export default function Featured() {
                       {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
                     </div>
                   )}
+                  {/* 확장 예정 — 화면 목업 아래, 운영 중인 내용과 구분되도록 점선 */}
+                  {p.roadmap && (
+                    <div className="mt-3 rounded-[var(--radius-inner)] border border-dashed border-line-strong px-4 py-3 md:px-5">
+                      <p className="flex items-center gap-2">
+                        <span className="inline-flex items-center rounded-[3px] border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[0.65rem] font-medium uppercase tracking-wider text-faint">{t.ui.detail.roadmap}</span>
+                      </p>
+                      <ul className="mt-2 space-y-0.5 text-xs leading-normal">
+                        {p.roadmap.map((r) => (
+                          <li key={r.title} className="flex gap-2">
+                            <span aria-hidden="true" className="text-faint">○</span>
+                            <span>
+                              <span className="font-medium">{r.title}</span>
+                              <span className="text-muted"> — {r.short}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <div className="mt-auto flex items-end justify-between gap-4 px-2 pt-6">
                     <p>
                       <span className="block font-mono text-xs text-faint">/{p.no}</span>

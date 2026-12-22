@@ -35,6 +35,7 @@ const en: Content = {
       techPoints: 'Technical highlights',
       results: 'Outcome',
       stack: 'Tech stack',
+      roadmap: 'Planned next',
     },
     imagePlaceholder: 'Screenshot placeholder',
     archiveCols: { no: 'No.', project: 'Project', org: 'Context', stack: 'Stack', result: 'Outcome' },
@@ -46,6 +47,7 @@ const en: Content = {
     comingSoon: 'Coming soon',
     year: 'Year',
     architecture: 'Architecture overview',
+    targetArchitecture: 'Target architecture — solid parts run today, dashed parts are planned',
     screens: 'Screen mockups',
     mockupNote: 'Mockups traced from the real screen layouts.',
   },
@@ -324,6 +326,26 @@ const en: Content = {
         ],
         results: ['4 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
+        roadmap: [
+          {
+            title: 'Every department',
+            short: 'All head-office departments and overseas entities, and finally ERP data, in one integrated DB',
+            detail:
+              'Department platforms sit on a shared core, so a new department can be added quickly. The goal is to extend this structure to every head-office department and the overseas entities, and finally bring ERP data into one integrated database.',
+          },
+          {
+            title: 'Ask company data with AI',
+            short: 'Ask scattered work data and documents with AI, within each user’s permissions',
+            detail:
+              'The goal is an environment where people ask AI about scattered work data and documents and get answers right away, cutting the time spent finding and organizing material. Only data a person is allowed to see is used in an answer, so security holds while the way people work changes.',
+          },
+          {
+            title: 'Work automation',
+            short: 'Let the system take over repetitive checks and reviews done by hand',
+            detail:
+              'The goal is to have the system take over repetitive work people do by hand every time, such as checks and reviews, so the people in charge can focus on work that needs their judgment.',
+          },
+        ],
       }
     ],
   },
@@ -331,13 +353,10 @@ const en: Content = {
   archive: {
     label: 'Archive',
     title: 'More projects',
-    intro: 'Systems from my day job and the business I run on the side.',
+    intro: 'Systems I designed, built and ran at work.',
     categories: {
       work: 'Professional',
-      business: 'Business',
-      outsource: 'Client samples',
-      personal: 'Side projects',
-      oss: 'Open source',
+      personal: 'Personal projects',
     },
     items: [
       { id: 'reverse-billing', category: 'work', status: 'done', title: 'Reverse-invoicing automation', summary: 'Designed and built the reverse-billing workflow', org: 'SHINWON · SAP migration', stack: ['Bill Mate API'], result: 'Manual work automated' },
@@ -353,30 +372,23 @@ const en: Content = {
       { id: 'hy-ai', category: 'work', status: 'done', title: 'AI video inventory recognition', summary: 'Planned and built video-based inventory recognition; dataset built with Roboflow', org: 'hy internship', year: '2022', stack: ['YOLOv5', 'OpenCV', 'Roboflow'], result: '87% recognition' },
       { id: 'mirae', category: 'work', status: 'done', title: 'Customer classification model', summary: 'Large real-world data preprocessing; compared and tuned random forest, logistic and boosting models', org: 'Mirae Asset Life internship', year: '2022', stack: ['Python', 'scikit-learn'], result: 'F1-score 0.98' },
 
-      { id: 'zupgo', category: 'business', status: 'wip', title: 'Zupgo', summary: 'A plogging game + community app: pick up litter, capture territory on the map. Photo proof, GPS tracks, grid-cell capture', org: 'Wayfinder · Business', stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'MapLibre', 'TanStack Query'], result: 'Idea → MVP, solo' },
-      { id: 'wayfinder', category: 'business', status: 'wip', title: 'Wayfinder studio site', summary: 'Company intro + project portfolio for a one-person IT studio', org: 'Wayfinder · Business', stack: ['Astro', 'MDX', 'Tailwind CSS', 'Docker', 'Nginx'] },
-
-      { id: 'sample-dashboard', category: 'outsource', status: 'planned', title: 'Admin dashboard', summary: 'Login, member list, search & filters, charts, Excel export', org: 'Client sample', stack: ['Spring Boot', 'React'] },
-      { id: 'sample-excel', category: 'outsource', status: 'planned', title: 'Excel upload & validation', summary: 'Upload Excel → save to DB → show validation results', org: 'Client sample', stack: ['Apache POI', 'PostgreSQL'] },
-      { id: 'sample-approval', category: 'outsource', status: 'planned', title: 'Approval workflow', summary: 'Request → review → approve/reject with status emails', org: 'Client sample', stack: ['Spring Boot'] },
-      { id: 'sample-booking', category: 'outsource', status: 'planned', title: 'Booking & inventory mini system', summary: 'Booking status, stock in/out, history', org: 'Client sample', stack: [] },
-      { id: 'sample-homepage', category: 'outsource', status: 'planned', title: 'Company website & admin CMS', summary: 'Responsive company site, notice & board management, inquiry email alerts', org: 'Client sample', stack: ['Spring Boot', 'React'] },
-      { id: 'sample-shop', category: 'outsource', status: 'planned', title: 'Online store ordering & payment', summary: 'Product list → cart → PG payment, admin order & shipping management', org: 'Client sample', stack: ['Spring Boot', 'PostgreSQL'] },
-
-      { id: 'roulette', category: 'personal', status: 'done', title: 'Physics roulette', summary: 'An interactive roulette whose result is decided by physics simulation', org: 'Personal', stack: ['JavaScript', 'Physics Engine'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
-      { id: 'invitation', category: 'personal', status: 'done', title: 'Card invitation', summary: 'A swipeable web card invitation for mobile', org: 'Personal', stack: ['HTML/CSS', 'JavaScript'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
-      { id: 'photobooth', category: 'personal', status: 'done', title: 'Web photo booth', summary: 'Take photos with the browser camera, add frames, save', org: 'Personal', stack: ['JavaScript', 'MediaDevices API', 'Canvas'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
-
-      { id: 'code-analyzer', category: 'oss', status: 'done', title: 'Code Analyzer', summary: 'Static analysis library/CLI for Java and Python: hand-written lexer and recursive-descent parser, 14 quality rules, 15 security rules (CWE), clone detection', org: 'Open source · JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
-      { id: 'notify-api', category: 'oss', status: 'planned', title: 'Unified notification API', summary: 'Send email, Teams and Slack webhooks in one request, with retries and delivery history', org: 'Open source', stack: ['Spring Boot', 'PostgreSQL'] },
-      { id: 'business-day-api', category: 'oss', status: 'planned', title: 'Korean holiday & business-day API', summary: 'Handles substitute and temporary holidays; computes the date N business days ahead and business days in a range', org: 'Open source', stack: ['Spring Boot'] },
+      { id: 'zupgo', category: 'personal', status: 'wip', title: 'Zupgo', summary: 'A plogging game + community app where the litter you pick up captures territory on the map. Built alone from the idea and screen design to the app, backend and data model: photo proof, GPS tracks, grid-cell capture', org: 'Personal project', stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'MapLibre', 'TanStack Query'], result: 'Idea → design → build, MVP solo' },
+      { id: 'code-analyzer', category: 'personal', status: 'done', title: 'Code Analyzer', summary: 'Static analysis library/CLI for Java and Python: hand-written lexer and recursive-descent parser, 14 quality rules, 15 security rules (CWE), clone detection', org: 'Personal project · on JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
+      { id: 'showcase-site', category: 'personal', status: 'wip', title: 'Project showcase site', summary: 'A static site that presents the projects I build as MDX write-ups. Content structure through Docker and Nginx self-hosting, set up myself', org: 'Personal project', stack: ['Astro', 'MDX', 'Tailwind CSS', 'Docker', 'Nginx'] },
+      { id: 'roulette', category: 'personal', status: 'done', title: 'Physics roulette', summary: 'An interactive roulette whose result is decided by physics simulation', org: 'Personal project', stack: ['JavaScript', 'Physics Engine'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
+      { id: 'invitation', category: 'personal', status: 'done', title: 'Card invitation', summary: 'A swipeable web card invitation for mobile', org: 'Personal project', stack: ['HTML/CSS', 'JavaScript'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
+      { id: 'photobooth', category: 'personal', status: 'done', title: 'Web photo booth', summary: 'Take photos with the browser camera, add frames, save', org: 'Personal project', stack: ['JavaScript', 'MediaDevices API', 'Canvas'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
+      { id: 'local-doc-ai', category: 'personal', status: 'planned', title: 'Local document AI assistant', summary: 'Ask questions about my own PDFs, notes and memos with a local LLM, without sending them anywhere. Documents are chunked and embedded, and every answer shows where in the documents it came from', org: 'Personal project', stack: ['FastAPI', 'pgvector', 'Ollama', 'React'] },
+      { id: 'code-analyzer-action', category: 'personal', status: 'planned', title: 'Code Analyzer PR review bot', summary: 'Extends my Code Analyzer as a GitHub Action: when a PR is opened it analyzes only the changed code and comments quality and security issues on the exact lines', org: 'Personal project', stack: ['Java', 'GitHub Actions', 'TypeScript'] },
+      { id: 'subscription-tracker', category: 'personal', status: 'planned', title: 'Subscription payment tracker', summary: 'Reads payment emails to collect scattered subscriptions and their next billing dates automatically, with a reminder the day before and monthly spending trends', org: 'Personal project', stack: ['Expo', 'React Native', 'Supabase'] },
+      { id: 'homelab-monitor', category: 'personal', status: 'planned', title: 'Home server monitoring dashboard', summary: 'Container status, resources and deploy history of the servers I run, on one screen, with a messenger alert when something goes wrong', org: 'Personal project', stack: ['FastAPI', 'React', 'Docker'] },
     ],
   },
 
   lab: {
     label: 'Lab',
-    title: 'Open source · side projects · samples',
-    intro: 'Things I built and published outside of work.',
+    title: 'Personal projects',
+    intro: 'Projects I took end to end on my own, from the idea through design, build and deployment.',
   },
 
   stack: {
@@ -434,7 +446,7 @@ const en: Content = {
   contact: {
     label: 'Contact',
     title: "Let's work together",
-    body: 'Open to hiring, collaboration and freelance inquiries. Email is the best way to reach me.',
+    body: 'Open to hiring and collaboration inquiries. Email is the best way to reach me.',
     next: 'Next ::: Your Project',
     footer: 'Designed and built by me. Vite · React · Tailwind CSS · anime.js',
   },

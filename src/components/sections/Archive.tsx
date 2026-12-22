@@ -5,8 +5,8 @@ import { useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
 import Tag from '../ui/Tag';
 
-// 아카이브는 실무·사업만. 외주 샘플·개인·오픈소스는 Lab 섹션(카드형)
-const ORDER: Category[] = ['work', 'business'];
+// 아카이브는 실무만. 개인 프로젝트는 Lab 섹션(카드형)
+const ORDER: Category[] = ['work'];
 
 export default function Archive() {
   const { t, lang } = usePrefs();

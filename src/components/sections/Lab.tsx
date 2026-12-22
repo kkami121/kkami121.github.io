@@ -5,14 +5,12 @@ import SectionHeader from '../ui/SectionHeader';
 import Tag from '../ui/Tag';
 import { IconArrowUpRight } from '../ui/Icons';
 
-// Lab 에 보여줄 분류와 순서 (실제 결과물 → 개인 → 준비 중 샘플)
-const LAB: Category[] = ['oss', 'personal', 'outsource'];
+// Lab 에 보여줄 분류 (개인 프로젝트). 항목 순서는 데이터 순서를 따름
+const LAB: Category[] = ['personal'];
 
-const GLYPH: Record<string, string> = { oss: '{ }', personal: '◐', outsource: '▦' };
+const GLYPH: Record<string, string> = { personal: '◐' };
 const BG: Record<string, string> = {
-  oss: 'radial-gradient(120% 90% at 20% 0%, rgba(45,212,191,0.22), transparent 60%)',
   personal: 'radial-gradient(120% 90% at 80% 0%, rgba(160,160,255,0.2), transparent 60%)',
-  outsource: 'radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.08), transparent 60%)',
 };
 
 function Media({ item, categoryLabel }: { item: ArchiveItem; categoryLabel: string }) {
@@ -58,12 +56,15 @@ export default function Lab() {
 
       <div className="space-y-[50px]">
         {groups.map((group) => (
-          <div key={group.category} aria-labelledby={`lab-group-${group.category}`} role="group">
-            <div className="mb-8 flex items-baseline gap-3 border-b border-line-strong pb-3">
-              <h3 id={`lab-group-${group.category}`} className="text-xl font-bold tracking-tight md:text-2xl">
-                {t.archive.categories[group.category]}
-              </h3>
-            </div>
+          <div key={group.category} aria-labelledby={groups.length > 1 ? `lab-group-${group.category}` : 'lab-title'} role="group">
+            {/* 분류가 하나뿐이면 섹션 제목과 겹치므로 그룹 제목은 생략 */}
+            {groups.length > 1 && (
+              <div className="mb-8 flex items-baseline gap-3 border-b border-line-strong pb-3">
+                <h3 id={`lab-group-${group.category}`} className="text-xl font-bold tracking-tight md:text-2xl">
+                  {t.archive.categories[group.category]}
+                </h3>
+              </div>
+            )}
             <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => {
                 const planned = item.status === 'planned';

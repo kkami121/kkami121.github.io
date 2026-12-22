@@ -11,6 +11,23 @@ interface Props {
   onClose: () => void;
 }
 
+/**
+ * 모달이 열린 동안 뒤 페이지 스크롤 잠금.
+ * html 에 overflow-x: clip 이 있어 body 의 overflow 가 화면 스크롤로 전달되지 않으므로 html 을 잠근다.
+ * 스크롤바가 사라지며 화면이 밀리지 않도록 그 폭만큼 오른쪽 여백을 채운다.
+ */
+function lockPageScroll(lock: boolean) {
+  const root = document.documentElement;
+  if (lock) {
+    const gap = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (gap > 0) root.style.paddingRight = `${gap}px`;
+  } else {
+    root.style.overflow = '';
+    root.style.paddingRight = '';
+  }
+}
+
 /** 대표 프로젝트 상세. 네이티브 <dialog> 로 포커스 가두기·Esc 닫기 기본 지원 */
 export default function ProjectModal({ project, onClose }: Props) {
   const { t } = usePrefs();
@@ -20,8 +37,8 @@ export default function ProjectModal({ project, onClose }: Props) {
     const dlg = ref.current;
     if (!dlg) return;
     if (project && !dlg.open) {
+      lockPageScroll(true);
       dlg.showModal();
-      document.body.style.overflow = 'hidden';
       if (!prefersReducedMotion()) {
         animate(dlg, { opacity: [0, 1], translateY: [24, 0], duration: 420, ease: 'outCubic' });
       }
@@ -34,11 +51,15 @@ export default function ProjectModal({ project, onClose }: Props) {
     const dlg = ref.current;
     if (!dlg) return;
     const handleClose = () => {
-      document.body.style.overflow = '';
+      lockPageScroll(false);
       onClose();
     };
     dlg.addEventListener('close', handleClose);
-    return () => dlg.removeEventListener('close', handleClose);
+    return () => {
+      dlg.removeEventListener('close', handleClose);
+      // 열린 채로 언마운트돼도 잠금이 남지 않게
+      if (dlg.open) lockPageScroll(false);
+    };
   }, [onClose]);
 
   const d = t.ui.detail;
@@ -51,7 +72,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         // 배경(::backdrop) 클릭 시 닫기
         if (e.target === ref.current) ref.current?.close();
       }}
-      className="m-auto max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="m-auto overscroll-contain max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       {project && (
         <article className="relative">
@@ -91,8 +112,27 @@ export default function ProjectModal({ project, onClose }: Props) {
                 <Diagram kind={project.diagram} />
               )}
               </div>
-              <figcaption className="label mt-3 px-1">{t.ui.architecture}</figcaption>
+              {/* 확장 예정이 있는 프로젝트는 그림이 목표 아키텍처(실선 운영 / 점선 예정) */}
+              <figcaption className="label mt-3 px-1">{project.roadmap ? t.ui.targetArchitecture : t.ui.architecture}</figcaption>
             </figure>
+
+            {/* 확장 예정 항목별 설계 의도 (그림의 점선 부분) */}
+            {project.roadmap && (
+              <div className="mt-4">
+                <p className="flex items-center gap-2 px-1">
+                  <span className="inline-flex items-center rounded-[3px] border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[0.65rem] font-medium uppercase tracking-wider text-faint">{d.roadmap}</span>
+                </p>
+                <ol className="mt-3 grid gap-3 md:grid-cols-3">
+                  {project.roadmap.map((r, i) => (
+                    <li key={r.title} className="rounded-[var(--radius-inner)] border border-dashed border-line-strong p-5">
+                      <p className="font-mono text-xs text-faint">0{i + 1}</p>
+                      <h3 className="mt-1 font-semibold">{r.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{r.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
 
             <div className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-[180px_1fr] md:gap-y-10">
               <h3 className="label pt-1 max-md:mt-7">01 — {d.problem}</h3>

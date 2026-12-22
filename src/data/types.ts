@@ -4,7 +4,7 @@
 export type Lang = 'ko' | 'en';
 
 /** 아카이브 분류 — 메인 구조의 1~5번 */
-export type Category = 'work' | 'business' | 'outsource' | 'personal' | 'oss';
+export type Category = 'work' | 'personal';
 
 /** 진행 상태: 완료 / 진행 중 / 준비 중(자리만) */
 export type Status = 'done' | 'wip' | 'planned';
@@ -70,6 +70,8 @@ export interface FeaturedProject {
   techPoints: string[];
   results: string[];
   stack: string[];
+  /** 확장 예정: 카드에는 title·short, 상세보기에는 detail(설계 의도)까지 */
+  roadmap?: { title: string; short: string; detail: string }[];
 }
 
 export interface ArchiveItem {
@@ -130,6 +132,7 @@ export interface Content {
       techPoints: string;
       results: string;
       stack: string;
+      roadmap: string;
     };
     imagePlaceholder: string;
     archiveCols: { no: string; project: string; org: string; stack: string; result: string };
@@ -141,6 +144,7 @@ export interface Content {
     comingSoon: string;
     year: string;
     architecture: string;
+    targetArchitecture: string;
     screens: string;
     mockupNote: string;
   };

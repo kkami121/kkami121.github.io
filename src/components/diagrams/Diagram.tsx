@@ -360,30 +360,6 @@ function ItsmDetailed() {
   );
 }
 
-/* ───────── 상세 다이어그램 공통: 범례 ───────── */
-
-function Legend({ y, loop, note }: { y: number; loop: string; note?: string }) {
-  return (
-    <>
-      {note && (
-        <text x={14} y={y + 3} fontSize="8" fill="var(--faint)">
-          {note}
-        </text>
-      )}
-      <g fontSize="7.5" fill="var(--faint)">
-        <line x1={560} x2={584} y1={y} y2={y} stroke="var(--line-strong)" strokeWidth={1.2} />
-        <text x={590} y={y + 3}>sync request</text>
-        <line x1={664} x2={688} y1={y} y2={y} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={694} y={y + 3}>scheduled</text>
-        <line x1={760} x2={784} y1={y} y2={y} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={790} y={y + 3}>external</text>
-        <line x1={850} x2={874} y1={y} y2={y} stroke="var(--accent-strong)" strokeWidth={2.2} strokeDasharray="6 4" />
-        <text x={880} y={y + 3}>{loop}</text>
-      </g>
-    </>
-  );
-}
-
 /**
  * 회의실 예약 · 캘린더 · 업무 알림 상세 — 흐름도.
  * 왼쪽: IT 통합 포털 SSO → 회의실 예약 (들어오는 곳).
@@ -514,97 +490,77 @@ function MeetingDetailed() {
 }
 
 /**
- * 데이터 플랫폼 상세.
- * 임직원은 IT 통합 포털 SSO 로 모든 업무 플랫폼에 바로 접속(아래 버스),
- * System 은 IT 관리자가 각 플랫폼의 공통코드·메뉴·권한·외부 계정을 관리하는 관리 콘솔(위 띠).
- * 외부 ID 로그인은 C&S 만, People 은 SAP HR, AI 는 Compliance API 에서 데이터를 가져옴.
+ * 데이터 플랫폼 상세 = 목표 아키텍처. 실선 = 지금 운영 중, 점선 = 확장 예정.
+ * IT 통합 포털 SSO → 부서별 플랫폼(공통 기반) → 통합 DB·파일 저장소
+ * → MCP 게이트웨이(SSO 권한·보안 등급 필터) → GPT Enterprise / 로컬 LLM.
  */
 function PlatformDetailed() {
-  const id = useContext(IdCtx);
-  const plats = [
-    { title: 'C&S', lines: ['factory profile', 'doc vault · audit', 'own + outsourced factories'] },
-    { title: 'Planning', lines: ['plan templates', 'round → submit → review', '9-step workflow'] },
-    { title: 'AI', lines: ['subscriptions · ROI', 'cases · likes · stats', 'usage per user'] },
-    { title: 'People', lines: ['org chart · staff', 'HR moves · history', 'SAP · PLM · SRM accounts'] },
+  const apps = [
+    { label: 'C&S', sub: 'compliance · external ID' },
+    { label: 'Planning', sub: 'plan workflow' },
+    { label: 'People', sub: 'SAP HR · hourly sync' },
+    { label: 'AI', sub: 'Compliance API' },
+    { label: 'System', sub: 'codes · roles · access' },
+    { label: 'Other depts', sub: 'reuse shared core', planned: true },
+    { label: 'ERP', sub: 'after ERP launch', planned: true },
   ];
-  const px = (i: number) => 240 + i * 132; // w124 + gap8
-  const pc = (i: number) => px(i) + 62;
-  const PY = 150;
-  const PH = 84;
-  const PB = PY + PH; // 234
-  const BUS = 250;
-  const EX = 800;
-  const EW = 190;
-
+  const ax = (i: number) => 52 + i * 132; // w124 + gap8
+  const ac = (i: number) => ax(i) + 62;
   return (
     <>
-      {/* 열 제목 */}
-      <text x={20} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">WHO SIGNS IN</text>
-      <text x={240} y={24} fontSize="7.5" letterSpacing="0.1em" fontWeight="600" fill="var(--accent-strong)">
-        PLATFORMS · REACT + FASTAPI
-      </text>
-      <text x={EX} y={24} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">EXTERNAL DATA · HOURLY</text>
+      {/* ── SSO → 각 플랫폼 ── */}
+      <Box x={40} y={20} w={944} h={38} label="IT 통합 Portal SSO" sub="one login → every platform" />
+      {apps.map((a, i) => (
+        <Arrow key={a.label} d={`M${ac(i)},58 L${ac(i)},98`} dashed={a.planned} />
+      ))}
 
-      {/* ── IT 관리자 → System 관리 콘솔 → 각 플랫폼 관리 ── */}
-      <Box x={20} y={46} w={180} h={40} label="IT admin" sub="manages the platforms" />
-      <Arrow d="M200,66 L236,66" accent />
+      {/* ── 부서별 플랫폼 + 공통 기반 ── */}
+      <rect x={40} y={84} width={944} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      {apps.map((a, i) => (
+        <Box key={a.label} x={ax(i)} y={102} w={124} h={42} label={a.label} sub={a.sub} accent={!a.planned} dashed={a.planned} />
+      ))}
+      <GroupLabel x={52} y={160}>PLATFORMS · REACT + FASTAPI — SHARED CORE: AUTH · RBAC · COMMON CODES · NOTIFY RULES · I18N</GroupLabel>
+
+      <Arrow d="M512,168 L512,192" />
+      <text x={520} y={185} fontSize="7.5" fill="var(--faint)">data · attachments</text>
+
+      {/* ── 통합 DB + 파일 저장소 ── */}
+      <rect x={40} y={196} width={944} height={100} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <GroupLabel x={52} y={212}>INTEGRATED DB + FILE STORE</GroupLabel>
+      <Node x={52} y={222} w={300} h={62} title="PostgreSQL" lines={['work data · trigger-based change history', 'document index · security level']} accent />
+      <Arrow d="M352,253 L360,253" dashed />
+      <Node x={364} y={222} w={300} h={62} title="PostgreSQL + pgvector" lines={['document chunk vectors', 'bge-m3 embeddings']} dashed />
+      <Node x={676} y={222} w={160} h={62} title="AWS S3" lines={['original attachments', 'signed URL']} accent />
+      <Arrow d="M836,253 L856,253" dashed />
+      <Node x={860} y={222} w={112} h={62} title="NAS" lines={['S3 replica', 'kept on site']} dashed />
+
+      <Arrow d="M512,296 L512,322" dashed />
+      <text x={520} y={313} fontSize="7.5" fill="var(--faint)">query · search</text>
+
+      {/* ── MCP 게이트웨이 → 모델 ── */}
       <Node
-        x={240}
-        y={36}
+        x={252}
+        y={326}
         w={520}
-        h={64}
-        title="System — IT admin console"
-        lines={['common codes · menus · roles & access · external user accounts', 'notify rules · i18n ko / en — set per platform']}
+        h={54}
+        title="MCP gateway"
+        lines={['SSO permission + document security level filter', 'only allowed data and chunks reach a model']}
         accent
+        dashed
       />
-      {plats.map((_, i) => (
-        <Arrow key={i} d={`M${pc(i)},100 L${pc(i)},${PY - 4}`} accent dashed />
-      ))}
-      <text x={pc(0) + 6} y={128} fontSize="7.5" fill="var(--accent-strong)">manages</text>
+      <Arrow d="M382,380 L382,406" dashed />
+      <Arrow d="M642,380 L642,406" dashed />
+      <Node x={252} y={410} w={255} h={46} title="GPT Enterprise" lines={['general Q&A · work assistance']} dashed />
+      <Node x={517} y={410} w={255} h={46} title="Local LLM" lines={['sensitive data · processed in-house']} dashed />
 
-      {/* ── 업무 플랫폼 4개 ── */}
-      {plats.map((pl, i) => (
-        <Node key={pl.title} x={px(i)} y={PY} w={124} h={PH} title={pl.title} lines={pl.lines} />
-      ))}
-
-      {/* ── 임직원: SSO 로 모든 플랫폼에 ── */}
-      <Box x={20} y={120} w={180} h={40} label="Employees" sub="internal users" />
-      <Arrow d="M110,160 L110,172" />
-      <Box x={20} y={176} w={180} h={44} label="IT 통합 Portal SSO" sub="one login → every platform" />
-      <path d={`M200,198 L220,198 L220,${BUS} L${pc(3)},${BUS}`} fill="none" stroke="var(--line-strong)" strokeWidth={1.2} />
-      {plats.map((_, i) => (
-        <Arrow key={i} d={`M${pc(i)},${BUS} L${pc(i)},${PB + 4}`} />
-      ))}
-
-      {/* ── 외부 ID 로그인: C&S 만 ── */}
-      <Box x={20} y={260} w={180} h={44} label="Browser login" sub="external ID · C&S only" dashed />
-      <Arrow d={`M200,282 L${pc(0) + 38},282 L${pc(0) + 38},${PB + 4}`} dashed />
-      <text x={260} y={278} textAnchor="middle" fontSize="7.5" fill="var(--faint)">
-        C&amp;S only
-      </text>
-
-      {/* ── 외부 데이터 ── */}
-      <Box x={EX} y={170} w={EW} h={44} label="SAP HR" sub="hourly sync · lock · leavers off SSO" accent />
-      <path
-        d={`M${EX},192 L${px(3) + 128},192`}
-        className="flow-up"
-        fill="none"
-        stroke="var(--accent-strong)"
-        strokeWidth={2.2}
-        strokeDasharray="6 4"
-        markerEnd={`url(#${id}-arr-accent)`}
-      />
-      <Box x={EX} y={244} w={EW} h={44} label="Compliance API" sub="ChatGPT Enterprise · usage data" dashed />
-      <Arrow d={`M${EX},266 L${pc(2) + 34},266 L${pc(2) + 34},${PB + 4}`} dashed />
-
-      {/* ── 공유 데이터 ── */}
-      <Arrow d="M450,254 L450,300" />
-      <rect x={230} y={304} width={760} height={64} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
-      <GroupLabel x={242} y={318}>SHARED DATA — EVERY PLATFORM</GroupLabel>
-      <Node x={470} y={310} w={320} h={52} title="PostgreSQL" lines={['plans · people · AI usage · C&S · codes · users', 'DB triggers → change history']} accent />
-      <Node x={EX} y={310} w={EW - 6} h={52} title="AWS S3" lines={['attachments · signed URL']} accent />
-
-      <Legend y={392} loop="HR sync" note="DEPLOY ▸ Docker" />
+      {/* 범례 */}
+      <g fontSize="7.5" fill="var(--faint)">
+        <text x={40} y={479}>DEPLOY ▸ Docker</text>
+        <line x1={760} x2={784} y1={476} y2={476} stroke="var(--line-strong)" strokeWidth={1.2} />
+        <text x={790} y={479}>in operation</text>
+        <line x1={860} x2={884} y1={476} y2={476} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={890} y={479}>planned</text>
+      </g>
     </>
   );
 }
@@ -678,7 +634,7 @@ const TITLES: Record<DiagramKey, string> = {
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
   meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter only through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for 9 countries (synced automatically). Everything is stored in PostgreSQL.',
-  platform: 'Data platform technical architecture. Employees sign in once through integrated IT portal SSO and reach every business platform directly: C&S, Planning, AI and People, each a React and TypeScript app with its own FastAPI module. Users with an external ID sign in from a browser and can reach only C&S. The System platform is the IT admin console: IT administrators use it to manage common codes, menus, roles and access, external user accounts, notification rules and Korean/English i18n for each platform. People pulls HR master data from SAP HR every hour under an advisory lock and removes leavers from SSO; AI pulls usage data from the ChatGPT Enterprise Compliance API. Every platform shares PostgreSQL, where database triggers record change history, and AWS S3 for attachments behind signed URLs.',
+  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: C&S (also open to external IDs), Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
   itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO issuing JWT, signed-token mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter verifies JWT and signed-link tokens and checks roles in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up leaver permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 
@@ -686,7 +642,7 @@ const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
 const DETAILED_VIEWBOX: Partial<Record<DiagramKey, string>> = {
   itsm: '0 0 1004 514',
   meeting: '0 0 1004 432',
-  platform: '0 0 1004 404',
+  platform: '0 0 1004 490',
 };
 
 export function hasDetailedDiagram(kind: DiagramKey) {
