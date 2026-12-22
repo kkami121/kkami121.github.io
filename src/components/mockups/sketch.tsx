@@ -109,12 +109,12 @@ export const SKETCH_NOTES: Partial<Record<ScreenKey, SketchNote[]>> = {
   ],
 
   /* ── 데이터 플랫폼 ── */
-  // C&S: 만료 임박 · 공장별 현황
+  // Compliance: 만료 임박 · 공장별 현황
   cns: [
     { marks: [ring(378, 58, 44, 52), arrow(344, 40, 380, 56, -8)], x: 261, y: 44, ko: '만료 임박 알림', en: 'expiry alerts' },
     { marks: [box(104, 118, 364, 126), arrow(272, 281, 288, 253, -6)], x: 180, y: 288, ko: '공장별 현황 한눈에', en: 'all factories' },
   ],
-  // C&S 체크리스트: 월별 정기 점검 · 공장이 직접 입력
+  // Compliance 체크리스트: 월별 정기 점검 · 공장이 직접 입력
   cnsCheck: [
     { marks: [ring(102, 70, 92, 7), arrow(221, 74, 203, 74, -3)], x: 236, y: 77, ko: '월별 정기 점검', en: 'monthly check' },
     { marks: [box(370, 134, 96, 158), arrow(358, 103, 372, 126, -4)], x: 372, y: 99, ko: '공장 직접 입력', en: 'self-entry' },
@@ -149,6 +149,16 @@ export const SKETCH_NOTES: Partial<Record<ScreenKey, SketchNote[]>> = {
   ai: [
     { marks: [box(330, 50, 134, 36), arrow(292, 62, 318, 66, -3)], x: 140, y: 66, ko: '활용 사례로 절감 효과 집계', en: 'savings tracked' },
     { marks: [ring(16, 130, 40, 9), arrow(84, 136, 66, 135, -3)], x: 100, y: 139, ko: '우수 사례 전파로 활성화', en: 'best cases shared' },
+  ],
+  // System 사용 이력: 운영 메뉴 한곳에 · 누가 언제 어느 화면을
+  systemUsage: [
+    { marks: [box(6, 32, 80, 118), arrow(30, 178, 38, 161, -4)], x: 46, y: 190, ko: '운영 관리 한곳에', en: 'admin in one place' },
+    { marks: [box(104, 96, 366, 9), arrow(336, 50, 320, 87, -6)], x: 330, y: 46, ko: '누가·언제·어느 화면', en: 'who · when · where' },
+  ],
+  // System SSO 접속 관리: 플랫폼별 권한 · 부서·사람 단위로 지정
+  systemSso: [
+    { marks: [box(102, 56, 198, 13), arrow(300, 40, 290, 49, -4)], x: 318, y: 46, ko: '플랫폼별 권한 관리', en: 'access per platform' },
+    { marks: [box(246, 80, 112, 186), arrow(329, 289, 318, 274, -4)], x: 346, y: 293, ko: '부서·사람 단위로 지정', en: 'by dept or person' },
   ],
 };
 

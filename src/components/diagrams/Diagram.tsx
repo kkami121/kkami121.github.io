@@ -496,7 +496,7 @@ function MeetingDetailed() {
  */
 function PlatformDetailed() {
   const apps = [
-    { label: 'C&S', sub: 'factory compliance' },
+    { label: 'Compliance', sub: 'factory audits · documents' },
     { label: 'Planning', sub: 'plan workflow' },
     { label: 'People', sub: 'SAP HR · hourly sync' },
     { label: 'AI', sub: 'Compliance API' },
@@ -566,7 +566,7 @@ function PlatformDetailed() {
 }
 
 function Platform() {
-  const apps = ['C&S', 'Planning', 'People', 'AI', 'System'];
+  const apps = ['Compliance', 'Planning', 'People', 'AI', 'System'];
   return (
     <>
       <GroupLabel x={14} y={26}>REACT · TYPESCRIPT</GroupLabel>
@@ -634,7 +634,7 @@ const TITLES: Record<DiagramKey, string> = {
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
   meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for the countries of overseas entities (synced automatically). Everything is stored in PostgreSQL.',
-  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: C&S, Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
+  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: Compliance, Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
   itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO, mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter checks authentication and permissions in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 

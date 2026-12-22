@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { ArchiveItem, Category } from '../../data/types';
 import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion, useReveal } from '../../hooks/motion';
@@ -9,6 +10,84 @@ import { IconArrowUpRight } from '../ui/Icons';
 const LAB: Category[] = ['personal'];
 
 const GLYPH: Record<string, string> = { personal: '◐' };
+// 카드마다 영역 높이를 고정해 형식을 맞추고, 넘치는 내용은 … 으로 줄임 (전체 문장은 title 툴팁)
+
+// 스택 태그를 한 줄에 들어가는 만큼만 보여주고, 나머지는 … 버튼으로 묶음 (누르면 아래로 펼침)
+function StackRow({ stack }: { stack: string[] }) {
+  const { lang } = usePrefs();
+  const ref = useRef<HTMLUListElement>(null);
+  const [shown, setShown] = useState(stack.length);
+  const [open, setOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    const ul = ref.current;
+    if (!ul) return;
+    const items = [...ul.querySelectorAll<HTMLElement>('[data-tag]')];
+    const more = ul.querySelector<HTMLElement>('[data-more]');
+    if (open) {
+      // 펼친 상태: 전부 보여주고 버튼은 접기용으로 남김
+      items.forEach((el) => (el.style.display = ''));
+      if (more) more.style.display = '';
+      return;
+    }
+    const measure = () => {
+      // 전부 그린 뒤 첫 줄에 남는 태그 수를 셈
+      items.forEach((el) => (el.style.display = ''));
+      if (more) more.style.display = '';
+      const top = ul.getBoundingClientRect().top;
+      const fits = (el: HTMLElement) => el.getBoundingClientRect().top - top < 4;
+      let n = items.filter(fits).length;
+      if (n < items.length && more) {
+        // … 버튼 자리를 확보할 때까지 하나씩 줄임
+        while (n > 0) {
+          items.forEach((el, i) => (el.style.display = i < n ? '' : 'none'));
+          if (fits(more)) break;
+          n--;
+        }
+      }
+      items.forEach((el, i) => (el.style.display = i < n ? '' : 'none'));
+      if (more) more.style.display = n < items.length ? '' : 'none';
+      setShown(n);
+    };
+    measure();
+    // 웹폰트가 늦게 적용되면 태그 너비가 바뀌므로 한 번 더 잼
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [stack, open]);
+
+  const hiddenCount = stack.length - shown;
+  const label = open
+    ? lang === 'ko' ? '스택 접기' : 'Show fewer'
+    : lang === 'ko' ? `스택 ${hiddenCount}개 더 보기` : `Show ${hiddenCount} more`;
+  return (
+    <ul
+      ref={ref}
+      className={`mt-4 flex flex-wrap content-start gap-1 ${open ? 'min-h-6' : 'h-6 overflow-hidden'}`}
+      aria-label={stack.join(', ')}
+    >
+      {stack.map((s) => (
+        <li key={s} data-tag>
+          <Tag size="sm">{s}</Tag>
+        </li>
+      ))}
+      <li data-more>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={label}
+          title={label}
+          onClick={() => setOpen((v) => !v)}
+          className="inline-block cursor-pointer whitespace-nowrap rounded-full border border-line-strong px-2 py-px font-mono text-[0.62rem] leading-4 text-muted transition-colors hover:border-ink hover:text-ink"
+        >
+          {open ? '−' : '…'}
+        </button>
+      </li>
+    </ul>
+  );
+}
+
 const BG: Record<string, string> = {
   personal: 'radial-gradient(120% 90% at 80% 0%, rgba(160,160,255,0.2), transparent 60%)',
 };
@@ -72,7 +151,9 @@ export default function Lab() {
                   <li key={item.id} data-reveal className="flex flex-col">
                     <Media item={item} categoryLabel={t.archive.categories[item.category]} />
                     <div className="mt-6 flex items-start justify-between gap-3">
-                      <h4 className="text-lg font-semibold tracking-tight">{item.title}</h4>
+                      <h4 className="min-w-0 truncate text-lg font-semibold leading-8 tracking-tight" title={item.title}>
+                        {item.title}
+                      </h4>
                       {planned ? (
                         <span className="inline-flex h-8 shrink-0 items-center rounded-full border border-dashed border-line-strong px-3 text-xs text-faint">
                           {t.ui.comingSoon}
@@ -96,17 +177,17 @@ export default function Lab() {
                         )
                       )}
                     </div>
-                    <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{item.summary}</p>
-                    {item.result && <p className="mt-3 text-sm font-semibold text-accent-strong">{item.result}</p>}
-                    {item.stack.length > 0 && (
-                      <ul className="mt-4 flex flex-wrap gap-1.5">
-                        {item.stack.map((s) => (
-                          <li key={s}>
-                            <Tag>{s}</Tag>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <p
+                      className="mt-2 line-clamp-3 h-[calc(3*1.625em)] text-[0.95rem] leading-relaxed text-muted"
+                      title={item.summary}
+                    >
+                      {item.summary}
+                    </p>
+                    {/* 성과가 없어도 자리를 비워 둬 아래 스택 줄 위치를 맞춤 */}
+                    <p className="mt-3 h-5 truncate text-sm font-semibold leading-5 text-accent-strong" title={item.result}>
+                      {item.result}
+                    </p>
+                    <StackRow stack={item.stack} />
                   </li>
                 );
               })}

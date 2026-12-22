@@ -28,7 +28,9 @@ export type ScreenKey =
   | 'cnsCheck'
   | 'peopleOrders'
   | 'planDist'
-  | 'aiEnterprise';
+  | 'aiEnterprise'
+  | 'systemUsage'
+  | 'systemSso';
 
 export interface Metric {
   /** 카운트업 대상 숫자 */

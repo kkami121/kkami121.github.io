@@ -22,11 +22,13 @@ export const SCREEN_CAPTIONS: Record<ScreenKey, Record<Lang, string>> = {
   people: { ko: 'People · 인사 정보', en: 'People · HR information' },
   orgchart: { ko: 'People · 조직도', en: 'People · org chart' },
   plan: { ko: '경영계획 · 통합 대시보드', en: 'Business planning · dashboard' },
-  cns: { ko: 'C&S · 공장별 컴플라이언스 대시보드', en: 'C&S · factory compliance dashboard' },
-  cnsCheck: { ko: 'C&S · 체크리스트 점검', en: 'C&S · checklist inspection' },
+  cns: { ko: 'Compliance · 공장별 현황 대시보드', en: 'Compliance · factory dashboard' },
+  cnsCheck: { ko: 'Compliance · 체크리스트 점검', en: 'Compliance · checklist inspection' },
   peopleOrders: { ko: 'People · 인사 발령', en: 'People · personnel orders' },
   planDist: { ko: '경영계획 · 자료 배포 관리', en: 'Business planning · distribution' },
   aiEnterprise: { ko: 'AI 플랫폼 · ChatGPT Enterprise 현황', en: 'AI platform · ChatGPT Enterprise' },
+  systemUsage: { ko: 'System · 플랫폼 사용 이력', en: 'System · platform usage history' },
+  systemSso: { ko: 'System · SSO 접속 관리', en: 'System · SSO access' },
 };
 
 /* ── 그리기 도우미 ─────────────────────────────────────────── */
@@ -843,8 +845,8 @@ function Cns({ lang }: { lang: Lang }) {
       <R x={0} y={0} w={92} h={300} r={0} fill={S.surface} />
       <line x1={92} x2={92} y1={0} y2={300} stroke={S.line} />
       <path d="M12 7 h12 v7 a6 6 0 0 1 -12 0 Z" fill={S.accent} opacity={0.85} />
-      {T(29, 15, 'C&S', 7.5, S.ink)}
-      {T(46, 15, 'PLATFORM', 4.5, S.faint)}
+      {T(29, 12.5, 'Compliance', 7, S.ink)}
+      {T(29, 19.5, 'PLATFORM', 4.5, S.faint)}
       <line x1={0} x2={480} y1={26} y2={26} stroke={S.line} />
       {Array.from({ length: 7 }).map((_, i) => (
         <g key={i}>
@@ -925,7 +927,7 @@ function Cns({ lang }: { lang: Lang }) {
   );
 }
 
-/** C&S · 체크리스트 점검 (원본 화면이 영문 UI라 메뉴는 영문 유지) */
+/** Compliance · 체크리스트 점검 (원본 화면이 영문 UI라 메뉴는 영문 유지) */
 function CnsCheck(_: { lang: Lang }) {
   // 0 Compliant 선택, 1 Not Compliant 선택, 2 미선택
   const result = [0, 0, 1, 0, 2, 0, 2];
@@ -935,8 +937,8 @@ function CnsCheck(_: { lang: Lang }) {
       <R x={0} y={0} w={92} h={300} r={0} fill={S.surface} />
       <line x1={92} x2={92} y1={0} y2={300} stroke={S.line} />
       <path d="M12 7 h12 v7 a6 6 0 0 1 -12 0 Z" fill={S.accent} opacity={0.85} />
-      {T(29, 15, 'C&S', 7.5, S.ink)}
-      {T(46, 15, 'PLATFORM', 4.5, S.faint)}
+      {T(29, 12.5, 'Compliance', 7, S.ink)}
+      {T(29, 19.5, 'PLATFORM', 4.5, S.faint)}
       <line x1={0} x2={480} y1={26} y2={26} stroke={S.line} />
       {['Factory Profile', 'Document Archive', 'Audit', 'Environment', 'Check List', 'Monitoring', 'Calendar'].map((v, i) => (
         <g key={v}>
@@ -1168,6 +1170,188 @@ function AiEnterprise({ lang }: { lang: Lang }) {
   );
 }
 
+/** System 플랫폼 공통 사이드바: 모든 플랫폼을 관리하는 운영 메뉴 6개 */
+function SystemSide({ lang, active }: { lang: Lang; active: number }) {
+  const menus =
+    lang === 'ko'
+      ? ['플랫폼 사용 이력', '플랫폼 공통 코드', 'SSO 접속 관리', '외부 접속 관리', '플랫폼 알림 관리', 'SSO 접속 관리 이력']
+      : ['Usage history', 'Common codes', 'SSO access', 'External access', 'Notifications', 'Access history'];
+  return (
+    <g>
+      <R x={0} y={0} w={92} h={300} r={0} fill={S.surface} />
+      <line x1={92} x2={92} y1={0} y2={300} stroke={S.line} />
+      <R x={10} y={6} w={14} h={14} r={4} fill={S.accent} op={0.85} />
+      {T(17, 15.5, 'S', 7, 'var(--bg)', 'middle')}
+      {T(29, 12.5, 'System', 7, S.ink)}
+      {T(29, 19.5, 'PLATFORM', 4.5, S.faint)}
+      <line x1={0} x2={480} y1={26} y2={26} stroke={S.line} />
+      {menus.map((v, i) => (
+        <g key={v}>
+          {i === active && <R x={5} y={33 + i * 20} w={82} h={15} r={4} fill={S.soft} />}
+          <R x={10} y={37 + i * 20} w={7} h={7} r={2} fill="none" stroke={i === active ? S.accent : S.faint} />
+          {T(22, 43.5 + i * 20, v, 5.5, i === active ? S.ink : S.faint)}
+        </g>
+      ))}
+      <circle cx={404} cy={13} r={4} fill="none" stroke={S.faint} />
+      {B(416, 11, 54)}
+    </g>
+  );
+}
+
+/** System · 플랫폼 사용 이력: 누가 언제 어느 플랫폼·화면을 썼는지 */
+function SystemUsage({ lang }: { lang: Lang }) {
+  // 0 화면 조회, 1 플랫폼 접속
+  const types = [0, 0, 1, 0, 1, 0, 0, 0];
+  const cols = lang === 'ko' ? ['일시', '유형', '플랫폼', '화면', '아이디', '이름', '부서', 'IP'] : ['Time', 'Type', 'Platform', 'Screen', 'ID', 'Name', 'Dept.', 'IP'];
+  const cx = [110, 168, 206, 252, 318, 350, 380, 432];
+  return (
+    <g>
+      <SystemSide lang={lang} active={0} />
+      {T(102, 40, L(lang, '플랫폼 사용 이력', 'Platform usage history'), 8, S.ink)}
+      {B(102, 46, 120)}
+      {/* 기간·필터 */}
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <R x={102 + i * 62} y={56} w={54} h={13} r={4} fill={S.surface} stroke={S.strong} />
+          {B(108 + i * 62, 60.5, 34, S.ink, 3.5)}
+        </g>
+      ))}
+      {T(158.5, 65, '~', 6, S.faint, 'middle')}
+      {(lang === 'ko' ? ['오늘', '7일', '30일', '90일'] : ['Today', '7d', '30d', '90d']).map((v, i) => (
+        <g key={v}>
+          <R x={226 + i * 22} y={56} w={20} h={13} r={6.5} fill={i === 1 ? S.accent : S.surface} stroke={i === 1 ? undefined : S.strong} />
+          {T(236 + i * 22, 64.8, v, 5, i === 1 ? 'var(--bg)' : S.faint, 'middle')}
+        </g>
+      ))}
+      {[316, 364].map((x, i) => (
+        <g key={x}>
+          <R x={x} y={56} w={44} h={13} r={4} fill={S.surface} stroke={S.strong} />
+          {T(x + 5, 64.8, (lang === 'ko' ? ['전체 플랫폼', '전체 유형'] : ['All platforms', 'All types'])[i], 4.6, S.faint)}
+        </g>
+      ))}
+      <R x={412} y={56} w={60} h={13} r={4} fill={S.surface} stroke={S.strong} />
+      {T(417, 64.8, L(lang, '아이디·이름 검색', 'ID / name'), 4.6, S.faint)}
+      {/* 상세 이력 표 */}
+      <R x={102} y={76} w={370} h={152} r={8} fill={S.surface} stroke={S.line} />
+      {T(110, 89, L(lang, '상세 이력', 'Details'), 6.5, S.ink)}
+      {B(146, 85, 18)}
+      <R x={420} y={81} w={46} h={11} r={4} fill={S.surface} stroke={S.strong} />
+      {T(443, 88.6, L(lang, '엑셀 다운로드', 'Excel'), 4.8, S.ink, 'middle')}
+      <R x={103} y={95} w={368} h={11} r={0} fill={S.card} />
+      {cols.map((v, i) => <g key={v}>{T(cx[i], 102.5, v, 5, S.ink)}</g>)}
+      {types.map((t, r) => {
+        const y = 110 + r * 13.5;
+        return (
+          <g key={r} data-pop>
+            {r > 0 && <line x1={106} x2={468} y1={y - 3} y2={y - 3} stroke={S.line} />}
+            {B(110, y + 2, 46, S.strong, 3.5)}
+            <circle cx={170} cy={y + 3.8} r={1.8} fill={t === 0 ? S.accent : S.ink} />
+            {B(175, y + 2, t === 0 ? 20 : 24, S.strong, 3.5)}
+            {B(206, y + 2, len(r, 28, 16), S.ink, 3.5)}
+            {B(252, y + 2, t === 1 ? 6 : len(r + 2, 34, 26), S.strong, 3.5)}
+            {B(318, y + 2, 22, S.strong, 3.5)}
+            {B(350, y + 2, 18, S.ink, 3.5)}
+            {B(380, y + 2, len(r, 30, 18), S.strong, 3.5)}
+            {B(432, y + 2, 30, S.strong, 3.5)}
+          </g>
+        );
+      })}
+      {/* 페이지 */}
+      {[0, 1, 2, 3].map((i) => (
+        <R key={i} x={258 + i * 16 + (i > 1 ? 18 : 0)} y={217} w={12} h={8} r={3} fill={S.surface} stroke={S.strong} />
+      ))}
+      {B(290, 219.5, 14, S.faint, 3)}
+      {/* 요약 카드 */}
+      {(lang === 'ko' ? ['총 이력 건수', '이용자 수', '이용 부서 수', '일 평균 이력'] : ['Total logs', 'Users', 'Departments', 'Daily avg.']).map((v, i) => (
+        <g key={v} data-pop>
+          <R x={102 + i * 94} y={234} w={88} h={34} r={7} fill={S.surface} stroke={S.line} />
+          {T(110 + i * 94, 246, v, 5, S.faint)}
+          {B(110 + i * 94, 252, len(i, 18, 14), S.ink, 9)}
+        </g>
+      ))}
+      {/* 비율·시간대 차트 */}
+      {(lang === 'ko' ? ['유형 비율', '플랫폼별 비율', '시간대별 이용'] : ['By type', 'By platform', 'By hour']).map((v, i) => (
+        <g key={v}>
+          <R x={102 + i * 125} y={274} w={119} h={30} r={7} fill={S.surface} stroke={S.line} />
+          {T(110 + i * 125, 286, v, 5.5, S.ink)}
+          {i < 2 ? (
+            <path d={`M${146 + i * 125} 304 a16 16 0 0 1 32 0`} fill={i === 0 ? S.accent : S.ink} opacity={0.75} />
+          ) : (
+            [0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={366 + k * 13} y={302 - len(k, 4, 10)} width={6} height={len(k, 4, 10)} fill={k === 4 ? S.accent : S.strong} />)
+          )}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** System · SSO 접속 관리: 플랫폼별로 들어올 수 있는 부서·사람과 권한 */
+function SystemSso({ lang }: { lang: Lang }) {
+  const chips = lang === 'ko' ? ['전체', 'AI', 'People', '경영계획', 'Compliance', 'System'] : ['All', 'AI', 'People', 'Planning', 'Compliance', 'System'];
+  const chipW = [24, 20, 30, 34, 42, 30];
+  const chipX = chipW.map((_, i) => 102 + chipW.slice(0, i).reduce((acc, w) => acc + w + 4, 0));
+  const platName = lang === 'ko' ? ['Compliance', '경영계획', 'People'] : ['Compliance', 'Planning', 'People'];
+  // [플랫폼, 관리자 여부, 접근 범위(0 지정 인원 · 1 부서 전체)]
+  const rows = [
+    [0, 1, 0], [0, 1, 1], [0, 1, 0], [0, 1, 0], [0, 1, 0],
+    [1, 1, 1], [1, 1, 0], [1, 0, 1], [1, 0, 0],
+    [2, 1, 0], [2, 0, 1], [2, 0, 0],
+  ];
+  const cols = lang === 'ko'
+    ? ['플랫폼', '대상', '권한', '접근 범위', '지정 인원', '사용', '비고']
+    : ['Platform', 'Target', 'Role', 'Scope', 'Members', 'On', 'Note'];
+  const cx = [108, 146, 248, 284, 324, 384, 402];
+  return (
+    <g>
+      <SystemSide lang={lang} active={2} />
+      {T(102, 40, L(lang, 'SSO 접속 관리', 'SSO access'), 8, S.ink)}
+      {B(102, 46, 150)}
+      {/* 플랫폼 필터 칩 */}
+      {chips.map((v, i) => (
+        <g key={v}>
+          <R x={chipX[i]} y={56} w={chipW[i]} h={13} r={6.5} fill={i === 0 ? S.soft : S.surface} stroke={i === 0 ? S.accent : S.strong} />
+          {T(chipX[i] + 5, 64.6, v, 4.6, i === 0 ? S.ink : S.faint)}
+          {B(chipX[i] + chipW[i] - 8, 61.2, 4, i === 0 ? S.accent : S.faint, 3)}
+        </g>
+      ))}
+      {/* 검색 · 엑셀 · 권한 추가 */}
+      <R x={306} y={56} w={72} h={13} r={4} fill={S.surface} stroke={S.strong} />
+      {T(311, 64.6, L(lang, '부서·이름·사번 검색', 'Dept / name / ID'), 4.4, S.faint)}
+      <R x={382} y={56} w={40} h={13} r={4} fill={S.surface} stroke={S.strong} />
+      {T(402, 64.6, L(lang, '엑셀 다운로드', 'Excel'), 4.4, S.ink, 'middle')}
+      <R x={426} y={56} w={46} h={13} r={4} fill={S.accent} />
+      {T(449, 64.6, L(lang, '+ 접속 권한 추가', '+ Add access'), 4.4, 'var(--bg)', 'middle')}
+      {/* 권한 표 */}
+      <R x={102} y={76} w={370} h={222} r={8} fill={S.surface} stroke={S.line} />
+      <R x={103} y={77} w={368} h={14} r={7} fill={S.card} />
+      {cols.map((v, i) => <g key={v}>{T(cx[i], 86.5, v, 5, S.ink)}</g>)}
+      <line x1={102} x2={472} y1={91} y2={91} stroke={S.line} />
+      {rows.map(([p, admin, scope], r) => {
+        const y = 96 + r * 16.6;
+        return (
+          <g key={r} data-pop>
+            {r > 0 && <line x1={108} x2={466} y1={y - 4} y2={y - 4} stroke={S.line} />}
+            {T(108, y + 5, platName[p], 4.8, S.ink)}
+            {/* 대상: 법인 · 부서 (이름 대신 막대) */}
+            {B(146, y + 2, 26, S.ink, 3.5)}
+            {B(175, y + 2, 10, S.faint, 3)}
+            {B(190, y + 2, len(r, 24, 26), S.ink, 3.5)}
+            {B(len(r, 24, 26) + 193, y + 2, 10, S.faint, 3)}
+            <R x={248} y={y - 0.5} w={admin ? 22 : 28} h={8} r={2.5} fill={admin ? S.soft : S.card} />
+            {T(admin ? 259 : 262, y + 5.2, admin ? L(lang, '관리자', 'Admin') : L(lang, '일반 사용자', 'User'), 4, admin ? S.accent : S.faint, 'middle')}
+            {T(284, y + 5, scope ? L(lang, '부서 전체', 'Whole dept') : L(lang, '지정 인원', 'Named'), 4.6, S.ink)}
+            {scope ? T(324, y + 5, '–', 5, S.faint) : B(324, y + 2, len(r, 18, 34), S.strong, 3.5)}
+            {T(384, y + 5, L(lang, '사용', 'On'), 4.6, S.ink)}
+            {B(402, y + 2, 34, S.faint, 3)}
+            <R x={444} y={y - 1} w={22} h={9} r={3} fill={S.surface} stroke={S.strong} />
+            {T(455, y + 5.2, L(lang, '수정', 'Edit'), 4.4, S.ink, 'middle')}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   cns: Cns,
   portal: Portal,
@@ -1184,6 +1368,8 @@ const SCREENS: Record<ScreenKey, (p: { lang: Lang }) => ReactNode> = {
   peopleOrders: PeopleOrders,
   planDist: PlanDist,
   aiEnterprise: AiEnterprise,
+  systemUsage: SystemUsage,
+  systemSso: SystemSso,
 };
 
 interface Props {

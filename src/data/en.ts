@@ -126,7 +126,7 @@ const en: Content = {
         items: [
           {
             title: 'AI brings speed; responsibility stays with me',
-            body: 'AI coding tools let me build four platforms alone in four and a half months. Design decisions, permission and security reviews, and production checks stay with me — moving faster means more to verify.',
+            body: 'AI coding tools let me build five platforms alone in four and a half months. Design decisions, permission and security reviews, and production checks stay with me — moving faster means more to verify.',
           },
           {
             title: 'Spreading AI means moving both users and leadership',
@@ -163,7 +163,7 @@ const en: Content = {
       },
       {
         title: 'Build fast, keep it running',
-        body: 'Using generative AI, I built data platforms for four departments and a four-module ITSM (requests, manuals, FAQ, training videos) in four and a half months, and I run them myself.',
+        body: 'Using generative AI, I built a data platform made of five platforms and a four-module ITSM (requests, manuals, FAQ, training videos) in four and a half months, and I run them myself.',
         proof: ['4.5Months', 'SelfRun'],
       },
       {
@@ -270,13 +270,13 @@ const en: Content = {
         role: 'Solo dev & ops',
         operation: 'Platforms live; run and extended solo',
         diagram: 'platform',
-        screens: ['cns', 'people', 'plan', 'ai'],
-        screensBelow: ['cnsCheck', 'peopleOrders', 'planDist', 'aiEnterprise'],
+        screens: ['cns', 'people', 'plan', 'ai', 'systemUsage'],
+        screensBelow: ['cnsCheck', 'peopleOrders', 'planDist', 'aiEnterprise', 'systemSso'],
         challenge: 'Department data scattered across spreadsheets and email, including compliance records from own and subcontract factories; no change history; HR information that was inconsistent and kept in spreadsheets',
-        solution: 'Four department platforms on one shared core, hourly SAP HR sync, and change history recorded automatically by DB triggers',
+        solution: 'Five platforms (four for departments + an admin console) on one shared core, hourly SAP HR sync, and change history recorded automatically by DB triggers',
         platforms: [
           {
-            name: 'C&S',
+            name: 'Compliance',
             problem: 'Compliance records from own and subcontract factories arrived as image attachments and spreadsheets, checked one by one',
             solution: 'Factories enter data directly; alerts run automatically from that data; AI compliance checks planned next',
             detail:
@@ -309,8 +309,9 @@ const en: Content = {
         roleDetail:
           'Designing, building and running a shared foundation and five department platforms alone. Five React apps each use their own FastAPI module, and every module shares a core of authentication, permissions, common codes, notification rules and i18n, plus PostgreSQL and S3. SAP HR sync and alerts run as hourly jobs outside the user request path.',
         features: [
-          'Four department platforms (C&S / Business Planning / People / AI) plus system admin, on a shared login, permission and common-code base',
-          'C&S: own and subcontract factories enter compliance data directly — factory profiles, document vault with expiry alerts, environment, checklists and audits, a per-factory status dashboard scoped by permission; AI compliance checks planned',
+          'Five platforms (Compliance / Business Planning / People / AI / System) on a shared login, permission and common-code base',
+          'System: one admin console for every platform — platform usage history (who used which screen when, with trends and rankings), common codes per platform, SSO access, external access accounts, platform notification rules and an access-change history',
+          'Compliance: own and subcontract factories enter compliance data directly — factory profiles, document vault with expiry alerts, environment, checklists and audits, a per-factory status dashboard scoped by permission; AI compliance checks planned',
           'Business planning: plan templates once exchanged by email (profit plans, key strategies, expense plans, shared-cost allocation) distributed per round and stage, with submission and review in one place — version checks, review requests and extra-material requests in the system, an organization × stage dashboard, and the data stored for analysis and statistics',
           'People: personnel orders, org chart and HR data moved from spreadsheets to a system linked to SAP HR — org, employees, org chart, orders and company calendar; hires, exits and changes applied automatically; each user’s SAP, PLM and SRM accounts and permissions shown with ERP data on one screen',
           'AI: a company-wide AI dashboard — ChatGPT Enterprise usage, use-case sharing (likes, comments) with per-case savings and ROI, and AI tools used by individual teams registered into the same statistics',
@@ -324,7 +325,7 @@ const en: Content = {
           'Zero-downtime migration of attachments to AWS S3, with signed URLs for access control',
           'The AI module calls the ChatGPT Enterprise Compliance API only from the server to collect data, so the key never reaches the browser',
         ],
-        results: ['4 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
+        results: ['5 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
         roadmap: [
           {

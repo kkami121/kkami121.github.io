@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../../hooks/motion';
 /*
  * Hero 가운데 그래픽: 흩어진 업무 → IT 포털 안의 세 시스템 → SSO 한 번.
  *  · 문의(메일·전화·메신저)        → ITSM
- *  · 부서 요구사항(경영관리·인사·C&S·AI) → 데이터 플랫폼
+ *  · 부서 요구사항(경영관리·인사·Compliance·AI) → 데이터 플랫폼
  *  · 회의실·캘린더·업무 알림         → IT 통합 포털
  * 레인별로 점이 흘러가 시스템이 켜지고, 마지막에 SSO 로 하나로 묶임 (루프).
  * 레인에 마우스를 올리면 루프가 멈추고 그 레인만 강조. 떠나면 처음부터 다시.
@@ -33,13 +33,13 @@ const LANES: Lane[] = [
     sources: [
       { key: 'pie', ko: '경영관리', en: 'Finance' },
       { key: 'idCard', ko: '인사', en: 'HR' },
-      { key: 'shield', ko: 'C&S', en: 'C&S' },
+      { key: 'shield', ko: 'Compliance', en: 'Compliance' },
       { key: 'brain', ko: 'AI', en: 'AI' },
     ],
     ko: '데이터 플랫폼',
     en: 'Data platforms',
-    subKo: '부서별 요구사항 · 4종',
-    subEn: 'per-team needs · 4 platforms',
+    subKo: '플랫폼 5개 · 운영 콘솔 포함',
+    subEn: '5 platforms · admin console incl.',
     glyph: 'data',
   },
   {
@@ -261,8 +261,8 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
 
   const ko = lang === 'ko';
   const label = ko
-    ? '메일·전화·메신저 문의는 ITSM으로, 경영관리·인사·C&S·AI 요구사항은 데이터 플랫폼으로, 회의실·캘린더·업무 알림은 IT 통합 포털로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
-    : 'Requests from email, calls and chat flow into ITSM, finance, HR, C&S and AI needs into data platforms, and rooms, calendar and work alerts into the integrated IT portal — all three behind one SSO login';
+    ? '메일·전화·메신저 문의는 ITSM으로, 경영관리·인사·Compliance·AI 요구사항은 데이터 플랫폼으로, 회의실·캘린더·업무 알림은 IT 통합 포털로 모이고, 세 시스템이 IT 포털의 SSO 한 번으로 묶이는 그림'
+    : 'Requests from email, calls and chat flow into ITSM, finance, HR, compliance and AI needs into data platforms, and rooms, calendar and work alerts into the integrated IT portal — all three behind one SSO login';
 
   return (
     <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={label} className="h-auto w-full max-w-[420px]">
