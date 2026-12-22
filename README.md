@@ -26,7 +26,7 @@ Node.js 20 이상 권장.
 
 - **아카이브 항목 추가**: `archive.items` 에 객체 하나 추가. `category` 는 `work`(실무, Archive 표) / `personal`(개인 프로젝트, Lab 카드), `status` 는 `done` / `wip` / `planned`(준비 중 배지).
 - **데모·GitHub 링크**: 항목에 `links: [{ label: 'Demo', href: 'https://...' }]`.
-- **이력서 PDF**: `public/resume.pdf` 로 넣으면 Hero·Contact 버튼이 동작합니다.
+- **이력서 PDF**: 기본은 숨김. 연락처·생년월일·주소·사진을 뺀 **공개용 PDF**만 `public/resume.pdf` 로 넣고 `profile.ts` 의 `resume` 에 `'/resume.pdf'` 를 적으면 Hero·Contact 버튼이 나타납니다.
 - **대표 프로젝트 화면 이미지**: `public/images/projects/` 에 넣고 해당 프로젝트에 `image: '/images/projects/itsm.png'` 를 지정하면 다이어그램 대신 이미지가 표시됩니다.
 - **다이어그램 수정**: `src/components/diagrams/Diagram.tsx` (SVG, 색은 CSS 변수 사용).
 

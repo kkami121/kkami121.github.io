@@ -12,7 +12,7 @@ export default function Contact() {
     { label: 'GitHub', value: profile.githubLabel, href: profile.github },
     { label: 'Blog', value: profile.blogLabel, href: profile.blog },
     { label: lang === 'ko' ? '이력서' : 'Résumé', value: 'PDF', href: profile.resume },
-  ];
+  ].filter((l) => l.href); // 이력서 경로가 비어 있으면 숨김
 
   return (
     <section ref={ref} id="contact" aria-labelledby="contact-title" className="relative overflow-hidden">

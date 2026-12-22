@@ -42,7 +42,7 @@ export default function Hero() {
     { href: profile.github, label: h.cta.github, Icon: IconGithub },
     { href: profile.blog, label: h.cta.blog, Icon: IconPen },
     { href: profile.resume, label: h.cta.resume, Icon: IconDownload },
-  ];
+  ].filter((l) => l.href); // 이력서 경로가 비어 있으면 버튼 숨김
 
   return (
     <section ref={ref} id="top" aria-labelledby="hero-title" className="relative">
