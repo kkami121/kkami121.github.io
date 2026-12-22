@@ -85,7 +85,7 @@ function GroupLabel({ x, y, children }: { x: number; y: number; children: string
 function Itsm() {
   return (
     <>
-      <Box x={14} y={46} w={96} h={40} label="Portal SSO" sub="JWT · signed link" />
+      <Box x={14} y={46} w={96} h={40} label="Portal SSO" sub="single sign-on" />
       <Box x={14} y={130} w={96} h={40} label="Users" sub="web · mobile" />
       <Box x={14} y={214} w={96} h={40} label="Copilot Agent" sub="ITSM·manual·FAQ PDF" dashed />
       <Box x={128} y={130} w={64} h={40} label="Nginx" />
@@ -233,14 +233,14 @@ function ItsmDetailed() {
 
       {/* ── CLIENT ── */}
       <Box x={90} y={30} w={270} h={48} label="IT 통합 Portal SSO" sub="JWT issue → redirect" />
-      <Box x={380} y={30} w={270} h={48} label="Mail deep link" sub="signed token → auto login" />
+      <Box x={380} y={30} w={270} h={48} label="Mail link" sub="opens the request from the email" />
       <Box x={NX} y={30} w={CW} h={48} label="Recipients" sub="requester · assignee · CC" />
       <Box x={KX} y={30} w={CW} h={48} label="Copilot Agent" sub="M365 · natural-language Q&A" accent />
 
       <Arrow d="M225,78 L225,108" />
       <text x={231} y={96} fontSize="7.5" fill="var(--faint)">JWT</text>
       <Arrow d="M515,78 L515,108" />
-      <text x={521} y={96} fontSize="7.5" fill="var(--faint)">token</text>
+      <text x={521} y={96} fontSize="7.5" fill="var(--faint)">link</text>
 
       {/* ── EDGE ── */}
       <Box x={90} y={112} w={560} h={44} label="Nginx · reverse proxy" sub="static assets · /api proxy · Range (206) pass-through" />
@@ -264,7 +264,7 @@ function ItsmDetailed() {
         MyBatis / JDBC · AWS SDK (S3)
       </text>
 
-      <Box x={90} y={198} w={560} h={30} label="Security filter · JWT verify · signed-link token · role check" />
+      <Box x={90} y={198} w={560} h={30} label="Security filter · authentication · permission check" />
       {mods.map((_, i) => (
         <Arrow key={i} d={`M${colC(i)},228 L${colC(i)},236`} />
       ))}
@@ -389,7 +389,7 @@ function MeetingDetailed() {
       <text x={SX} y={26} fontSize="7.5" letterSpacing="0.1em" fill="var(--faint)">ALSO FLOWS IN FROM</text>
 
       {/* ── 왼쪽: SSO → 회의실 예약 ── */}
-      <Box x={40} y={44} w={190} h={48} label="IT 통합 Portal SSO" sub="the only way in · no separate login" />
+      <Box x={40} y={44} w={190} h={48} label="IT 통합 Portal SSO" sub="one login · no separate sign-in" />
       <Arrow d="M135,92 L135,138" />
       <Node
         x={40}
@@ -468,7 +468,7 @@ function MeetingDetailed() {
           </g>
         );
       })}
-      <Box x={SX} y={356} w={SW} h={30} label="Holidays" sub="9 countries · auto sync" dashed />
+      <Box x={SX} y={356} w={SW} h={30} label="Holidays" sub="overseas entities · auto sync" dashed />
       <Arrow d={`M${SX},371 L${HX + HW + 4},371`} dashed />
 
       {/* 저장 · 범례 */}
@@ -496,7 +496,7 @@ function MeetingDetailed() {
  */
 function PlatformDetailed() {
   const apps = [
-    { label: 'C&S', sub: 'compliance · external ID' },
+    { label: 'C&S', sub: 'factory compliance' },
     { label: 'Planning', sub: 'plan workflow' },
     { label: 'People', sub: 'SAP HR · hourly sync' },
     { label: 'AI', sub: 'Compliance API' },
@@ -600,7 +600,7 @@ function Meeting() {
   return (
     <>
       <GroupLabel x={14} y={26}>IT 통합 PORTAL</GroupLabel>
-      <Box x={14} y={34} w={96} h={40} label="Portal SSO" sub="the only way in" />
+      <Box x={14} y={34} w={96} h={40} label="Portal SSO" sub="single sign-on" />
       <Box x={14} y={92} w={96} h={40} label="Dashboard" sub="calendar · alerts" />
 
       <rect x={136} y={22} width={190} height={196} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
@@ -628,14 +628,14 @@ function Meeting() {
 
 const TITLES: Record<DiagramKey, string> = {
   itsm: 'ITSM architecture: portal SSO and Nginx in front of a Spring Boot app with inquiry, manual, FAQ and video modules; PostgreSQL, asynchronous mail notifications after commit, background file cache.',
-  platform: 'Data platform architecture: employees reach every platform through portal SSO and external IDs reach C&S only; IT admins manage each platform from the System console (codes, access, roles); People pulls from SAP HR and AI from the ChatGPT Enterprise Compliance API; PostgreSQL with trigger-based history and AWS S3.',
-  meeting: 'Room booking, calendar and work alerts inside the integrated IT portal: reached only through portal SSO; bookings appear on the calendar automatically, a reminder sends mail and a work alert 15 minutes before, and the work-alert inbox collects alerts from every IT system such as SRM, PLM, SAP and ITSM.',
+  platform: 'Data platform architecture: employees reach every platform through portal SSO; IT admins manage each platform from the System console (codes, access, roles); People pulls from SAP HR and AI from the ChatGPT Enterprise Compliance API; PostgreSQL with trigger-based history and AWS S3.',
+  meeting: 'Room booking, calendar and work alerts inside the integrated IT portal: reached through portal SSO; bookings appear on the calendar automatically, a reminder sends mail and a work alert 15 minutes before, and the work-alert inbox collects alerts from every IT system such as SRM, PLM, SAP and ITSM.',
 };
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
-  meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter only through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for 9 countries (synced automatically). Everything is stored in PostgreSQL.',
-  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: C&S (also open to external IDs), Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
-  itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO issuing JWT, signed-token mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter verifies JWT and signed-link tokens and checks roles in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up leaver permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
+  meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for the countries of overseas entities (synced automatically). Everything is stored in PostgreSQL.',
+  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: C&S, Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
+  itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO, mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter checks authentication and permissions in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 
 /** 상세 다이어그램이 있는 종류는 모달에서 더 넓은 캔버스로 */

@@ -14,7 +14,7 @@ type Line = { time: string; ko: string; en: string; status: 'ok' | 'sent' | 'dep
 const LINES: Line[] = [
   { time: '00:00', ko: '퇴사자 권한 회수', en: 'Revoke leaver access', status: 'ok' },
   { time: '00:30', ko: '답변완료 문의 PDF 보관', en: 'Archive closed tickets (PDF)', status: 'ok' },
-  { time: '03:00', ko: '공휴일 동기화 · 9개국', en: 'Sync holidays · 9 countries', status: 'ok' },
+  { time: '03:00', ko: '해외 법인 공휴일 동기화', en: 'Sync overseas holidays', status: 'ok' },
   { time: '09:00', ko: '인사 데이터 동기화', en: 'Sync HR data', status: 'ok' },
   { time: '09:00', ko: '마감·만료 알림 발송', en: 'Send due & expiry alerts', status: 'sent' },
   { time: '09:45', ko: '회의 15분 전 알림', en: 'Meeting reminder (15 min)', status: 'sent' },
