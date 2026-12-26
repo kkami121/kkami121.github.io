@@ -87,6 +87,8 @@ export interface ArchiveItem {
   year?: string;
   stack: string[];
   result?: string;
+  /** 저장소 비공개 — 링크 대신 'Private' 표시 */
+  private?: boolean;
   /** 데모·GitHub 등 외부 링크 (없으면 표시 안 함) */
   links?: { label: string; href: string }[];
   /** Lab 카드 미디어 (public/ 기준 경로). .mp4/.webm 이면 영상, 그 외 이미지 */
@@ -145,6 +147,7 @@ export interface Content {
     menu: string;
     sectionNav: string;
     comingSoon: string;
+    privateRepo: string;
     year: string;
     architecture: string;
     targetArchitecture: string;

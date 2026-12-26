@@ -4,7 +4,7 @@ import { usePrefs } from '../../hooks/usePrefs';
 import { prefersReducedMotion, useReveal } from '../../hooks/motion';
 import SectionHeader from '../ui/SectionHeader';
 import Tag from '../ui/Tag';
-import { IconArrowUpRight } from '../ui/Icons';
+import { IconArrowUpRight, IconLock } from '../ui/Icons';
 
 // Lab 에 보여줄 분류 (개인 프로젝트). 항목 순서는 데이터 순서를 따름
 const LAB: Category[] = ['personal'];
@@ -139,7 +139,7 @@ export default function Lab() {
                 </h3>
               </div>
             )}
-            <ul className="grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-9 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => {
                 const planned = item.status === 'planned';
                 return (
@@ -154,6 +154,11 @@ export default function Lab() {
                       {planned ? (
                         <span className="inline-flex h-8 shrink-0 items-center rounded-full border border-dashed border-line-strong px-3 text-xs text-faint">
                           {t.ui.comingSoon}
+                        </span>
+                      ) : item.private ? (
+                        <span className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 text-xs text-muted">
+                          <IconLock width={12} height={12} />
+                          {t.ui.privateRepo}
                         </span>
                       ) : (
                         item.links && item.links.length > 0 && (
