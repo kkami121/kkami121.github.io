@@ -79,7 +79,7 @@ function StackRow({ stack }: { stack: string[] }) {
           aria-label={label}
           title={label}
           onClick={() => setOpen((v) => !v)}
-          className="inline-block cursor-pointer whitespace-nowrap rounded-full border border-line-strong px-2 py-px font-mono text-[0.62rem] leading-4 text-muted transition-colors hover:border-ink hover:text-ink"
+          className="inline-block cursor-pointer whitespace-nowrap pill pill-light px-2 py-px font-mono text-[0.62rem] leading-4 text-muted hover:text-ink"
         >
           {open ? '−' : '…'}
         </button>
@@ -87,10 +87,6 @@ function StackRow({ stack }: { stack: string[] }) {
     </ul>
   );
 }
-
-const BG: Record<string, string> = {
-  personal: 'radial-gradient(120% 90% at 80% 0%, rgba(160,160,255,0.2), transparent 60%)',
-};
 
 function Media({ item, categoryLabel }: { item: ArchiveItem; categoryLabel: string }) {
   if (item.media) {
@@ -103,18 +99,17 @@ function Media({ item, categoryLabel }: { item: ArchiveItem; categoryLabel: stri
         playsInline
         autoPlay={!prefersReducedMotion()}
         controls
-        className="aspect-[16/10] w-full rounded-[var(--radius-card)] bg-card-inner object-cover"
+        className="aspect-[16/10] w-full bg-card-inner object-cover"
       />
     ) : (
-      <img src={item.media} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[var(--radius-card)] bg-card-inner object-cover" />
+      <img src={item.media} alt="" loading="lazy" className="aspect-[16/10] w-full bg-card-inner object-cover" />
     );
   }
   // 미디어가 없을 때의 자리표시
   return (
     <div
       aria-hidden="true"
-      className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line bg-card-inner"
-      style={{ backgroundImage: BG[item.category] }}
+      className="hatched relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden"
     >
       <span className="font-mono text-5xl text-faint">{GLYPH[item.category]}</span>
       <span className="label absolute left-4 top-4">{categoryLabel}</span>
@@ -144,12 +139,14 @@ export default function Lab() {
                 </h3>
               </div>
             )}
-            <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => {
                 const planned = item.status === 'planned';
                 return (
                   <li key={item.id} data-reveal className="flex flex-col">
-                    <Media item={item} categoryLabel={t.archive.categories[item.category]} />
+                    <div className="card p-2">
+                      <Media item={item} categoryLabel={t.archive.categories[item.category]} />
+                    </div>
                     <div className="mt-6 flex items-start justify-between gap-3">
                       <h4 className="min-w-0 truncate text-lg font-semibold leading-8 tracking-tight" title={item.title}>
                         {item.title}
@@ -167,7 +164,7 @@ export default function Lab() {
                                 href={l.href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex h-8 items-center gap-1 rounded-full border border-line-strong px-3 text-xs font-medium transition-colors hover:border-ink"
+                                className="inline-flex h-8 items-center gap-1 pill px-3 text-xs font-medium"
                               >
                                 {l.label} <IconArrowUpRight width={13} height={13} />
                                 <span className="sr-only"> — {item.title}</span>

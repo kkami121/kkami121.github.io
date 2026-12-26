@@ -14,7 +14,7 @@ export default function Stack() {
       <div className="space-y-14">
         {s.tiers.map((tier, i) => (
           <div key={tier.name} data-reveal>
-            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pb-4">
+            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-dashed border-line-strong pb-4">
               <h3 className="text-xl font-semibold tracking-tight">{tier.name}</h3>
               <p className="text-sm text-muted">{tier.caption}</p>
               {i === 0 && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 rounded-full bg-accent" />}
@@ -31,8 +31,8 @@ export default function Stack() {
                   <li key={item} className="group flex w-[72px] flex-col items-center text-center">
                     <span
                       aria-hidden="true"
-                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors group-hover:border-ink ${
-                        i === 0 ? 'border-line-strong bg-card text-ink' : 'border-line bg-card/60 text-muted'
+                      className={`flex h-14 w-14 items-center justify-center tile ${
+                        i === 0 ? 'text-ink' : 'pill-light text-muted'
                       }`}
                     >
                       {icon?.kind === 'logo' ? (

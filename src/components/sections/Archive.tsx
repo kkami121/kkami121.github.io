@@ -25,8 +25,8 @@ export default function Archive() {
   const cols = 'md:grid-cols-[56px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)]';
 
   const chip = (active: boolean) =>
-    `h-10 px-4 rounded-full border text-sm font-medium transition-colors inline-flex items-center gap-2 ${
-      active ? 'border-ink bg-ink text-bg' : 'border-line-strong text-muted hover:border-ink hover:text-ink'
+    `h-10 px-4 pill text-sm font-medium inline-flex items-center gap-2 ${
+      active ? 'pill-ink' : 'text-muted hover:text-ink'
     }`;
 
   return (
@@ -46,7 +46,7 @@ export default function Archive() {
         </div>
 
         {/* 표 머리 (데스크톱) */}
-        <div aria-hidden="true" className={`hidden md:grid ${cols} gap-6 border-b border-line-strong pb-3 label`}>
+        <div aria-hidden="true" className={`hidden md:grid ${cols} gap-6 border-b-2 border-ink pb-3 label`}>
           <span>{t.ui.archiveCols.no}</span>
           <span>{t.ui.archiveCols.project}</span>
           <span>{t.ui.archiveCols.org}</span>
@@ -62,7 +62,7 @@ export default function Archive() {
               <li
                 key={item.id}
                 data-reveal
-                className={`grid ${cols} gap-x-6 gap-y-2 border-b border-line py-5 md:py-6 transition-colors hover:bg-card/60`}
+                className={`grid ${cols} gap-x-6 gap-y-2 border-b border-dashed border-line-strong py-5 md:py-6 transition-colors hover:bg-card/60`}
               >
                 <span className="font-mono text-sm text-faint">/{no}</span>
 

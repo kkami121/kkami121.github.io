@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createTimeline, stagger, svg, utils, type Timeline } from 'animejs';
 import type { Lang } from '../../data/types';
 import { prefersReducedMotion } from '../../hooks/motion';
+import SkRect from '../sketch/SkRect';
 
 /*
  * Hero 가운데 그래픽: 흩어진 업무 → IT 포털 안의 세 시스템 → SSO 한 번.
@@ -267,21 +268,21 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
   return (
     <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={label} className="h-auto w-full max-w-[420px]">
       {/* ── IT 포털 ── */}
-      <rect x={PORTAL.x} y={PORTAL.y} width={PORTAL.w} height={PORTAL.h} rx={18} fill="var(--surface)" stroke="var(--line-strong)" />
+      <SkRect x={PORTAL.x} y={PORTAL.y} w={PORTAL.w} h={PORTAL.h} fill="var(--surface)" stroke="var(--sk-line)" />
       <line x1={PORTAL.x} x2={PORTAL.x + PORTAL.w} y1={PORTAL.y + HEAD_H} y2={PORTAL.y + HEAD_H} stroke="var(--line)" />
       <text x={PORTAL.x + 16} y={PORTAL.y + 21.5} fontSize="10" fontWeight="600" fill="var(--ink)">
         {ko ? 'IT 포털' : 'IT Portal'}
       </text>
       {/* SSO 배지: 꺼진 상태 + 켜진 상태 */}
       <g style={{ color: 'var(--faint)' }}>
-        <rect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} width={98} height={18} rx={9} fill="var(--card)" stroke="var(--line)" />
+        <SkRect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} w={98} h={18} fill="var(--card)" stroke="var(--line-strong)" />
         <Glyph kind="lock" x={PORTAL.x + PORTAL.w - 101} y={PORTAL.y + 12.5} size={8} />
         <text x={PORTAL.x + PORTAL.w - 88} y={PORTAL.y + 20} fontSize="7.5" fill="var(--faint)" fontFamily="var(--font-mono)">
           SSO · ONE LOGIN
         </text>
       </g>
       <g data-sso opacity={0} style={{ color: 'var(--accent)' }}>
-        <rect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} width={98} height={18} rx={9} fill="var(--accent-soft)" stroke="var(--accent)" />
+        <SkRect x={PORTAL.x + PORTAL.w - 110} y={PORTAL.y + 8} w={98} h={18} fill="var(--accent-soft)" stroke="var(--accent)" />
         <Glyph kind="lock" x={PORTAL.x + PORTAL.w - 101} y={PORTAL.y + 12.5} size={8} />
         <text x={PORTAL.x + PORTAL.w - 88} y={PORTAL.y + 20} fontSize="7.5" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-mono)">
           SSO · ONE LOGIN
@@ -315,7 +316,7 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
               const y = chipY(l, i);
               return (
                 <g key={`s${i}`} data-src={l} opacity={0.5} style={{ color: 'var(--muted)' }}>
-                  <rect x={CHIP.x} y={y} width={CHIP.w} height={chipH(l)} rx={9} fill="var(--card)" stroke="var(--line-strong)" />
+                  <SkRect x={CHIP.x} y={y} w={CHIP.w} h={chipH(l)} fill="var(--card)" stroke="var(--sk-line)" />
                   <Glyph kind={s.key} x={CHIP.x + 9} y={y + (chipH(l) - 16) / 2} />
                   <text x={CHIP.x + 31} y={y + chipH(l) / 2 + 4} fontSize="9" fill="var(--muted)">
                     {s[lang]}
@@ -326,7 +327,7 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
 
             {/* 시스템 타일: 꺼진 상태 */}
             <g style={{ color: 'var(--faint)' }}>
-              <rect x={TILE.x} y={ty} width={TILE.w} height={TILE.h} rx={14} fill="var(--card)" stroke="var(--line)" />
+              <SkRect x={TILE.x} y={ty} w={TILE.w} h={TILE.h} fill="var(--card)" stroke="var(--line-strong)" />
               <Glyph kind={lane.glyph} x={TILE.x + 14} y={ty + 16} />
               <text x={TILE.x + 14} y={ty + 56} fontSize="13" fontWeight="600" fill="var(--faint)">
                 {lane[lang]}
@@ -337,7 +338,7 @@ export default function HubGraphic({ lang }: { lang: Lang }) {
             </g>
             {/* 시스템 타일: 켜진 상태 */}
             <g data-lit opacity={0} style={{ color: 'var(--accent)', transformBox: 'fill-box', transformOrigin: 'center' }}>
-              <rect x={TILE.x} y={ty} width={TILE.w} height={TILE.h} rx={14} fill="var(--accent-soft)" stroke="var(--accent)" />
+              <SkRect x={TILE.x} y={ty} w={TILE.w} h={TILE.h} fill="var(--accent-soft)" stroke="var(--accent)" />
               <Glyph kind={lane.glyph} x={TILE.x + 14} y={ty + 16} />
               <circle cx={TILE.x + TILE.w - 16} cy={ty + 16} r={3.5} fill="var(--accent)" />
               <text x={TILE.x + 14} y={ty + 56} fontSize="13" fontWeight="600" fill="var(--ink)">

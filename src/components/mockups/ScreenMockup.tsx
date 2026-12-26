@@ -1381,9 +1381,11 @@ interface Props {
   decorative?: boolean;
   /**
    * 기획 스케치 모드: 목업의 박스를 펜으로 따라 그린 뒤 손글씨 메모를 붙이고,
-   * 그 위로 실제 화면이 채워지고 메모 옆에 체크(반영됨). 한 번 재생 후 완성 상태로 멈춤.
+   * 그 안으로 화면 내용이 채워지고 메모 옆에 체크(반영됨). 펜 선은 남아 완성본도 스케치로 보임.
    */
   sketch?: boolean;
+  /** 아직 화면에 들어오기 전: 빈 종이만 보이고 내용은 숨김 */
+  pending?: boolean;
   /** 스케치 시작 지연(ms). 여러 목업을 차례로 재생할 때 사용 */
   sketchDelay?: number;
   /** 스케치 과정 없이 실제 화면 위에 메모만 그려 넣음 (카드 캐러셀용) */
@@ -1393,7 +1395,7 @@ interface Props {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-export default function ScreenMockup({ kind, lang, active = true, decorative = false, sketch = false, sketchDelay = 0, annotate = false, className = '' }: Props) {
+export default function ScreenMockup({ kind, lang, active = true, decorative = false, sketch = false, pending = false, sketchDelay = 0, annotate = false, className = '' }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   const uid = useId().replace(/:/g, '');
   const clipId = `clip-${uid}`;
@@ -1405,22 +1407,18 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
     const root = ref.current;
     if (!sketch || !root || !active) return;
     const real = root.querySelector<SVGGElement>('[data-real]')!;
+    const realWipe = root.querySelector<SVGRectElement>('[data-real-wipe]')!;
     const layer = root.querySelector<SVGGElement>('[data-sketch]')!;
     const wipes = [...root.querySelectorAll<SVGRectElement>('[data-wipe]')];
     const marks = [...root.querySelectorAll<SVGPathElement>('[data-mark]')];
     const checks = [...root.querySelectorAll<SVGPathElement>('[data-check]')];
-
-    if (prefersReducedMotion()) {
-      wipes.forEach((w) => w.setAttribute('width', w.dataset.w!));
-      return;
-    }
 
     // 목업의 박스를 읽어 손그림 선으로 따라 그림 (작은 장식·배경 전체는 제외)
     const boxes = [...real.querySelectorAll<SVGRectElement>('rect')]
       .map((r) => ({ x: +r.getAttribute('x')!, y: +r.getAttribute('y')!, w: +r.getAttribute('width')!, h: +r.getAttribute('height')! }))
       .filter((b) => b.w >= 20 && b.h >= 9 && !(b.w >= 470 && b.h >= 290))
       .sort((a, b) => b.w * b.h - a.w * a.h)
-      .slice(0, 28)
+      .slice(0, 40)
       .sort((a, b) => a.x - b.x || a.y - b.y);
     const strokes = boxes.map((b, i) => {
       const path = document.createElementNS(SVG_NS, 'path');
@@ -1434,20 +1432,20 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
     const noteMarks = wipes.map((_, i) => svg.createDrawable(marks.filter((m) => m.dataset.note === String(i))));
     const drawChecks = svg.createDrawable(checks);
     utils.set([...drawStrokes, ...noteMarks.flat(), ...drawChecks], { draw: '0 0' });
-    utils.set(real, { opacity: 0 });
-    utils.set(layer, { opacity: 1 });
+    utils.set(realWipe, { width: 0 });
 
-    const tl = createTimeline({ defaults: { ease: 'inOutSine' }, delay: 300 + sketchDelay });
-    tl.add(drawStrokes, { draw: ['0 0', '0 1'], duration: 420, delay: stagger(45) });
-    wipes.forEach((w, i) => {
-      tl.add(noteMarks[i], { draw: ['0 0', '0 1'], duration: 420, delay: stagger(120) }, i === 0 ? '+=150' : '+=100').add(
-        w,
-        { width: [0, Number(w.dataset.w)], duration: 650, ease: 'linear' },
-        '-=250',
-      );
+    // 왼쪽 → 오른쪽: 상자의 가로 위치가 곧 펜을 대는 시각. 내용은 펜을 뒤따라 드러나고 메모가 마지막
+    const SWEEP = 650;
+    const tl = createTimeline({ defaults: { ease: 'outSine' }, delay: 100 + sketchDelay });
+    drawStrokes.forEach((d, i) => tl.add(d, { draw: ['0 0', '0 1'], duration: 300 }, (boxes[i].x / 480) * SWEEP));
+    tl.add(realWipe, { width: [0, 480], duration: SWEEP + 100, ease: 'linear' }, 200);
+    // 메모도 왼쪽 것부터, 앞 메모가 끝나기 전에 이어서
+    const order = wipes.map((_, i) => i).sort((m, n) => +wipes[m].getAttribute('x')! - +wipes[n].getAttribute('x')!);
+    order.forEach((n, k) => {
+      const at = SWEEP + 200 + k * 180;
+      tl.add(noteMarks[n], { draw: ['0 0', '0 1'], duration: 260 }, at).add(wipes[n], { width: [0, Number(wipes[n].dataset.w)], duration: 300, ease: 'linear' }, at + 100);
     });
-    tl.add(layer, { opacity: [1, 0.15], duration: 800, ease: 'outQuad' }, '+=450').add(real, { opacity: [0, 1], duration: 700, ease: 'outQuad' }, '<<');
-    if (checks.length) tl.add(drawChecks, { draw: ['0 0', '0 1'], duration: 260, ease: 'outQuad', delay: stagger(200) }, '+=100');
+    if (checks.length) tl.add(drawChecks, { draw: ['0 0', '0 1'], duration: 180, ease: 'outQuad', delay: stagger(80) });
 
     return () => {
       tl.revert();
@@ -1511,7 +1509,11 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x={0} y={0} width={480} height={300} rx={10} />
+          <rect x={0} y={0} width={480} height={300} />
+        </clipPath>
+        {/* 화면 내용을 좌 → 우로 드러내는 가림막 */}
+        <clipPath id={`${uid}-real`}>
+          <rect data-real-wipe x={0} y={0} width={480} height={300} />
         </clipPath>
         {notes.map((n, i) => (
           <clipPath key={i} id={`${uid}-note-${i}`}>
@@ -1519,15 +1521,15 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
           </clipPath>
         ))}
       </defs>
-      <g clipPath={`url(#${clipId})`}>
+      <g clipPath={`url(#${clipId})`} visibility={pending ? 'hidden' : undefined}>
         <rect x={0} y={0} width={480} height={300} fill={S.bg} />
-        <g data-real>
+        <g data-real clipPath={`url(#${uid}-real)`}>
           <Screen lang={lang} />
         </g>
         {notes.length > 0 && (
           <>
             {/* 펜 스케치 (선은 effect 에서 목업 박스를 읽어 생성) */}
-            {sketch && <g data-sketch fill="none" stroke="var(--muted)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.15} />}
+            {sketch && <g data-sketch fill="none" stroke="var(--sk-line)" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" />}
             {/* 손글씨 메모 */}
             <g fill="none" stroke={S.accent} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               {notes.map((n, i) => (
@@ -1547,7 +1549,7 @@ export default function ScreenMockup({ kind, lang, active = true, decorative = f
           </>
         )}
       </g>
-      <rect x={0.5} y={0.5} width={479} height={299} rx={10} fill="none" stroke={S.strong} />
+      <path d={roughRect(2, 2, 476, 296, 11)} fill="none" stroke="var(--sk-line)" strokeWidth={1.2} strokeLinecap="round" />
     </svg>
   );
 }

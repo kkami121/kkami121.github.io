@@ -12,7 +12,7 @@ export default function Timeline() {
   return (
     <section ref={ref} id="timeline" aria-labelledby="timeline-title" className="mx-auto max-w-6xl px-5 pt-9 pb-7 md:px-10 md:pt-[50px] md:pb-10">
       <SectionHeader id="timeline" index="08" label={tl.label} title={tl.title} />
-      <ol className="relative ml-1.5 border-l border-line-strong">
+      <ol className="border-l border-line-strong relative ml-1.5">
         {tl.items.map((item) => {
           const major = item.kind === 'work' || item.kind === 'intern';
           return (
@@ -20,7 +20,7 @@ export default function Timeline() {
               <span
                 aria-hidden="true"
                 className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border ${
-                  item.kind === 'work' ? 'border-accent bg-accent' : major ? 'border-ink bg-bg' : 'border-line-strong bg-bg'
+                  item.kind === 'work' ? 'border-accent bg-accent' : major ? 'border-ink bg-bg' : 'border-faint bg-bg'
                 }`}
               />
               <div className="grid gap-1 md:grid-cols-[200px_1fr] md:gap-8">

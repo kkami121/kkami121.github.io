@@ -43,7 +43,7 @@ export default function Header() {
   const active = SECTION_TO_NAV[useActiveSection(Object.keys(SECTION_TO_NAV))];
 
   const round =
-    'inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-pill backdrop-blur-md hover:border-ink transition-colors';
+    'inline-flex h-11 w-11 items-center justify-center pill pill-paper';
 
   return (
     <>
@@ -67,7 +67,7 @@ export default function Header() {
         <div className="pointer-events-auto flex items-center gap-2">
           <nav
             aria-label="Primary"
-            className="rounded-full border border-line-strong bg-pill p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md"
+            className="pill pill-paper p-1.5"
           >
             <ul className="flex items-center">
               {t.nav.map((n) => {
@@ -80,7 +80,7 @@ export default function Header() {
                       aria-current={isActive ? 'true' : undefined}
                       aria-label={n.label}
                       className={`flex h-9 items-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors sm:px-2.5 xl:px-3.5 ${
-                        isActive ? 'bg-pill-active text-ink' : 'text-muted hover:text-ink'
+                        isActive ? 'tint text-ink' : 'text-muted hover:text-ink'
                       }`}
                     >
                       <Icon />
@@ -96,7 +96,7 @@ export default function Header() {
           {/* 연락하기: 내비 알약과 같은 높이(50px), 흰색 계열 */}
           <a
             href="#contact"
-            className="inline-flex h-[50px] min-w-[50px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold shadow-[0_8px_30px_rgba(0,0,0,0.25)] border border-line-strong bg-white text-neutral-900 transition-colors hover:bg-neutral-200 max-sm:px-0"
+            className="inline-flex h-[50px] min-w-[50px] items-center justify-center gap-2 pill pill-ink px-5 text-sm font-semibold max-sm:px-0"
           >
             <IconMail width={18} height={18} />
             <span className="max-sm:sr-only">{t.ui.contactCta}</span>

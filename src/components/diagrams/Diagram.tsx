@@ -1,5 +1,7 @@
-import { createContext, useContext, useId } from 'react';
+import { createContext, useContext, useId, useRef } from 'react';
+import { useDrawIn } from '../sketch/useDrawIn';
 import type { DiagramKey } from '../../data/types';
+import SkRect from '../sketch/SkRect';
 
 // 페이지에 다이어그램이 여러 개 있어도 marker id 가 겹치지 않도록
 const IdCtx = createContext('d');
@@ -24,15 +26,14 @@ interface BoxProps {
 function Box({ x, y, w, h, label, sub, accent, dashed }: BoxProps) {
   return (
     <g>
-      <rect
+      <SkRect
         x={x}
         y={y}
-        width={w}
-        height={h}
-        rx={4}
+        w={w}
+        h={h}
         fill={accent ? 'var(--accent-soft)' : 'var(--surface)'}
-        stroke={accent ? 'var(--accent)' : 'var(--line-strong)'}
-        strokeDasharray={dashed ? '4 3' : undefined}
+        stroke={accent ? 'var(--accent)' : 'var(--sk-line)'}
+        dash={dashed ? '4 3' : undefined}
       />
       <text x={x + w / 2} y={y + h / 2 + (sub ? -3 : 4)} textAnchor="middle" fontSize="10" fill="var(--ink)">
         {label}
@@ -50,6 +51,7 @@ function Arrow({ d, accent, dashed }: { d: string; accent?: boolean; dashed?: bo
   const id = useContext(IdCtx);
   return (
     <path
+      data-pen
       d={d}
       fill="none"
       stroke={accent ? 'var(--accent)' : 'var(--line-strong)'}
@@ -90,7 +92,7 @@ function Itsm() {
       <Box x={14} y={214} w={96} h={40} label="Copilot Agent" sub="ITSM·manual·FAQ PDF" dashed />
       <Box x={128} y={130} w={64} h={40} label="Nginx" />
 
-      <rect x={212} y={22} width={156} height={256} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={212} y={22} w={156} h={256} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={222} y={38}>SPRING BOOT</GroupLabel>
       <Box x={222} y={48} w={136} h={44} label="ITSM Inquiry" sub="submit→accept→answer · cc" accent />
       <Box x={222} y={102} w={136} h={44} label="Manuals" sub="PDFBox · Range stream" />
@@ -132,15 +134,14 @@ interface NodeProps {
 function Node({ x, y, w, h, title, lines = [], accent, dashed }: NodeProps) {
   return (
     <g>
-      <rect
+      <SkRect
         x={x}
         y={y}
-        width={w}
-        height={h}
-        rx={4}
+        w={w}
+        h={h}
         fill={accent ? 'var(--accent-soft)' : 'var(--surface)'}
-        stroke={accent ? 'var(--accent)' : 'var(--line-strong)'}
-        strokeDasharray={dashed ? '4 3' : undefined}
+        stroke={accent ? 'var(--accent)' : 'var(--sk-line)'}
+        dash={dashed ? '4 3' : undefined}
       />
       <text x={x + 10} y={y + 17} fontSize="10.5" fontWeight="600" fill="var(--ink)">
         {title}
@@ -249,9 +250,9 @@ function ItsmDetailed() {
       <Box x={KX} y={112} w={CW} h={44} label="SharePoint" sub="ITSM · manual · FAQ PDF" accent />
 
       {/* ── APP: Spring Boot ── */}
-      <rect x={84} y={172} width={572} height={166} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={84} y={172} w={572} h={166} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={96} y={189}>SPRING BOOT · JAVA 17 · MYBATIS</GroupLabel>
-      <rect x={672} y={172} width={322} height={166} rx={6} fill="none" stroke="var(--line-strong)" strokeDasharray="4 3" />
+      <SkRect x={672} y={172} w={322} h={166} fill="none" stroke="var(--sk-line)" dash="4 3" />
       <GroupLabel x={682} y={332}>BACKGROUND JOBS</GroupLabel>
 
       <Arrow d="M370,156 L370,194" />
@@ -321,7 +322,7 @@ function ItsmDetailed() {
       {step(184, 2, '3 PDFs')}
       {step(100, 3, 'knowledge source')}
 
-      <rect x={84} y={396} width={916} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={84} y={396} w={916} h={84} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={96} y={409}>SHARED DATA LAYER — ITSM · MANUAL · FAQ · VIDEO</GroupLabel>
       <Node
         x={96}
@@ -515,7 +516,7 @@ function PlatformDetailed() {
       ))}
 
       {/* ── 부서별 플랫폼 + 공통 기반 ── */}
-      <rect x={40} y={84} width={944} height={84} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={40} y={84} w={944} h={84} fill="none" stroke="var(--accent)" dash="2 3" />
       {apps.map((a, i) => (
         <Box key={a.label} x={ax(i)} y={102} w={124} h={42} label={a.label} sub={a.sub} accent={!a.planned} dashed={a.planned} />
       ))}
@@ -525,7 +526,7 @@ function PlatformDetailed() {
       <text x={520} y={185} fontSize="7.5" fill="var(--faint)">data · attachments</text>
 
       {/* ── 통합 DB + 파일 저장소 ── */}
-      <rect x={40} y={196} width={944} height={100} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={40} y={196} w={944} h={100} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={52} y={212}>INTEGRATED DB + FILE STORE</GroupLabel>
       <Node x={52} y={222} w={300} h={62} title="PostgreSQL" lines={['work data · trigger-based change history', 'document index · security level']} accent />
       <Arrow d="M352,253 L360,253" dashed />
@@ -577,7 +578,7 @@ function Platform() {
         <Arrow key={a} d={`M${55 + i * 92},74 L${55 + i * 92},104`} />
       ))}
 
-      <rect x={14} y={108} width={450} height={70} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={14} y={108} w={450} h={70} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={24} y={124}>FASTAPI · SHARED CORE</GroupLabel>
       <Box x={24} y={132} w={104} h={36} label="Auth · RBAC" />
       <Box x={136} y={132} w={104} h={36} label="Common codes" />
@@ -603,7 +604,7 @@ function Meeting() {
       <Box x={14} y={34} w={96} h={40} label="Portal SSO" sub="single sign-on" />
       <Box x={14} y={92} w={96} h={40} label="Dashboard" sub="calendar · alerts" />
 
-      <rect x={136} y={22} width={190} height={196} rx={6} fill="none" stroke="var(--accent)" strokeDasharray="2 3" />
+      <SkRect x={136} y={22} w={190} h={196} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={146} y={38}>SPRING MVC · JSP</GroupLabel>
       <Box x={146} y={46} w={170} h={36} label="Factory › Zone › Room" />
       <Box x={146} y={90} w={170} h={36} label="Booking" sub="regular·buyer·recurring" accent />
@@ -663,11 +664,14 @@ export default function Diagram({
   detailed?: boolean;
 }) {
   const id = useId().replace(/:/g, '');
+  const ref = useRef<SVGSVGElement>(null);
   const useDetailed = detailed && hasDetailedDiagram(kind);
+  useDrawIn(ref, [kind, useDetailed]);
   const label = useDetailed ? DETAILED_TITLES[kind] : TITLES[kind];
   return (
     <IdCtx.Provider value={id}>
     <svg
+      ref={ref}
       viewBox={useDetailed ? DETAILED_VIEWBOX[kind] : '0 0 480 300'}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : label}

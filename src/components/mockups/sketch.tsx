@@ -37,8 +37,8 @@ export function roughRect(x: number, y: number, w: number, h: number, seed: numb
   return [
     roughLine(x, y, x + w, y, seed),
     roughLine(x + w, y, x + w, y + h, seed + 1),
-    roughLine(x + w, y + h, x, y + h, seed + 2),
-    roughLine(x, y + h, x, y, seed + 3),
+    roughLine(x, y + h, x + w, y + h, seed + 2),
+    roughLine(x, y, x, y + h, seed + 3),
   ].join(' ');
 }
 

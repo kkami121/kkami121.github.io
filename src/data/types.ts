@@ -65,7 +65,7 @@ export interface FeaturedProject {
   challenge: string;
   solution: string;
   /** 여러 플랫폼을 묶은 프로젝트: 플랫폼별 문제 → 해결 (카드·상세보기에서 나눠 표시) */
-  platforms?: { name: string; problem: string; solution: string; detail: string }[];
+  platforms?: { name: string; problem?: string; solution: string; detail: string }[];
   problem: string;
   roleDetail: string;
   features: string[];
@@ -73,6 +73,7 @@ export interface FeaturedProject {
   results: string[];
   stack: string[];
   /** 확장 예정: 카드에는 title·short, 상세보기에는 detail(설계 의도)까지 */
+  roadmapTitle?: string;
   roadmap?: { title: string; short: string; detail: string }[];
 }
 

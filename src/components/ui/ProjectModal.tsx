@@ -72,18 +72,18 @@ export default function ProjectModal({ project, onClose }: Props) {
         // 배경(::backdrop) 클릭 시 닫기
         if (e.target === ref.current) ref.current?.close();
       }}
-      className="m-auto overscroll-contain max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] rounded-[var(--radius-card)] border border-line-strong bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="m-auto overscroll-contain max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] border-2 border-ink bg-bg p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       {project && (
         <article className="relative">
-          <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg/95 backdrop-blur px-5 md:px-8 py-3">
+          <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-ink bg-bg px-5 md:px-8 py-3">
             <span className="label">
               /{project.no} ::: {project.org}
             </span>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="inline-flex h-9 items-center rounded-full border border-line-strong px-4 text-sm font-medium transition-colors hover:border-ink"
+              className="inline-flex h-9 items-center pill px-4 text-sm font-medium"
             >
               {t.ui.close} ✕
             </button>
@@ -99,8 +99,8 @@ export default function ProjectModal({ project, onClose }: Props) {
               {project.operation && <> ::: {project.operation}</>}
             </p>
 
-            <figure className="mt-8 rounded-[var(--radius-card)] bg-card p-3 md:p-5">
-              <div className="rounded-[var(--radius-inner)] bg-card-inner p-3 md:p-5">
+            <figure className="card mt-8 p-3 md:p-5">
+              <div className="p-1 md:p-3">
               {project.image ? (
                 <img src={project.image} alt="" className="w-full rounded" loading="lazy" />
               ) : hasDetailedDiagram(project.diagram) ? (
@@ -118,16 +118,17 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             {/* 확장 예정 항목별 설계 의도 (그림의 점선 부분) */}
             {project.roadmap && (
-              <div className="mt-4">
-                <p className="flex items-center gap-2 px-1">
+              <div className="mt-4 border border-dashed border-line-strong p-5 md:p-7">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span className="inline-flex items-center rounded-[3px] border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[0.65rem] font-medium uppercase tracking-wider text-faint">{d.roadmap}</span>
+                  {project.roadmapTitle && <span className="font-semibold tracking-tight">{project.roadmapTitle}</span>}
                 </p>
-                <ol className="mt-3 grid gap-3 md:grid-cols-3">
+                <ol className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
                   {project.roadmap.map((r, i) => (
-                    <li key={r.title} className="rounded-[var(--radius-inner)] border border-dashed border-line-strong p-5">
-                      <p className="font-mono text-xs text-faint">0{i + 1}</p>
-                      <h3 className="mt-1 font-semibold">{r.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{r.detail}</p>
+                    <li key={r.title} className="relative">
+                      {i > 0 && <span aria-hidden="true" className="absolute -left-6 top-0 text-sm text-faint max-lg:hidden">→</span>}
+                      <h3 className="text-sm font-semibold">{r.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.detail}</p>
                     </li>
                   ))}
                 </ol>
@@ -176,7 +177,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               <h3 className="label pt-1 max-md:mt-7">05 — {d.results}</h3>
               <ul className="flex flex-wrap gap-2">
                 {project.results.map((r) => (
-                  <li key={r} className="rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
+                  <li key={r} className="tint px-3 py-1.5 text-sm font-semibold text-accent-strong">
                     {r}
                   </li>
                 ))}

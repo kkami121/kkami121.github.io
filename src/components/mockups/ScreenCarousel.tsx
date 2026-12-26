@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Lang, ScreenKey } from '../../data/types';
 import { prefersReducedMotion } from '../../hooks/motion';
 import ScreenMockup, { SCREEN_CAPTIONS } from './ScreenMockup';
@@ -23,15 +23,31 @@ export default function ScreenCarousel({ screens, lang, below, interval = 7000 }
   };
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  // 화면에 들어왔을 때 비로소 그리기 시작
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        io.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (paused || screens.length < 2 || prefersReducedMotion()) return;
+    if (!inView || paused || screens.length < 2 || prefersReducedMotion()) return;
     const id = window.setInterval(() => setIdx((i) => (i + 1) % screens.length), interval);
     return () => window.clearInterval(id);
-  }, [paused, screens.length, interval]);
+  }, [inView, paused, screens.length, interval]);
 
   return (
     <div
+      ref={ref}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -44,9 +60,9 @@ export default function ScreenCarousel({ screens, lang, below, interval = 7000 }
             className={`transition-opacity duration-700 ${i === 0 ? 'relative' : 'absolute inset-0'} ${i === idx ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden={i !== idx}
           >
-            <ScreenMockup kind={s} lang={lang} active={i === idx} decorative={i !== idx} annotate />
+            <ScreenMockup kind={s} lang={lang} active={inView && i === idx} pending={!inView} decorative={i !== idx} sketch />
             {below?.[i] && (
-              <ScreenMockup kind={below[i]} lang={lang} active={i === idx} decorative={i !== idx} annotate className="mt-3" />
+              <ScreenMockup kind={below[i]} lang={lang} active={inView && i === idx} pending={!inView} decorative={i !== idx} sketch sketchDelay={350} className="mt-3" />
             )}
           </div>
         ))}

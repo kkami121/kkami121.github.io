@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f4f2ec" />
     <title>박귀열 — 풀스택 개발자 포트폴리오</title>
     <meta name="description" content="현업 옆에서 문제를 정의하고 기획부터 운영까지 끝까지 책임지는 풀스택 개발자 박귀열의 포트폴리오. Java·Spring 백엔드, ITSM, 데이터 플랫폼, 업무 자동화." />
     <meta property="og:title" content="박귀열 — 풀스택 개발자 포트폴리오" />
@@ -20,8 +20,8 @@
       // 첫 페인트 전에 테마·언어 적용 (깜빡임 방지)
       (function () {
         try {
-          // 기본은 다크, 사용자가 직접 바꾼 경우에만 저장값 사용
-          var t = localStorage.getItem('theme') || 'dark';
+          // 기본은 라이트(종이). 이전 디자인이 'theme' 에 자동 저장한 값은 쓰지 않도록 키를 분리
+          var t = localStorage.getItem('sketch-theme') || 'light';
           document.documentElement.dataset.theme = t;
           var l = localStorage.getItem('lang');
           if (l === 'en') document.documentElement.lang = 'en';

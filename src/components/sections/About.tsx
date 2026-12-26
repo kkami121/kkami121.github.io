@@ -18,9 +18,9 @@ export default function About() {
             </p>
           ))}
         </div>
-        <dl data-reveal className="self-start rounded-[var(--radius-card)] bg-card p-2">
+        <dl data-reveal className="self-start card p-2">
           {a.facts.map((f, i) => (
-            <div key={f.k} className={`grid grid-cols-[88px_1fr] gap-4 px-5 py-4 ${i > 0 ? 'border-t border-line' : ''}`}>
+            <div key={f.k} className={`grid grid-cols-[88px_1fr] gap-4 px-5 py-4 ${i > 0 ? 'border-t border-dashed border-line-strong' : ''}`}>
               <dt className="label pt-0.5">{f.k}</dt>
               <dd className="text-sm font-medium">{f.v}</dd>
             </div>

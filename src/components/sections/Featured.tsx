@@ -40,20 +40,20 @@ export default function Featured() {
                 </p>
               </header>
 
-              <div data-reveal className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+              <div data-reveal className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
                 {/* 미디어 카드 */}
-                <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card p-3 md:p-5">
+                <div className="card flex min-w-0 flex-col p-3 md:p-5">
                   {p.screens?.length ? (
                     // 실제 화면을 단순화한 목업이 자동으로 넘어감
                     <ScreenCarousel screens={p.screens} below={p.screensBelow} lang={lang} />
                   ) : (
-                    <div className="rounded-[var(--radius-inner)] bg-card-inner/95 p-3 md:p-5">
+                    <div className="p-3 md:p-5">
                       {p.image ? <img src={p.image} alt="" className="w-full rounded-lg" loading="lazy" /> : <Diagram kind={p.diagram} decorative />}
                     </div>
                   )}
                   {/* 확장 예정 — 화면 목업 아래, 운영 중인 내용과 구분되도록 점선 */}
                   {p.roadmap && (
-                    <div className="mt-3 rounded-[var(--radius-inner)] border border-dashed border-line-strong px-4 py-3 md:px-5">
+                    <div className="mt-4 border border-dashed border-line-strong px-4 py-3 md:px-5">
                       <p className="flex items-center gap-2">
                         <span className="inline-flex items-center rounded-[3px] border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[0.65rem] font-medium uppercase tracking-wider text-faint">{t.ui.detail.roadmap}</span>
                       </p>
@@ -82,20 +82,22 @@ export default function Featured() {
                 </div>
 
                 {/* 설명 카드 */}
-                <div className="flex flex-col rounded-[var(--radius-card)] bg-card p-3 md:p-5">
+                <div className="card flex min-w-0 flex-col p-3 md:p-5">
                   {/* 문제 → 해결 (긴 배경 설명은 상세보기에) */}
                   {p.platforms ? (
                     // 여러 플랫폼: 플랫폼마다 문제 → 해결 한 줄씩
-                    <dl className="space-y-4 rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+                    <dl className="space-y-4 p-4 md:p-5">
                       {p.platforms.map((pl) => (
                         <div key={pl.name}>
                           <dt className="label text-accent">{pl.name}</dt>
-                          <dd className="mt-1 text-sm leading-relaxed text-muted">
-                            <span className="sr-only">{t.ui.detail.challenge}: </span>
-                            {pl.problem}
-                          </dd>
+                          {pl.problem && (
+                            <dd className="mt-1 text-sm leading-relaxed text-muted">
+                              <span className="sr-only">{t.ui.detail.challenge}: </span>
+                              {pl.problem}
+                            </dd>
+                          )}
                           <dd className="mt-0.5 text-sm font-medium leading-relaxed">
-                            <span aria-hidden="true">→ </span>
+                            {pl.problem && <span aria-hidden="true">→ </span>}
                             <span className="sr-only">{t.ui.detail.solution}: </span>
                             {pl.solution}
                           </dd>
@@ -103,7 +105,7 @@ export default function Featured() {
                       ))}
                     </dl>
                   ) : (
-                  <dl className="space-y-5 rounded-[var(--radius-inner)] bg-card-inner p-6 md:p-7">
+                  <dl className="space-y-5 p-4 md:p-5">
                     <div>
                       <dt className="label">{t.ui.detail.challenge}</dt>
                       <dd className="mt-1.5 leading-relaxed text-muted">{p.challenge}</dd>

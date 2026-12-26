@@ -105,19 +105,19 @@ const en: Content = {
         items: [
           {
             title: 'Master data comes first',
-            body: 'When employee data, org changes and permissions are unstable, every screen and approval built on top of them wobbles too. That is why the data platform starts with hourly HR data sync and automatic detection of personnel changes.',
+            body: 'When employee data, org changes and permissions are unstable, every screen and approval built on top of them wobbles too. That is why the data platform starts with hourly HR data sync and automatic detection of joiners, movers and leavers. It also allows for bad source data: access is removed only for people with a confirmed leaving date, never for someone who simply dropped off the list.',
           },
           {
             title: 'Integration style decides operational quality',
-            body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. Each interface should be chosen by latency needs, blast radius and ownership — and designed with a way to detect failure.',
+            body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. I choose each interface by latency needs, blast radius and data ownership, and design a way to detect failure along with it. In the ITSM portal, if the HR feed shows zero active employees, the leaver cleanup treats it as a fault and skips the run.',
           },
           {
             title: 'Settle roles and “done” early',
-            body: 'The bigger the project and the more teams and vendors involved, the more quality starts with deciding early who decides, who checks and what counts as done. Understanding the technology well enough to check results myself also made communication with everyone involved more precise.',
+            body: 'The bigger the project and the more teams and vendors involved, the more quality starts with deciding early who decides, who checks and what counts as done. Those rules only help if you can check the result yourself. Understanding the data and interfaces behind the screens let me point to what was unfinished and communicate precisely with everyone involved.',
           },
           {
             title: 'One door for every question',
-            body: 'Right after go-live, questions scattered across email, chat and phone meant the same answers were repeated with no history. That is where I proposed the ITSM portal: one channel plus self-service manuals and FAQ.',
+            body: 'Right after go-live, questions scattered across email, chat and phone meant the same answers were repeated with no history. That is where I proposed the ITSM portal: one channel plus self-service manuals and FAQ. After launch I kept making it easier to use. A notification email opens the exact ticket, and an expired link still works if you are already signed in.',
           },
         ],
       },
@@ -126,11 +126,11 @@ const en: Content = {
         items: [
           {
             title: 'AI brings speed; responsibility stays with me',
-            body: 'AI coding tools let me build five platforms alone in four and a half months. Design decisions, permission and security reviews, and production checks stay with me — moving faster means more to verify.',
+            body: 'AI coding tools let me build five platforms alone in four and a half months. Deciding what to build and answering for the result is still my job. When I restructured the ITSM front end, 933 clicks compared before and after showed no difference, yet I later found and fixed dead buttons on admin screens. So design decisions, permission and security reviews, and production checks stay with me, and moving faster means checking more widely.',
           },
           {
             title: 'Spreading AI means moving both users and leadership',
-            body: 'For teams, real use cases from colleagues and hands-on training created the "I could try this too" moment. For leadership, I tracked subscription cost against time saved to show the return on investment in numbers.',
+            body: 'For teams, real use cases from colleagues and hands-on training created the "I could try this too" moment. For leadership, I tracked subscription cost against time saved to show the return on investment in numbers. Some usage never appears in the official API, so I do not read zero as unused. I check what the numbers cover and read them alongside real use cases.',
           },
         ],
       },
@@ -303,6 +303,12 @@ const en: Content = {
             detail:
               'The ChatGPT Enterprise admin console is built for admin work such as adjusting credits and setting up groups, so executives and users could not see what actually matters to them: which work AI is used for, how, and what it returns on the investment. I aggregated usage through the official API and built a web app where use cases and savings are shared alongside it. AI tools that individual teams such as development and R&D use separately are registered and counted the same way, so the app shows all AI use in the company in one place.',
           },
+          {
+            name: 'System',
+            solution: 'One admin console for every platform: access, common codes, alert rules and usage history',
+            detail:
+              'An admin-only console that keeps operations in one place even as the number of platforms grows to five. SSO access and roles by department and person, external accounts, common codes and alert rules per platform are all managed here. Every access change is recorded with who made it and when, and usage history by platform and screen shows which features people really use. When a new department platform is added, its access and alerts are managed the same way.',
+          },
         ],
         problem:
           'Department data lived in spreadsheets, email and attachments, with scattered versions and no change history, and people had to chase every item and apply changes to systems by hand. Each platform solved its own part of that:',
@@ -327,24 +333,27 @@ const en: Content = {
         ],
         results: ['5 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
+        roadmapTitle: 'AI that answers from company data and takes on repetitive work',
         roadmap: [
           {
             title: 'Every department',
-            short: 'All head-office departments and overseas entities, and finally ERP data, in one integrated DB',
-            detail:
-              'Department platforms sit on a shared core, so a new department can be added quickly. The goal is to extend this structure to every head-office department and the overseas entities, and finally bring ERP data into one integrated database.',
+            short: 'All head-office departments and overseas entities',
+            detail: 'Extend the data platform to all head-office departments and overseas entities.',
           },
           {
-            title: 'Ask company data with AI',
-            short: 'Ask scattered work data and documents with AI, within each user’s permissions',
-            detail:
-              'The goal is an environment where people ask AI about scattered work data and documents and get answers right away, cutting the time spent finding and organizing material. Only data a person is allowed to see is used in an answer, so security holds while the way people work changes.',
+            title: 'One integrated DB',
+            short: 'Work data, documents and finally ERP data in one place',
+            detail: 'Gather work data and documents, and pass AI only what each user may see.',
           },
           {
-            title: 'Work automation',
+            title: 'GPT Enterprise + local LLM',
+            short: 'General work and sensitive data handled separately',
+            detail: 'GPT Enterprise for general work, an in-house local LLM for sensitive data.',
+          },
+          {
+            title: 'From answers to automation',
             short: 'Let the system take over repetitive checks and reviews done by hand',
-            detail:
-              'The goal is to have the system take over repetitive work people do by hand every time, such as checks and reviews, so the people in charge can focus on work that needs their judgment.',
+            detail: 'Go beyond Q&A to repetitive work such as checks and reviews.',
           },
         ],
       }
@@ -373,9 +382,9 @@ const en: Content = {
       { id: 'hy-ai', category: 'work', status: 'done', title: 'AI video inventory recognition', summary: 'Planned and built video-based inventory recognition; dataset built with Roboflow', org: 'hy internship', year: '2022', stack: ['YOLOv5', 'OpenCV', 'Roboflow'], result: '87% recognition' },
       { id: 'mirae', category: 'work', status: 'done', title: 'Customer classification model', summary: 'Large real-world data preprocessing; compared and tuned random forest, logistic and boosting models', org: 'Mirae Asset Life internship', year: '2022', stack: ['Python', 'scikit-learn'], result: 'F1-score 0.98' },
 
-      { id: 'zupgo', category: 'personal', status: 'wip', title: 'Zupgo', summary: 'A plogging game + community app where the litter you pick up captures territory on the map. Built alone from the idea and screen design to the app, backend and data model: photo proof, GPS tracks, grid-cell capture', org: 'Personal project', stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'MapLibre', 'TanStack Query'], result: 'Idea → design → build, MVP solo' },
-      { id: 'code-analyzer', category: 'personal', status: 'done', title: 'Code Analyzer', summary: 'Static analysis library/CLI/REST API for Java and Python: hand-written lexer and recursive-descent parser, 14 quality rules, 15 security rules (CWE), clone detection. Next: a review bot that comments quality and security issues on the changed lines of a PR, and an AI code review API', org: 'Personal project · on JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
-      { id: 'showcase-site', category: 'personal', status: 'wip', title: 'Project showcase site', summary: 'A static site that presents the projects I build as MDX write-ups. Content structure through Docker and Nginx self-hosting, set up myself', org: 'Personal project', stack: ['Astro', 'MDX', 'Tailwind CSS', 'Docker', 'Nginx'] },
+      { id: 'showcase-site', category: 'personal', status: 'wip', title: 'Waypoints', summary: 'A static site that presents the projects I build as MDX write-ups. Content structure through Docker and Nginx self-hosting, set up myself', org: 'Personal project', stack: ['Astro', 'MDX', 'Tailwind CSS', 'Docker', 'Nginx'], result: 'One MDX file → a new project page' },
+      { id: 'zupgo', category: 'personal', status: 'wip', title: 'Zupgo', summary: 'A plogging app where litter you pick up wins map territory. Photo proof, GPS tracks and capture, built solo', org: 'Personal project', stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'MapLibre', 'TanStack Query'], result: 'Idea → design → build, MVP solo' },
+      { id: 'code-analyzer', category: 'personal', status: 'done', title: 'Code Analyzer', summary: 'Static analyzer for Java and Python: hand-written parser, 29 quality and security rules, clone detection', org: 'Personal project · on JitPack', stack: ['Java 8+', 'Zero dependency', 'Docker'], result: '4.7M lines of JDK 17, 0 crashes · ~280k lines/s', links: [{ label: 'GitHub', href: 'https://github.com/kkami121/Compiler_in_Java' }] },
       { id: 'roulette', category: 'personal', status: 'done', title: 'Physics roulette', summary: 'An interactive roulette whose result is decided by physics simulation', org: 'Personal project', stack: ['JavaScript', 'Physics Engine'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
       { id: 'invitation', category: 'personal', status: 'done', title: 'Card invitation', summary: 'A swipeable web card invitation for mobile', org: 'Personal project', stack: ['HTML/CSS', 'JavaScript'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },
       { id: 'photobooth', category: 'personal', status: 'done', title: 'Web photo booth', summary: 'Take photos with the browser camera, add frames, save', org: 'Personal project', stack: ['JavaScript', 'MediaDevices API', 'Canvas'], links: [{ label: 'GitHub', href: 'https://github.com/kkami121' }] },

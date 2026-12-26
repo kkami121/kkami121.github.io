@@ -16,11 +16,6 @@ export default function Contact() {
 
   return (
     <section ref={ref} id="contact" aria-labelledby="contact-title" className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(60% 60% at 50% 100%, var(--glow), transparent 70%)' }}
-      />
       <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-10 md:py-36">
         <p data-reveal className="flex items-center gap-3 text-muted">
           <span className="font-mono text-xs text-faint">09</span>
@@ -38,21 +33,21 @@ export default function Contact() {
           {/* 헤더 "연락하기"와 같은 스타일 */}
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex h-14 max-w-full items-center gap-3 rounded-full px-6 text-[0.95rem] font-semibold sm:text-base border border-line-strong bg-white text-neutral-900 transition-colors hover:bg-neutral-200"
+            className="inline-flex h-14 max-w-full items-center gap-3 pill pill-ink px-6 text-[0.95rem] font-semibold sm:text-base"
           >
             <IconMail width={20} height={20} className="shrink-0" />
             <span className="truncate">{profile.email}</span>
           </a>
         </div>
 
-        <ul data-reveal className="mt-14 grid gap-3 sm:grid-cols-3">
+        <ul data-reveal className="mt-14 grid gap-4 sm:grid-cols-3">
           {links.map((l) => (
             <li key={l.label}>
               <a
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between gap-4 rounded-[var(--radius-card)] border border-line bg-card p-5 transition-colors hover:border-line-strong"
+                className="flex items-center card justify-between gap-4 p-5"
               >
                 <span>
                   <span className="label block">{l.label}</span>

@@ -13,13 +13,11 @@ import Stack from './components/sections/Stack';
 import Timeline from './components/sections/Timeline';
 import Contact from './components/sections/Contact';
 
-/** 섹션 사이 가로선 + 프레임 교차점의 작은 점 */
+/** 섹션 사이 가로선: 세로 가이드선을 살짝 지나침 */
 function Divider() {
   return (
     <div aria-hidden="true" className="relative mx-auto max-w-6xl">
-      <div className="h-px bg-line" />
-      <span className="absolute -left-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint xl:block" />
-      <span className="absolute -right-[2px] -top-[2px] hidden h-[5px] w-[5px] rounded-full bg-faint xl:block" />
+      <div className="rule xl:-mx-6" />
     </div>
   );
 }

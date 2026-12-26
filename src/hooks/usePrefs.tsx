@@ -40,7 +40,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('theme', theme); } catch { /* noop */ }
+    try { localStorage.setItem('sketch-theme', theme); } catch { /* noop */ }
   }, [theme]);
 
   const toggleLang = useCallback(() => setLang((l) => (l === 'ko' ? 'en' : 'ko')), []);

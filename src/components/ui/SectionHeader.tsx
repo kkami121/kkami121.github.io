@@ -6,10 +6,10 @@ interface Props {
   id: string;
 }
 
-/** 섹션 머리말: 작은 회색 라벨 + 큰 제목 (poulo 톤) + 번호(bratiiev 톤) */
+/** 섹션 머리말: 번호 + 라벨 + 큰 제목 */
 export default function SectionHeader({ index, label, title, intro, id }: Props) {
   return (
-    <header className="mb-12 md:mb-16" data-reveal>
+    <header className="mb-[35px]" data-reveal>
       <p className="flex items-center gap-3 text-muted">
         <span className="font-mono text-xs text-faint">{index}</span>
         <span className="text-lg md:text-xl">{label}</span>
