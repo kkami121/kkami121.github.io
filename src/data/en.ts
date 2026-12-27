@@ -106,19 +106,19 @@ const en: Content = {
         items: [
           {
             title: 'Master data comes first',
-            body: 'When employee data, org changes and permissions are unstable, every screen and approval built on top of them wobbles too. That is why the data platform starts with hourly HR data sync and automatic detection of joiners, movers and leavers. It also allows for bad source data: access is removed only for people with a confirmed leaving date, never for someone who simply dropped off the list.',
+            body: 'When employee data, org changes and permissions are unstable, every screen and approval built on top of them wobbles too. Screens and features can be fixed later, but data that piles up on the wrong foundation is hard to undo. I learned to decide what the source of truth is, and who owns it, before building anything.',
           },
           {
             title: 'Integration style decides operational quality',
-            body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. I choose each interface by latency needs, blast radius and data ownership, and design a way to detect failure along with it. In the ITSM portal, if the HR feed shows zero active employees, the leaver cleanup treats it as a fault and skips the run.',
+            body: 'Middleware such as EAI helps standardization but adds failure points and latency; direct DB-to-DB integration is fast but tightly coupled. There was no answer that fit every case; each interface had to be chosen by latency needs, blast radius and data ownership. I learned that operations stay stable only when you assume every interface will fail someday and design a way to notice quickly when it does.',
           },
           {
             title: 'Settle roles and “done” early',
-            body: 'The bigger the project and the more teams and vendors involved, the more quality starts with deciding early who decides, who checks and what counts as done. Those rules only help if you can check the result yourself. Understanding the data and interfaces behind the screens let me point to what was unfinished and communicate precisely with everyone involved.',
+            body: 'In a project shared by several teams and vendors, the work that sits on the boundary between roles is the easiest to drop. So it mattered to split each task into who decides, who builds and who checks, and to agree on what "done" means before starting. I learned that R&R is not a line that divides blame, but a promise to finish together without anything falling through.',
           },
           {
             title: 'One door for every question',
-            body: 'Right after go-live, questions scattered across email, chat and phone meant the same answers were repeated with no history. That is where I proposed the ITSM portal: one channel plus self-service manuals and FAQ. After launch I kept making it easier to use. A notification email opens the exact ticket, and an expired link still works if you are already signed in.',
+            body: 'Right after a system go-live, questions scattered across email, chat and phone mean the same answers get repeated and no history is kept. Once questions came through a single channel, they stopped being tasks to close and became data showing what was inconvenient. I learned that turning frequent questions into manuals and FAQ so people can help themselves is a more fundamental fix than answering faster.',
           },
         ],
       },
@@ -127,11 +127,11 @@ const en: Content = {
         items: [
           {
             title: 'AI brings speed; responsibility stays with me',
-            body: 'AI coding tools let me build five platforms alone in four and a half months. Deciding what to build and answering for the result is still my job. When I restructured the ITSM front end, 933 clicks compared before and after showed no difference, yet I later found and fixed dead buttons on admin screens. So design decisions, permission and security reviews, and production checks stay with me, and moving faster means checking more widely.',
+            body: 'AI has made writing code much faster. But what we needed was not code; it was a service people could actually use, and the same AI produced different results depending on how well the person using it understood the work. Deciding what to build, judging how to build it and understanding how it runs were still human work. I learned that AI is not magic that lets you skip understanding development, but a tool that is only as powerful as your understanding. So the faster I move, the more carefully I check, and I own the result to the end.',
           },
           {
-            title: 'Spreading AI means moving both users and leadership',
-            body: 'For teams, real use cases from colleagues and hands-on training created the "I could try this too" moment. For leadership, I tracked subscription cost against time saved to show the return on investment in numbers. Some usage never appears in the official API, so I do not read zero as unused. I check what the numbers cover and read them alongside real use cases.',
+            title: 'AI adoption is led, not waited for',
+            body: 'Bringing in good AI tools did not make people use them on their own. Someone had to move first and show where and how to use them. For teams, colleagues\' use cases and training created the "I could try this too" moment; for leadership, cost and time saved in numbers gave a reason to invest. I learned that spreading AI is not handing out tools, but giving people a reason to move and a direction to go.',
           },
         ],
       },
