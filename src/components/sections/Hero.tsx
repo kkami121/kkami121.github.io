@@ -57,11 +57,11 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <div data-hero className="mt-8 flex flex-col items-start gap-3">
+            <div data-hero className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#about" className="btn-pill">
                 {h.cta.about}
               </a>
-              <a href="#featured" className="btn-pill btn-pill-strong">
+              <a href="#featured" className="btn-pill">
                 {h.cta.work} <IconArrowUpRight width={15} height={15} />
               </a>
             </div>

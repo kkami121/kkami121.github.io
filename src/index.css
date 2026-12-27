@@ -171,7 +171,6 @@ body {
     font-size: 0.9rem;
     font-weight: 600;
   }
-  .btn-pill-strong { border-width: 2px; border-color: var(--ink); }
   .btn-cta {
     display: inline-flex;
     align-items: center;
