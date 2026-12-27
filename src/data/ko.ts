@@ -223,7 +223,7 @@ const ko: Content = {
           '문의 단계별 자동 알림',
           '자연어로 묻고 바로 답하는 Copilot 연동',
         ],
-        stack: ['Spring Boot', 'Java 17', 'MyBatis', 'PostgreSQL', 'Vanilla JS', 'Docker', 'Nginx', 'AWS S3', 'JWT SSO', 'PDFBox', 'FFmpeg'],
+        stack: ['Spring Boot', 'Java 17', 'MyBatis', 'PostgreSQL', 'Vanilla JS', 'Docker', 'Nginx', 'AWS S3', 'AWS EC2', 'JWT SSO', 'PDFBox', 'FFmpeg'],
       },
       {
         id: 'meeting',
@@ -259,7 +259,7 @@ const ko: Content = {
           '기존 시스템 예약 데이터를 공장·구역·회의실 계층에 맞춰 일회성 마이그레이션',
         ],
         results: ['회의 공지 자동화 (메일·캘린더·알림)', '매년 구매하던 탁상 캘린더 폐지', '전 시스템 알림 한곳에', '다중 서버 중복 발송 0'],
-        stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'SSO'],
+        stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'AWS S3', 'AWS EC2', 'SSO'],
       },
       {
         id: 'platform',
@@ -333,7 +333,7 @@ const ko: Content = {
           'AI 모듈은 ChatGPT Enterprise Compliance API를 서버에서만 호출해 데이터를 수집하고, 키를 브라우저에 노출하지 않음',
         ],
         results: ['4.5개월 만에 플랫폼 5개 · IT 포털에서 SSO로 접속', '엑셀·메일 관리 → 시스템 직접 입력', 'SAP 인사 매시간 동기화 · 이력 자동 반영', '계획 자료 한곳에서 관리 · DB화', '전사 AI 사용 현황 한곳에'],
-        stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
+        stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'AWS EC2', 'Docker', 'Nginx', 'JWT SSO'],
         roadmapTitle: '사내 데이터에 묻고, 반복 업무까지 맡기는 AI',
         roadmap: [
           {

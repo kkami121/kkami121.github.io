@@ -10,6 +10,32 @@ import { DotsBadge } from '../ui/Icons';
 
 const hashtag = (s: string) => '#' + s.replace(/[^A-Za-z0-9가-힣]/g, '');
 
+const STACK_PREVIEW = 4;
+
+/** 제목 아래 기술 스택: 앞의 4개만 보이고, +N 을 누르면 전부 펼침 */
+function StackTags({ stack }: { stack: string[] }) {
+  const [open, setOpen] = useState(false);
+  const hidden = stack.length - STACK_PREVIEW;
+  const shown = open || hidden <= 0 ? stack : stack.slice(0, STACK_PREVIEW);
+  return (
+    <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-faint">
+      {shown.map((s) => (
+        <span key={s}>{hashtag(s)}</span>
+      ))}
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="cursor-pointer rounded-full border border-line-strong px-1.5 leading-4 text-muted transition-colors hover:border-ink hover:text-ink"
+        >
+          {open ? '−' : `+${hidden}`}
+        </button>
+      )}
+    </p>
+  );
+}
+
 export default function Featured() {
   const { t, lang } = usePrefs();
   const f = t.featured;
@@ -33,11 +59,7 @@ export default function Featured() {
                   {/* 한 줄 설명은 제목 아래 줄로 */}
                   <span className="mt-1 block text-muted">{p.summary}</span>
                 </h3>
-                <p className="mt-3 flex flex-wrap gap-x-2 text-xs font-semibold text-faint">
-                  {p.stack.slice(0, 4).map((s) => (
-                    <span key={s}>{hashtag(s)}</span>
-                  ))}
-                </p>
+                <StackTags stack={p.stack} />
               </header>
 
               <div data-reveal className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_1fr]">

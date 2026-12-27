@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang, ScreenKey } from '../../data/types';
 import { prefersReducedMotion } from '../../hooks/motion';
 import ScreenMockup, { SCREEN_CAPTIONS } from './ScreenMockup';
+import { IconChevronLeft, IconChevronRight } from '../ui/Icons';
 
 interface Props {
   screens: ScreenKey[];
@@ -66,6 +67,23 @@ export default function ScreenCarousel({ screens, lang, below, interval = 7000 }
             )}
           </div>
         ))}
+
+        {/* 좌우 화살표: 목업 가장자리 세로 가운데에 작게 */}
+        {screens.length > 1 &&
+          ([
+            { dir: -1, label: lang === 'ko' ? '이전 화면' : 'Previous screen', Icon: IconChevronLeft, pos: 'left-1.5' },
+            { dir: 1, label: lang === 'ko' ? '다음 화면' : 'Next screen', Icon: IconChevronRight, pos: 'right-1.5' },
+          ] as const).map(({ dir, label, Icon, pos }) => (
+            <button
+              key={dir}
+              type="button"
+              onClick={() => setIdx((i) => (i + dir + screens.length) % screens.length)}
+              aria-label={label}
+              className={`absolute top-1/2 ${pos} z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-surface/90 text-muted shadow-sm backdrop-blur-sm transition-colors hover:border-ink hover:text-ink`}
+            >
+              <Icon width={14} height={14} />
+            </button>
+          ))}
       </div>
 
       {screens.length > 1 && (

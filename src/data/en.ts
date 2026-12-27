@@ -223,7 +223,7 @@ const en: Content = {
           'Auto alerts at every step',
           'Copilot integration for plain-language answers',
         ],
-        stack: ['Spring Boot', 'Java 17', 'MyBatis', 'PostgreSQL', 'Vanilla JS', 'Docker', 'Nginx', 'AWS S3', 'JWT SSO', 'PDFBox', 'FFmpeg'],
+        stack: ['Spring Boot', 'Java 17', 'MyBatis', 'PostgreSQL', 'Vanilla JS', 'Docker', 'Nginx', 'AWS S3', 'AWS EC2', 'JWT SSO', 'PDFBox', 'FFmpeg'],
       },
       {
         id: 'meeting',
@@ -259,7 +259,7 @@ const en: Content = {
           'One-off migration of the previous system’s bookings into the factory · zone · room hierarchy',
         ],
         results: ['Meeting notices automated (mail · calendar · alerts)', 'Yearly desk-calendar purchase ended', 'Every system’s alerts in one place', 'Zero duplicate sends'],
-        stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'SSO'],
+        stack: ['Spring MVC', 'JSP', 'PostgreSQL', 'AWS S3', 'AWS EC2', 'SSO'],
       },
       {
         id: 'platform',
@@ -333,7 +333,7 @@ const en: Content = {
           'The AI module calls the ChatGPT Enterprise Compliance API only from the server to collect data, so the key never reaches the browser',
         ],
         results: ['5 platforms in 4.5 months · SSO from the IT portal', 'Excel & email → direct input', 'Hourly SAP HR sync · auto history', 'Plan data in one place · in a DB', 'All company AI use in one view'],
-        stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'Docker'],
+        stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'AWS EC2', 'Docker', 'Nginx', 'JWT SSO'],
         roadmapTitle: 'AI that answers from company data and takes on repetitive work',
         roadmap: [
           {
