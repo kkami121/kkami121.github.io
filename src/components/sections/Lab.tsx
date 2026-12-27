@@ -88,6 +88,10 @@ function StackRow({ stack }: { stack: string[] }) {
   );
 }
 
+// 큰 캡처를 브라우저가 한 번에 줄이면 글씨가 깨지므로, 미리 줄여 둔 크기 중에서 고르게 함
+const MEDIA_WIDTHS = [320, 640, 1200];
+const MEDIA_SIZES = '(min-width: 1152px) 317px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw';
+
 function Media({ item, categoryLabel }: { item: ArchiveItem; categoryLabel: string }) {
   if (item.media) {
     const isVideo = /\.(mp4|webm)$/i.test(item.media);
@@ -102,7 +106,18 @@ function Media({ item, categoryLabel }: { item: ArchiveItem; categoryLabel: stri
         className="aspect-[16/10] w-full bg-card-inner object-cover"
       />
     ) : (
-      <img src={item.media} alt="" loading="lazy" className="aspect-[16/10] w-full bg-card-inner object-cover" />
+      <img
+        srcSet={
+          item.media.includes('{w}')
+            ? MEDIA_WIDTHS.map((w) => `${item.media!.replace('{w}', String(w))} ${w}w`).join(', ')
+            : undefined
+        }
+        sizes={MEDIA_SIZES}
+        src={item.media.replace('{w}', '640')}
+        alt=""
+        loading="lazy"
+        className="aspect-[16/10] w-full bg-card-inner object-cover"
+      />
     );
   }
   // 미디어가 없을 때의 자리표시

@@ -505,6 +505,7 @@ const ko: Content = {
         org: '개인 프로젝트',
         stack: ['Astro', 'MDX', 'Tailwind CSS', 'Docker', 'Nginx'],
         result: 'MDX 파일 하나로 프로젝트 페이지 자동 생성',
+        media: '/images/projects/waypoints-{w}.webp',
       },
       {
         id: 'zupgo',
@@ -516,6 +517,19 @@ const ko: Content = {
         org: '개인 프로젝트',
         stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'MapLibre', 'TanStack Query'],
         result: '기획 → 설계 → 개발, MVP 1인 완성',
+        media: '/images/projects/zupgo-{w}.webp',
+      },
+      {
+        id: 'reverse-tax-invoice',
+        category: 'personal',
+        status: 'done',
+        title: '전자세금계산서 역발행',
+        summary: '매입자가 세금계산서를 대신 작성해 보내고 승인·전송 상태까지 조회하는 웹 시스템. 가짜 API와 데이터로 구성한 공개용 데모',
+        org: '개인 프로젝트',
+        stack: ['Java 17', 'Spring Boot 4', 'MyBatis', 'PostgreSQL', 'JavaScript', 'Docker'],
+        result: '중복 발행 차단 · 실패와 무응답 구분',
+        links: [{ label: 'GitHub', href: 'https://github.com/kkami121/reverse-tax-invoice-demo' }],
+        media: '/images/projects/reverse-tax-invoice-{w}.webp',
       },
       {
         id: 'code-analyzer',

@@ -91,7 +91,7 @@ export interface ArchiveItem {
   private?: boolean;
   /** 데모·GitHub 등 외부 링크 (없으면 표시 안 함) */
   links?: { label: string; href: string }[];
-  /** Lab 카드 미디어 (public/ 기준 경로). .mp4/.webm 이면 영상, 그 외 이미지 */
+  /** Lab 카드 미디어 (public/ 기준 경로). .mp4/.webm 이면 영상, 그 외 이미지. {w} 는 320·640·1200 으로 바뀌므로 세 크기 파일이 모두 필요 */
   media?: string;
 }
 
