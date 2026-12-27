@@ -63,8 +63,8 @@ export default function Featured() {
               </header>
 
               <div data-reveal className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-                {/* 미디어 카드 */}
-                <div className="card flex min-w-0 flex-col p-3 md:p-5">
+                {/* 미디어 카드 — 화면이 여러 장이면 좌우 여백을 넓혀 목업과 카드 테두리 사이에 화살표 자리를 만듦 */}
+                <div className={`card flex min-w-0 flex-col ${p.screens && p.screens.length > 1 ? 'px-8 py-3 md:px-9 md:py-5' : 'p-3 md:p-5'}`}>
                   {p.screens?.length ? (
                     // 실제 화면을 단순화한 목업이 자동으로 넘어감
                     <ScreenCarousel screens={p.screens} below={p.screensBelow} lang={lang} />

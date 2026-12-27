@@ -68,20 +68,20 @@ export default function ScreenCarousel({ screens, lang, below, interval = 7000 }
           </div>
         ))}
 
-        {/* 좌우 화살표: 목업 가장자리 세로 가운데에 작게 */}
+        {/* 좌우 화살표: 목업 바깥, 카드 테두리와의 여백 안 세로 가운데 (카드 좌우 여백 px-8 / md:px-9 기준) */}
         {screens.length > 1 &&
           ([
-            { dir: -1, label: lang === 'ko' ? '이전 화면' : 'Previous screen', Icon: IconChevronLeft, pos: 'left-1.5' },
-            { dir: 1, label: lang === 'ko' ? '다음 화면' : 'Next screen', Icon: IconChevronRight, pos: 'right-1.5' },
+            { dir: -1, label: lang === 'ko' ? '이전 화면' : 'Previous screen', Icon: IconChevronLeft, pos: '-left-7 md:-left-[30px]' },
+            { dir: 1, label: lang === 'ko' ? '다음 화면' : 'Next screen', Icon: IconChevronRight, pos: '-right-7 md:-right-[30px]' },
           ] as const).map(({ dir, label, Icon, pos }) => (
             <button
               key={dir}
               type="button"
               onClick={() => setIdx((i) => (i + dir + screens.length) % screens.length)}
               aria-label={label}
-              className={`absolute top-1/2 ${pos} z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-surface/90 text-muted shadow-sm backdrop-blur-sm transition-colors hover:border-ink hover:text-ink`}
+              className={`absolute top-1/2 ${pos} z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-surface text-muted transition-colors hover:border-ink hover:text-ink`}
             >
-              <Icon width={14} height={14} />
+              <Icon width={13} height={13} />
             </button>
           ))}
       </div>

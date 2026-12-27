@@ -57,7 +57,7 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <div data-hero className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-hero className="mt-5 flex flex-col items-start gap-3">
               <a href="#about" className="btn-pill">
                 {h.cta.about}
               </a>
