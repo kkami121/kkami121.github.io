@@ -72,8 +72,8 @@ export default function Hero() {
             <p data-hero className="text-muted">
               {h.greeting}
             </p>
-            {/* 직함은 한 줄로 유지 */}
-            <p data-hero className="mt-3 whitespace-nowrap text-lg font-semibold">
+            {/* 직함은 한 줄로 유지 (모바일에서는 넘치면 줄바꿈) */}
+            <p data-hero className="mt-3 text-lg font-semibold sm:whitespace-nowrap">
               {h.role}
             </p>
             {/* intro 안의 줄바꿈(\n)을 그대로 표시 */}

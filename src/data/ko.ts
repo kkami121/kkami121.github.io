@@ -35,7 +35,7 @@ const ko: Content = {
       techPoints: '기술적 포인트',
       results: '성과',
       stack: '기술 스택',
-      roadmap: '확장 예정',
+      roadmap: 'AX추진팀에서 설계 중',
     },
     imagePlaceholder: '화면 이미지 자리',
     archiveCols: { no: 'No.', project: '프로젝트', org: '구분', stack: '기술', result: '성과' },
@@ -48,7 +48,7 @@ const ko: Content = {
     comingSoon: '준비 중',
     year: '연도',
     architecture: '아키텍처 개요',
-    targetArchitecture: '목표 아키텍처 — 실선은 운영 중, 점선은 확장 예정',
+    targetArchitecture: '목표 아키텍처 — 실선은 운영 중, 점선은 설계 중·확장 예정',
     screens: '화면 목업',
     mockupNote: '화면 구성을 단순화해 다시 그린 목업이며, 실제 데이터는 담지 않았습니다.',
   },
@@ -57,11 +57,11 @@ const ko: Content = {
     status: '풀스택 개발자 · 재직 중',
     greeting: '안녕하세요, 박귀열입니다',
     name: '박귀열',
-    role: '풀스택 개발자 · Java/Spring 백엔드 중심',
+    role: '풀스택 개발자 · Java/Spring · Python/FastAPI · AI/AX',
     headline: ['흩어진 업무를,', '하나의 시스템으로.'],
     highlight: '하나의 시스템',
     intro:
-      '요청을 기다리기보다 현업의 불편을 먼저 찾아 제안하는 개발자입니다. 기획부터 개발, 배포, 운영까지 직접 책임지고, 반복 업무는 자동화로, 흩어진 시스템은 하나로 묶습니다. AI를 적극 활용해 빠르게 만들고, 만든 시스템은 끝까지 안정적으로 운영합니다.',
+      '현업의 불편을 먼저 찾아 제안하고, 기획부터 개발·배포·운영까지 직접 책임지는 개발자입니다. Java/Spring으로 업무 시스템을 만들어 왔고, Python(FastAPI)으로 사내 데이터 플랫폼을 구축했습니다. 지금은 AX추진팀에서 그 데이터에 생성형 AI와 로컬 LLM을 연결하는 일을 맡아, AI 개발자로 영역을 넓혀 가고 있습니다.',
     statement: {
       lines: [
         [{ t: '불편', note: '엑셀 양식과 메일 흐름을 보고 직접 제안한 ITSM' }, { t: '을 먼저 찾고,' }],
@@ -85,13 +85,17 @@ const ko: Content = {
     paragraphs: [
       '현업의 불편을 먼저 찾아 제안하고, 부서와 함께 요건을 정의한 뒤 개발·배포·운영·인수인계까지 직접 책임지는 풀스택 개발자입니다.',
       '의류 제조·수출 기업 신원의 IT 부서에서 ITSM·FAQ·교육영상·매뉴얼 포털과 부서별 데이터 플랫폼을 1인 주도로 개발·운영하고, SAP 전환 프로젝트에서 IT 통합 포털(회의실 예약·업무 알림·캘린더), AWS 인프라, 마이그레이션에 참여했습니다.',
-      'Java/Spring 백엔드에서 출발해 Python, React, Docker, AWS까지 다루며, 흩어진 업무와 데이터를 하나의 시스템으로 모으는 일에 자신 있습니다.',
+      '회사가 AI 전환(AX)을 본격적으로 추진하면서 AX추진팀에 합류했습니다. 직접 만든 데이터 플랫폼에 MCP로 생성형 AI와 로컬 LLM을 연결해, 누구나 회사 데이터를 자연어로 묻고 찾을 수 있는 환경을 설계하고 있습니다.',
+      'Java/Spring 백엔드에서 출발해 Python(FastAPI), React, Docker, AWS까지 다뤄 왔습니다. 흩어진 업무와 데이터를 하나의 시스템으로 모아 온 경험을 바탕으로, 이제는 AI가 실제 업무에 쓰이게 만드는 개발자로 나아가고 있습니다.',
     ],
     facts: [
-      { k: '현재', v: '신원 System Innovation팀 · 2023.02~' },
-      { k: '학력', v: '강원대학교 컴퓨터공학과 졸업' },
+      { k: '현재', v: '신원 AX추진팀 · 2023.02 입사' },
+      { k: '주력', v: 'Java · Spring · Python(FastAPI) · PostgreSQL' },
+      { k: '관심', v: '생성형 AI · 로컬 LLM · MCP' },
+      { k: '운영', v: 'ITSM · 데이터 플랫폼 5개 1인 운영' },
+      { k: '분야', v: '의류 제조·수출 · ERP/MES · SAP 전환' },
       { k: '자격', v: '정보처리기사 · SQLD' },
-      { k: '주력', v: 'Java · Spring · PostgreSQL' },
+      { k: '학력', v: '강원대학교 컴퓨터공학과 졸업' },
     ],
   },
 
@@ -334,27 +338,27 @@ const ko: Content = {
         ],
         results: ['4.5개월 만에 플랫폼 5개 · IT 포털에서 SSO로 접속', '엑셀·메일 관리 → 시스템 직접 입력', 'SAP 인사 매시간 동기화 · 이력 자동 반영', '계획 자료 한곳에서 관리 · DB화', '전사 AI 사용 현황 한곳에'],
         stack: ['FastAPI', 'Python', 'React', 'TypeScript', 'PostgreSQL', 'AWS S3', 'AWS EC2', 'Docker', 'Nginx', 'JWT SSO'],
-        roadmapTitle: '사내 데이터에 묻고, 반복 업무까지 맡기는 AI',
+        roadmapTitle: '회사 데이터를 자연어로 묻고 찾는 AI',
         roadmap: [
           {
-            title: '전 부서로 확장',
-            short: '본사 전 부서와 해외 법인으로',
-            detail: '데이터 플랫폼을 본사 전 부서와 해외 법인까지 넓힙니다.',
+            title: 'AI가 읽는 데이터로',
+            short: '문서는 Markdown으로 정리하고 벡터로 검색',
+            detail: '흩어진 문서를 Markdown으로 정리하고 벡터로 색인해, 업무 데이터와 함께 찾을 수 있게 합니다. 대상은 본사 전 부서와 해외 법인까지 넓힙니다.',
           },
           {
-            title: '통합 DB에 연결',
-            short: '업무 데이터·문서에 ERP 데이터까지 한곳에',
-            detail: '업무 데이터와 문서를 한곳에 모으고, 권한 안의 자료만 AI에 넘깁니다.',
+            title: 'MCP로 연결',
+            short: '권한 안의 자료만 AI에 전달',
+            detail: 'AI가 MCP를 통해 업무 데이터와 문서를 조회하게 하고, SSO 권한과 보안 등급을 확인해 허용된 자료만 넘깁니다.',
           },
           {
-            title: 'GPT Enterprise + 로컬 LLM',
+            title: '생성형 AI + 로컬 LLM',
             short: '일반 업무와 민감한 데이터를 나눠서 처리',
             detail: '일반 업무는 GPT Enterprise, 민감한 데이터는 사내 로컬 LLM이 맡습니다.',
           },
           {
-            title: '질의에서 자동화로',
-            short: '손으로 하던 확인·검토 같은 반복 작업을 시스템이 대신',
-            detail: '묻고 답하는 데서 나아가 확인·검토 같은 반복 업무까지 맡깁니다.',
+            title: '자연어 질의에서 자동화로',
+            short: '묻고 찾는 일부터 반복 확인·검토까지',
+            detail: '회사 데이터를 자연어로 묻고 찾는 데서 시작해, 확인·검토 같은 반복 업무까지 맡깁니다.',
           },
         ],
       }
@@ -625,8 +629,8 @@ const ko: Content = {
         name: '주력',
         caption: '실무에서 매일 쓰는 기술',
         groups: [
-          { label: '백엔드', items: ['Java', 'Spring Boot', 'Spring MVC', 'MyBatis'] },
-          { label: '프론트엔드', items: ['JavaScript'] },
+          { label: '백엔드', items: ['Java', 'Spring Boot', 'Spring MVC', 'MyBatis', 'Python (FastAPI)'] },
+          { label: '프론트엔드', items: ['JavaScript', 'React'] },
           { label: '데이터베이스', items: ['PostgreSQL', 'Oracle'] },
         ],
       },
@@ -634,8 +638,7 @@ const ko: Content = {
         name: '경험 있음',
         caption: '프로젝트에서 직접 구축·운영',
         groups: [
-          { label: '백엔드', items: ['Python (FastAPI)'] },
-          { label: '프론트엔드', items: ['TypeScript', 'React', 'WebSquare'] },
+          { label: '프론트엔드', items: ['TypeScript', 'WebSquare'] },
           { label: '인프라', items: ['Linux', 'Docker / Compose', 'AWS (S3 · EC2)', 'Nginx', 'Tomcat'] },
           { label: '연동', items: ['SSO / JWT', 'SAP'] },
         ],
@@ -659,7 +662,13 @@ const ko: Content = {
     title: '경력 타임라인',
     items: [
       {
-        period: '2023.02 — 현재',
+        period: '2027.01 — 현재',
+        title: '신원 · AX추진팀',
+        body: '전사 데이터 플랫폼 개발,\nMCP 기반 사내 데이터 자연어 질의 설계(생성형 AI·로컬 LLM 연동)',
+        kind: 'work',
+      },
+      {
+        period: '2023.02 — 2026.12',
         title: '신원 · System Innovation팀',
         body: '기존 ERP(WebSquare) 개발·운영, MES 해외 법인 출장 개발,\nSAP 전환 프로젝트(IT 통합 포털·AWS·마이그레이션), ITSM·데이터 플랫폼 1인 개발·운영',
         kind: 'work',

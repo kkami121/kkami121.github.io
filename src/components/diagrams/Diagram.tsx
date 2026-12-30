@@ -491,9 +491,9 @@ function MeetingDetailed() {
 }
 
 /**
- * 데이터 플랫폼 상세 = 목표 아키텍처. 실선 = 지금 운영 중, 점선 = 확장 예정.
+ * 데이터 플랫폼 상세 = 목표 아키텍처. 실선 = 지금 운영 중, 점선 = 설계 중·확장 예정.
  * IT 통합 포털 SSO → 부서별 플랫폼(공통 기반) → 통합 DB·파일 저장소
- * → MCP 게이트웨이(SSO 권한·보안 등급 필터) → GPT Enterprise / 로컬 LLM.
+ * (문서는 Markdown 으로 변환해 벡터로 색인) → MCP 게이트웨이(SSO 권한·보안 등급 필터) → GPT Enterprise / 로컬 LLM.
  */
 function PlatformDetailed() {
   const apps = [
@@ -528,15 +528,16 @@ function PlatformDetailed() {
       {/* ── 통합 DB + 파일 저장소 ── */}
       <SkRect x={40} y={196} w={944} h={100} fill="none" stroke="var(--accent)" dash="2 3" />
       <GroupLabel x={52} y={212}>INTEGRATED DB + FILE STORE</GroupLabel>
-      <Node x={52} y={222} w={300} h={62} title="PostgreSQL" lines={['work data · trigger-based change history', 'document index · security level']} accent />
-      <Arrow d="M352,253 L360,253" dashed />
-      <Node x={364} y={222} w={300} h={62} title="PostgreSQL + pgvector" lines={['document chunk vectors', 'bge-m3 embeddings']} dashed />
-      <Node x={676} y={222} w={160} h={62} title="AWS S3" lines={['original attachments', 'signed URL']} accent />
-      <Arrow d="M836,253 L856,253" dashed />
-      <Node x={860} y={222} w={112} h={62} title="NAS" lines={['S3 replica', 'kept on site']} dashed />
+      <Node x={52} y={222} w={236} h={62} title="PostgreSQL" lines={['work data · change history', 'security level']} accent />
+      {/* 원본 문서 → Markdown(AI가 읽는 본문) → 벡터(찾기용 색인) */}
+      <Node x={308} y={222} w={188} h={62} title="AWS S3" lines={['original documents', 'signed URL']} accent />
+      <Arrow d="M496,253 L520,253" dashed />
+      <Node x={524} y={222} w={212} h={62} title="Markdown" lines={['documents as clean text', 'what the AI reads']} dashed />
+      <Arrow d="M736,253 L756,253" dashed />
+      <Node x={760} y={222} w={212} h={62} title="Vector index" lines={['search by meaning', 'points back to Markdown']} dashed />
 
       <Arrow d="M512,296 L512,322" dashed />
-      <text x={520} y={313} fontSize="7.5" fill="var(--faint)">query · search</text>
+      <text x={520} y={313} fontSize="7.5" fill="var(--faint)">query · search · read</text>
 
       {/* ── MCP 게이트웨이 → 모델 ── */}
       <Node
@@ -545,7 +546,7 @@ function PlatformDetailed() {
         w={520}
         h={54}
         title="MCP gateway"
-        lines={['SSO permission + document security level filter', 'only allowed data and chunks reach a model']}
+        lines={['SSO permission + document security level filter', 'only allowed data and documents reach a model']}
         accent
         dashed
       />
@@ -560,7 +561,7 @@ function PlatformDetailed() {
         <line x1={760} x2={784} y1={476} y2={476} stroke="var(--line-strong)" strokeWidth={1.2} />
         <text x={790} y={479}>in operation</text>
         <line x1={860} x2={884} y1={476} y2={476} stroke="var(--line-strong)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={890} y={479}>planned</text>
+        <text x={890} y={479}>in design · planned</text>
       </g>
     </>
   );
@@ -635,7 +636,7 @@ const TITLES: Record<DiagramKey, string> = {
 
 const DETAILED_TITLES: Partial<Record<DiagramKey, string>> = {
   meeting: 'Meeting room booking, calendar and work alerts as a flow. Users enter through integrated IT portal SSO and book a room (factory, zone, room; regular, buyer and recurring bookings with attendees and a conflict check). Every booking ends up in two places shown on the IT portal dashboard: a reminder running on every server takes a database lock and, 15 minutes before the meeting, sends one work alert and one mail to attendees, and the booking is added to the calendar automatically. Work alerts also flow in from PLM, SAP, SRM, ITSM and every other IT system, so each user has one inbox. The calendar also takes events each user enters, events registered as shared with a team or department, the company schedule and holidays for the countries of overseas entities (synced automatically). Everything is stored in PostgreSQL.',
-  platform: 'Data platform target architecture. Solid parts run today, dashed parts are planned. One sign-in through integrated IT portal SSO reaches every department platform: Compliance, Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, trigger-based change history, a document index and security levels; PostgreSQL with pgvector for document chunks embedded with bge-m3 (planned); AWS S3 for original attachments behind signed URLs, replicated to an on-site NAS (planned). Queries go through an MCP gateway (planned) that filters by SSO permission and document security level so only allowed data and chunks reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
+  platform: 'Data platform target architecture. Solid parts run today, dashed parts are in design or planned. One sign-in through integrated IT portal SSO reaches every department platform: Compliance, Planning, People (hourly SAP HR sync), AI (ChatGPT Enterprise Compliance API) and System (common codes, roles, access), each a React app with its own FastAPI module on a shared core of authentication, RBAC, common codes, notification rules and i18n; other departments on the same core and the new ERP come later. Platforms load data and attachments into an integrated store: PostgreSQL for work data, change history and security levels, and AWS S3 for original documents behind signed URLs. Documents are converted to Markdown, the text the AI reads, and indexed as vectors for search by meaning (both in design). Queries go through an MCP gateway (in design) that filters by SSO permission and document security level so only allowed data and documents reach a model: GPT Enterprise for general Q&A and work assistance, or a local LLM for sensitive data processed in-house.',
   itsm: 'ITSM technical architecture. Clients (integrated IT portal SSO, mail links, Copilot agent) reach Nginx, which proxies to a Spring Boot / Java 17 / MyBatis application. A security filter checks authentication and permissions in front of four modules: ITSM inquiry workflow, manuals (PDFBox merge, auto versioning, HTTP Range streaming), FAQ (server-side HTML sanitizing) and training video (background FFmpeg re-encode, WebVTT subtitles). Outside the request path, an after-commit async notifier fires only for ITSM inquiries and sends both mail and an IT portal work alert to the requester, assignee and CC recipients, and a knowledge loop runs from the shared data layer through a daily scheduled job that exports the latest ITSM, manual and FAQ content as three PDFs, uploads it to SharePoint and feeds the Copilot agent as its knowledge source; the same jobs clean up permissions and rebuild caches. All modules share one data layer: PostgreSQL and AWS S3. Deployed with Docker containers for Nginx and the app.',
 };
 
